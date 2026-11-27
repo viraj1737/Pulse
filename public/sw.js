@@ -1,6 +1,6 @@
 // Vault PWA — network-first so updates always reach installed devices.
 const CACHE_NAME = 'vault-cache-v2';
-const ASSETS_TO_CACHE = ['/', '/index.html', '/manifest.json', '/icon.png', '/apple-touch-icon.png'];
+const ASSETS_TO_CACHE = ['/', '/app.html', '/index.html', '/manifest.json', '/icon.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE).catch(() => {})));

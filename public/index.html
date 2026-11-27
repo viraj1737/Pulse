@@ -540,7 +540,7 @@
         <div class="float-card f3"><span class="ic">🧺</span><div><strong>Auto-categorised</strong><span>Blinkit → Grocery · 96% sure</span></div></div>
         <div class="float-card f4"><span class="ic">◈</span><div><strong>Privacy mode</strong><span>Everything stays on your device</span></div></div>
 
-        <div class="phone" id="phone">
+        <div class="phone" id="phone" onclick="window.location.href='/app.html'" style="cursor:pointer;" title="Tap to open live PULSE app">
           <div class="screen">
             <div class="statusbar">
               <span>9:41</span><span class="island"></span>
@@ -1275,8 +1275,7 @@
 
     function startHere(event) {
       event.preventDefault();
-      toast(`Thanks — ${$('startEmail').value} is on the list`);
-      openModal('txModalLayer');
+      window.location.href = '/app.html';
     }
 
     function toggleSwitch(el) { el.classList.toggle('on'); toast(el.classList.contains('on') ? 'Category tracking on' : 'Category tracking off'); }
@@ -1385,15 +1384,8 @@
       toast('Backup downloaded');
     }
 
-    async function installApp() {
-      closeModal('phoneAppModalLayer');
-      if (state.installPrompt) {
-        await state.installPrompt.prompt();
-        const choice = await state.installPrompt.userChoice;
-        if (choice.outcome === 'accepted') { toast('Installing PULSE'); state.installPrompt = null; return; }
-      }
-      openPhoneAppModal();
-      toast('Use the menu to add PULSE to your home screen');
+    function installApp() {
+      window.location.href = '/app.html';
     }
 
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); state.installPrompt = e; });

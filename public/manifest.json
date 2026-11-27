@@ -2,7 +2,7 @@
   "name": "PULSE — Expense Tracker",
   "short_name": "PULSE",
   "description": "An obsidian-and-champagne expense tracker with a live financial pulse chart and SQL studio.",
-  "start_url": "/",
+  "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",

@@ -36,7 +36,7 @@ function createWindow(port) {
   });
 
   Menu.setApplicationMenu(null);
-  mainWindow.loadURL(`http://127.0.0.1:${port}/`);
+  mainWindow.loadURL(`http://127.0.0.1:${port}/app.html`);
 
   // Everything external opens in the real browser, never inside PULSE.
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
