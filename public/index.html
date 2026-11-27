@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PULSE — Money, in rhythm.</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PULSE">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/icon.png">
+
+  <style>
+    /* =====================================================================
+       PULSE — PREMIUM PRODUCT SITE
+       Airy gradient hero, oversized display type, floating insight cards,
+       continuous-squircle curves and a champagne-gold signature.
+       ===================================================================== */
+    :root {
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --ink: #0b0b0d;
+      --ink-2: #6d737d;
+      --paper: #f7f9fc;
+      --white: #ffffff;
+      --sky: #dbeafb;
+      --sky-2: #c3ddf6;
+      --gold: #d9b26a;
+      --gold-deep: #a9813e;
+      --gold-soft: rgba(217,178,106,0.13);
+      --navy: #0b1220;
+      --line: rgba(11,11,13,0.09);
+      --light-line: rgba(255,255,255,0.13);
+      --r-hero: 48px;
+      --r-panel: 36px;
+      --r-card: 26px;
+      --r-control: 18px;
+      --r-pill: 999px;
+      --ease: cubic-bezier(0.28, 0.75, 0.2, 1);
+      --spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+
+    @supports (corner-shape: squircle) {
+      .sq-hero, .sq-panel, .sq-card, .sq-control { corner-shape: squircle; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); background: var(--paper); color: var(--ink); overflow-x: hidden; -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: rgba(217,178,106,0.32); }
+    :focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
+
+
+    /* =====================================================================
+       MOTION — entrance, glass smoke, stagger and micro-interactions
+       ===================================================================== */
+    @keyframes navArrive {
+      from { opacity: 0; transform: translate(-50%, -150px) scale(0.86); }
+      to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    @keyframes navSheen { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+    @keyframes smokeA { to { transform: translate(150px, 34px) scale(1.25); opacity: .8; } }
+    @keyframes smokeB { to { transform: translate(-130px, -28px) scale(1.2); opacity: .75; } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes phoneIn { from { opacity: 0; transform: translateY(40px) scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes rowIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+    @keyframes barGrow { from { transform: scaleY(.05); } to { transform: scaleY(1); } }
+    @keyframes pulseSoft { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+    @keyframes btnShine { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+
+    .site-nav { overflow: hidden; animation: navArrive 1.1s var(--spring) .12s both; }
+    .site-nav::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+      background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.55) 48%, transparent 70%);
+      animation: navSheen 7s ease-in-out infinite;
+    }
+    .nav-smoke { position: fixed; z-index: 89; top: -70px; width: 300px; height: 200px; border-radius: 50%; filter: blur(62px); pointer-events: none; opacity: .5; }
+    .nav-smoke.s1 { left: calc(50% - 330px); background: rgba(90,150,220,.45); animation: smokeA 9s ease-in-out infinite alternate; }
+    .nav-smoke.s2 { left: calc(50% + 60px); background: rgba(217,178,106,.42); animation: smokeB 11s ease-in-out infinite alternate; }
+
+    .hero-inner > .eyebrow { animation: riseIn .75s var(--ease) .32s both; }
+    .hero h1 { animation: riseIn .85s var(--ease) .42s both; }
+    .hero-sub { animation: riseIn .8s var(--ease) .55s both; }
+    .waitlist { animation: riseIn .8s var(--ease) .66s both; }
+    .rating { animation: riseIn .8s var(--ease) .76s both; }
+    .device-stage { animation: phoneIn 1s var(--spring) .86s both; }
+
+    .float-card { animation: floaty 6s ease-in-out infinite alternate, fadeIn 1s ease 1.1s both; }
+    .f2 { animation-delay: .7s, 1.25s; }
+    .f3 { animation-delay: 1.2s, 1.4s; }
+    .f4 { animation-delay: 1.8s, 1.55s; }
+
+    .app-scroll > * { animation: riseIn .55s var(--ease) both; }
+    .app-scroll > *:nth-child(2) { animation-delay: .95s; }
+    .app-scroll > *:nth-child(3) { animation-delay: 1.02s; }
+    .app-scroll > *:nth-child(4) { animation-delay: 1.09s; }
+    .app-scroll > *:nth-child(5) { animation-delay: 1.16s; }
+    .app-scroll > *:nth-child(6) { animation-delay: 1.23s; }
+    .app-scroll > *:nth-child(7) { animation-delay: 1.3s; }
+
+    .tx { animation: rowIn .45s var(--ease) backwards; }
+    .tx:hover { transform: translateX(3px) !important; }
+    .tx:nth-child(2) { animation-delay: .05s; }
+    .tx:nth-child(3) { animation-delay: .1s; }
+    .tx:nth-child(4) { animation-delay: .15s; }
+    .tx:nth-child(5) { animation-delay: .2s; }
+    .tx:nth-child(6) { animation-delay: .25s; }
+    .tx:nth-child(7) { animation-delay: .3s; }
+    .tx:nth-child(8) { animation-delay: .35s; }
+    .tx:nth-child(9) { animation-delay: .4s; }
+    .tx:nth-child(10) { animation-delay: .45s; }
+
+    .bar { transform-origin: bottom; animation: barGrow .9s var(--ease) both; }
+    .bar-wrap:nth-child(2) .bar { animation-delay: .04s; }
+    .bar-wrap:nth-child(3) .bar { animation-delay: .08s; }
+    .bar-wrap:nth-child(4) .bar { animation-delay: .12s; }
+    .bar-wrap:nth-child(5) .bar { animation-delay: .16s; }
+    .bar-wrap:nth-child(6) .bar { animation-delay: .2s; }
+    .bar-wrap:nth-child(7) .bar { animation-delay: .24s; }
+    .bar-wrap:nth-child(8) .bar { animation-delay: .28s; }
+    .bar-wrap:nth-child(9) .bar { animation-delay: .32s; }
+    .bar-wrap:nth-child(10) .bar { animation-delay: .36s; }
+    .bar-wrap:nth-child(11) .bar { animation-delay: .4s; }
+    .bar-wrap:nth-child(12) .bar { animation-delay: .44s; }
+    .bar-wrap:nth-child(13) .bar { animation-delay: .48s; }
+    .bar-wrap:nth-child(14) .bar { animation-delay: .52s; }
+
+    .pill-btn, .nav-cta, .btn-gold-solid, .btn-gold, .actions { position: relative; overflow: hidden; }
+    .pill-btn::before, .nav-cta::before, .btn-gold-solid::before, .btn-gold::before, .actions::before {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 45%; left: -45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: skewX(-18deg); transition: none;
+    }
+    .pill-btn:hover::before, .nav-cta:hover::before, .btn-gold-solid:hover::before, .btn-gold:hover::before, .actions:hover::before { animation: btnShine .8s var(--ease) both; }
+
+    .feature, .paper-sheet, .comp-card, .status-item, .sync-step { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+    .paper-sheet:hover { transform: rotate(2deg) translateY(-4px); }
+    .comp-card:hover { transform: translateY(-4px) scale(1.02); }
+    .status-item:hover { transform: translateY(-2px); }
+    .orb { animation: orbFloat 7s ease-in-out infinite alternate, pulseSoft 4s ease-in-out infinite; }
+    .mini-orb { animation: pulseSoft 3s ease-in-out infinite; }
+    .live-dot i, .status-live i { animation: pulseSoft 2s ease-in-out infinite; }
+
+    /* ---------- Nav ---------- */
+    .site-nav { position: fixed; z-index: 90; top: 16px; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100% - 32px)); height: 58px; display: flex; align-items: center; padding: 0 10px 0 18px; gap: 18px; border-radius: var(--r-pill); background: rgba(255,255,255,0.72); border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 16px 40px -22px rgba(30,60,100,0.28), inset 0 1px 0 rgba(255,255,255,0.9); backdrop-filter: saturate(180%) blur(22px); -webkit-backdrop-filter: saturate(180%) blur(22px); transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+    .site-nav.scrolled { background: rgba(255,255,255,0.9); box-shadow: 0 22px 52px -24px rgba(30,60,100,0.4), inset 0 1px 0 #fff; }
+    .logo { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+    .logo-mark { width: 28px; height: 28px; border-radius: 9px; background: var(--ink); color: var(--gold); display: grid; place-items: center; font-size: 13px; font-weight: 900; }
+    .logo-name { font-size: 16px; font-weight: 800; letter-spacing: -0.045em; }
+    .nav-links { display: flex; align-items: center; gap: 3px; margin: 0 auto; }
+    .nav-link { padding: 9px 13px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; color: var(--ink-2); transition: color 0.25s ease, background 0.3s var(--ease), transform 0.35s var(--spring); }
+    .nav-link:hover { color: var(--ink); transform: translateY(-1px); }
+    .nav-link.active { color: var(--ink); background: rgba(11,11,13,0.07); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+    .nav-login { padding: 9px 12px; font-size: 12px; font-weight: 650; color: var(--ink-2); }
+    .nav-login:hover { color: var(--ink); }
+    .nav-cta { padding: 10px 17px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; transition: transform 0.3s var(--spring); }
+    .nav-cta:hover { transform: translateY(-1px) scale(1.02); }
+    .nav-progress { position: absolute; bottom: 0; left: 0; height: 2px; width: 0; border-radius: var(--r-pill); background: linear-gradient(90deg, transparent, var(--gold-deep)); transition: width 0.12s linear; }
+
+    /* ---------- Shared ---------- */
+    .wrap { width: min(1120px, 100%); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: var(--r-pill); background: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 8px 22px -12px rgba(30,60,100,0.3); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-2); }
+    .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-deep); }
+    .section { position: relative; z-index: 1; padding: 100px 24px; }
+    .display { font-size: clamp(34px, 4.6vw, 58px); font-weight: 750; letter-spacing: -0.05em; line-height: 1.04; margin-top: 12px; }
+    .lede { font-size: clamp(15px, 1.8vw, 19px); line-height: 1.6; color: var(--ink-2); max-width: 560px; }
+    .section-head { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: end; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .head-side .lede { margin-top: 0; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s var(--ease), transform 0.55s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; transition: transform 0.35s var(--spring); }
+    .pill-btn:hover { transform: translateY(-2px) scale(1.02); }
+    .pill-btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+    .pill-btn.gold { background: var(--gold); color: #000; }
+
+    /* ---------- Hero (Pathio-inspired) ---------- */
+    .hero { position: relative; z-index: 1; padding: 126px 24px 72px; overflow: hidden; background: radial-gradient(ellipse 60% 50% at 15% 10%, rgba(255,255,255,0.9), transparent 60%), radial-gradient(ellipse 70% 60% at 85% 80%, rgba(170,210,250,0.55), transparent 65%), linear-gradient(170deg, #f4faff 0%, var(--sky) 55%, var(--sky-2) 100%); }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.7) 0.8px, transparent 0.8px); background-size: 26px 26px; opacity: 0.5; pointer-events: none; }
+    .hero-inner { position: relative; text-align: center; }
+    .hero h1 { font-size: clamp(50px, 7.5vw, 96px); font-weight: 780; letter-spacing: -0.055em; line-height: 0.96; margin: 22px auto 0; max-width: 900px; }
+    .hero h1 em { font-style: normal; color: var(--gold-deep); }
+    .hero-sub { font-size: clamp(15px, 1.9vw, 19px); line-height: 1.6; color: #4c5a6b; max-width: 560px; margin: 22px auto 0; }
+    .waitlist { display: flex; align-items: center; gap: 6px; width: min(440px, 100%); margin: 28px auto 0; padding: 6px; border-radius: var(--r-pill); background: #fff; border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 16px 40px -18px rgba(30,70,120,0.35); }
+    .waitlist input { flex: 1; min-width: 0; padding: 10px 14px; font-size: 13px; border: 0; outline: 0; background: transparent; }
+    .waitlist input::placeholder { color: #9aa3ae; }
+    .waitlist button { padding: 11px 19px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rating { margin-top: 16px; font-size: 11px; font-weight: 600; color: #5c6a7a; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .rating b { color: var(--gold-deep); letter-spacing: 0.08em; }
+
+    /* Device stage with floating insight cards */
+    .device-stage { position: relative; width: min(940px, 100%); margin: 56px auto 0; display: flex; justify-content: center; }
+    .device-stage::before { content: ""; position: absolute; width: 70%; height: 70%; top: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.75), transparent 68%); filter: blur(18px); }
+    .phone { position: relative; z-index: 2; width: 356px; height: 660px; padding: 8px; border-radius: 52px; background: linear-gradient(145deg, #2c2f35, #08090b 60%, #22252b); box-shadow: 0 44px 90px -30px rgba(20,50,90,0.5), 0 0 0 1px rgba(255,255,255,0.3), inset 0 1px 0 rgba(255,255,255,0.3); will-change: transform; }
+    .screen { height: 100%; border-radius: 45px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
+    .statusbar { height: 42px; flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 11px; font-weight: 700; position: relative; }
+    .island { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; border-radius: var(--r-pill); background: #000; }
+    .status-icons { display: flex; gap: 4px; }
+    .status-icons svg { width: 13px; height: 13px; }
+    .app-scroll { flex: 1; overflow-y: auto; padding: 4px 16px 104px; scrollbar-width: none; }
+    .app-scroll::-webkit-scrollbar { display: none; }
+    .app-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 6px 0 14px; }
+    .app-brand { font-size: 24px; font-weight: 900; letter-spacing: -0.055em; line-height: 1; }
+    .app-date { margin-top: 6px; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+    .head-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 15px; }
+    .head-btn:hover { background: #fff; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 10px 9px; min-width: 0; }
+    .stat.gold { background: var(--gold); border-color: var(--gold); }
+    .stat-label { font-size: 7px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat.gold .stat-label { color: rgba(0,0,0,0.62); }
+    .stat-value { font-size: 16px; font-weight: 800; letter-spacing: -0.05em; margin-top: 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .filters { display: flex; gap: 6px; margin: 12px 0 10px; align-items: center; }
+    .chips { display: flex; gap: 5px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { padding: 6px 10px; border-radius: var(--r-pill); border: 1px solid var(--line); font-size: 8px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .periods { display: flex; gap: 2px; padding: 3px; background: #fff; border-radius: var(--r-pill); border: 1px solid var(--line); }
+    .period { padding: 5px 8px; border-radius: var(--r-pill); font-size: 8px; font-weight: 800; color: var(--ink-2); }
+    .period.active { background: var(--gold-soft); color: var(--gold-deep); }
+
+    .rhythm { background: var(--navy); border-radius: var(--r-card); padding: 16px; color: #fff; box-shadow: 0 14px 30px rgba(11,18,32,0.18); }
+    .rhythm-head { display: flex; align-items: center; justify-content: space-between; }
+    .rhythm-title { font-size: 8px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .rhythm-total { font-size: 11px; font-weight: 700; }
+    .chart { height: 122px; margin-top: 12px; display: flex; align-items: flex-end; gap: 5px; padding-bottom: 14px; background-image: repeating-linear-gradient(to top, rgba(255,255,255,0.07) 0 1px, transparent 1px 24px); }
+    .bar-wrap { flex: 1; height: 100%; display: flex; align-items: flex-end; position: relative; min-width: 0; }
+    .bar { width: 100%; min-height: 4px; border-radius: 5px 5px 2px 2px; background: rgba(255,255,255,0.88); transition: height 0.85s var(--ease); }
+    .bar.hot { background: var(--gold); }
+    .bar-tip { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(-7px); background: var(--gold); color: #000; font-size: 8px; font-weight: 800; padding: 3px 6px; border-radius: 5px; white-space: nowrap; }
+    .chart-dates { display: flex; justify-content: space-between; font-size: 7px; font-weight: 700; letter-spacing: 0.05em; color: rgba(255,255,255,0.35); }
+
+    .groups { margin-top: 18px; }
+    .group-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 2px 5px; }
+    .group-title { font-size: 9px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+    .group-total { font-size: 9px; font-weight: 700; color: var(--ink-2); }
+    .tx { display: flex; align-items: center; gap: 9px; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+    .tx:last-child { border-bottom: 0; }
+    .avatar { width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); font-size: 9px; font-weight: 800; }
+    .avatar.Food { background: var(--gold-soft); }
+    .avatar.Grocery, .avatar.Salary { background: rgba(0,179,120,0.1); }
+    .avatar.Travel { background: rgba(80,150,240,0.12); }
+    .avatar.Shopping { background: rgba(150,110,220,0.12); }
+    .avatar.Bills { background: rgba(230,150,60,0.12); }
+    .avatar.Health { background: rgba(220,90,110,0.12); }
+    .tx-main { flex: 1; min-width: 0; }
+    .tx-title { font-size: 10px; font-weight: 800; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-sub { font-size: 8px; font-weight: 600; color: var(--ink-2); margin-top: 3px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-right { display: flex; align-items: center; gap: 6px; }
+    .tx-amt { font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tx-amt.in { color: var(--gold-deep); }
+    .tx-edit { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); font-size: 9px; color: var(--ink-2); opacity: 0; }
+    .tx:hover .tx-edit { opacity: 1; }
+    .ai-dot { font-size: 7px; font-weight: 800; color: var(--gold-deep); }
+    .empty { text-align: center; padding: 36px 10px; color: var(--ink-2); font-size: 10px; text-transform: uppercase; }
+    .actions { position: absolute; z-index: 5; bottom: 20px; left: 50%; transform: translateX(-50%); width: calc(100% - 44px); height: 44px; border-radius: var(--r-pill); background: var(--gold); color: #000; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; box-shadow: 0 12px 24px rgba(217,178,106,0.4), inset 0 1px 0 rgba(255,255,255,0.4); }
+
+    /* Floating cards */
+    .float-card { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 20px; background: rgba(255,255,255,0.94); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 18px 44px -16px rgba(30,70,120,0.32); text-align: left; pointer-events: none; animation: floaty 6s ease-in-out infinite alternate; }
+    .float-card .ic { width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; background: var(--gold-soft); font-size: 15px; flex: 0 0 auto; }
+    .float-card strong { display: block; font-size: 11px; font-weight: 750; }
+    .float-card span { display: block; font-size: 9px; color: var(--ink-2); margin-top: 3px; }
+    .f1 { top: 12%; left: 2%; transform: rotate(-7deg); }
+    .f2 { top: 18%; right: 1%; transform: rotate(6deg); animation-delay: 0.8s; }
+    .f3 { bottom: 22%; left: 0; transform: rotate(5deg); animation-delay: 1.4s; }
+    .f4 { bottom: 16%; right: 0; transform: rotate(-6deg); animation-delay: 2s; }
+    @keyframes floaty { to { translate: 0 -8px; } }
+
+    .trusted { position: relative; z-index: 1; text-align: center; padding: 26px 24px 44px; background: linear-gradient(180deg, var(--sky-2), #eef5fb); }
+    .trusted p { font-size: 11px; font-weight: 600; color: #5d6d80; }
+    .trusted-row { display: flex; justify-content: center; gap: 38px; flex-wrap: wrap; margin-top: 18px; opacity: 0.6; }
+    .trusted-row span { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #43536a; }
+    .ticker-track { display: none; }
+
+    /* ---------- Mooncard-inspired paper guide ---------- */
+    .paper-section { background: linear-gradient(160deg, #5dd9e8, #35c4dd 55%, #1ea9c6); }
+    .paper-section .eyebrow { background: rgba(255,255,255,0.65); color: #14506e; }
+    .paper-stage { position: relative; min-height: 680px; display: flex; align-items: center; justify-content: center; perspective: 1200px; }
+    .paper-sheet { position: absolute; width: min(560px, 88%); background: #fff; border-radius: 14px; padding: 34px 38px; box-shadow: 0 40px 80px -30px rgba(8,60,90,0.45); text-align: center; }
+    .sheet-back { transform: rotate(-12deg) translate(-90px, 46px); opacity: 0.94; padding: 30px 32px; }
+    .sheet-front { transform: rotate(5deg); z-index: 2; }
+    .paper-sheet h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.035em; color: #1746a8; line-height: 1.3; }
+    .paper-sheet h3 span { display: block; font-size: 15px; font-weight: 700; color: #2b6fd8; margin-top: 2px; }
+    .paper-sheet .sub { font-size: 11px; line-height: 1.6; color: #4a5d78; margin: 12px auto 18px; max-width: 420px; }
+    .paper-sheet .lead { font-size: 11px; font-weight: 800; color: #1746a8; margin: 18px 0 10px; text-align: left; }
+    .steps-list { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 9px; text-align: left; }
+    .steps-list li { counter-increment: step; display: flex; align-items: flex-start; gap: 10px; font-size: 11px; line-height: 1.5; color: #3c4c66; }
+    .steps-list li::before { content: counter(step); flex: 0 0 auto; width: 19px; height: 19px; border-radius: 50%; background: #123b96; color: #fff; display: grid; place-items: center; font-size: 10px; font-weight: 800; }
+    .toggle-list { margin: 16px 0 14px; display: flex; flex-direction: column; gap: 6px; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: #eef3fa; font-size: 10px; font-weight: 700; color: #334a6b; }
+    .switch { width: 28px; height: 16px; border-radius: 99px; background: #c6d3e4; position: relative; transition: background .25s; }
+    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .25s; }
+    .switch.on { background: #2f6de2; }
+    .switch.on::after { transform: translateX(12px); }
+    .bank-card { width: 232px; margin: 16px auto 0; padding: 14px 16px; border-radius: 14px; background: linear-gradient(145deg, #1b2b52, #091227); color: #fff; box-shadow: 0 18px 34px rgba(8,30,80,0.4); text-align: left; }
+    .bank-card .row { display: flex; justify-content: space-between; align-items: center; font-size: 9px; letter-spacing: .06em; }
+    .bank-card .num { font-family: var(--mono); font-size: 13px; margin: 16px 0 8px; letter-spacing: .08em; }
+    .bank-card .visa { font-weight: 900; font-style: italic; font-size: 14px; text-align: right; }
+    .paper-nav { position: absolute; z-index: 4; top: 50%; width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 10px 24px rgba(8,60,90,0.22); font-size: 18px; color: #1746a8; }
+    .paper-nav.prev { left: 2%; } .paper-nav.next { right: 2%; }
+
+    /* ---------- AI companion (Finora-inspired) ---------- */
+    .companion { background: radial-gradient(ellipse 60% 60% at 50% 40%, #f4f7fb, #dce5ef 70%, #cdd9e7); }
+    .comp-head { text-align: center; margin-bottom: 40px; }
+    .comp-head .display { font-size: clamp(32px, 4vw, 52px); }
+    .comp-stage { position: relative; min-height: 620px; display: flex; align-items: center; justify-content: center; }
+    .comp-center { position: relative; z-index: 2; width: 330px; height: 590px; border-radius: 50px; padding: 9px; background: linear-gradient(145deg, #e9eef5, #9fb4cb 40%, #f5f8fb); box-shadow: 0 44px 90px -30px rgba(30,60,100,0.4), inset 0 1px 0 #fff; text-align: center; overflow: hidden; }
+    .comp-screen { height: 100%; border-radius: 42px; background: linear-gradient(180deg, #eaf6fd, #d4e9f8 45%, #f7fbff); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; }
+    .orb { position: relative; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #bfefff 0%, #3ba7e8 28%, #0a3b8f 60%, #061a42 100%); box-shadow: inset -18px -22px 40px rgba(0,0,0,0.35), inset 12px 14px 28px rgba(255,255,255,0.5), 0 26px 50px -18px rgba(15,80,170,0.6); animation: orbFloat 7s ease-in-out infinite alternate; }
+    .orb::before { content: ""; position: absolute; width: 78px; height: 46px; top: 26px; left: 30px; border-radius: 50%; background: rgba(255,255,255,0.6); filter: blur(10px); transform: rotate(-28deg); }
+    .orb::after { content: ""; position: absolute; inset: -14px; border: 1px solid rgba(70,130,200,0.22); border-radius: 50%; }
+    @keyframes orbFloat { to { transform: translateY(-10px) scale(1.03); } }
+    .comp-brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 34px; font-size: 24px; font-weight: 750; letter-spacing: -0.05em; color: #0e2a5c; }
+    .comp-brand i { width: 14px; height: 22px; border-radius: 50% 50% 50% 0; background: #0e2a5c; transform: rotate(-40deg); display: inline-block; }
+    .comp-tag { margin-top: 8px; font-size: 11px; font-weight: 600; color: #4d6b92; }
+    .comp-lock { margin-top: auto; font-size: 9px; font-weight: 700; color: #7d93af; display: flex; align-items: center; gap: 5px; }
+
+    .comp-card { position: absolute; z-index: 3; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,0.96); border: 1px solid #fff; box-shadow: 0 18px 44px -16px rgba(30,70,120,0.3); min-width: 170px; }
+    .comp-card.dark { background: linear-gradient(145deg, #1c2230, #0b0e16); color: #fff; border-color: rgba(255,255,255,0.1); }
+    .comp-card .k { font-size: 9px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #7d8a9c; }
+    .comp-card .v { font-size: 22px; font-weight: 750; letter-spacing: -0.045em; margin-top: 6px; }
+    .comp-card .s { font-size: 9px; font-weight: 650; color: #23a06b; margin-top: 4px; }
+    .comp-card .s.down { color: #d1705a; }
+    .cc1 { top: 4%; left: 1%; transform: rotate(-6deg); }
+    .cc2 { top: 10%; right: 0; transform: rotate(5deg); }
+    .cc3 { top: 42%; left: -2%; transform: rotate(4deg); }
+    .cc4 { top: 48%; right: 1%; transform: rotate(-5deg); }
+    .cc5 { bottom: 6%; left: 3%; transform: rotate(-4deg); }
+    .cc6 { bottom: 2%; right: 0; max-width: 260px; background: linear-gradient(145deg, #1c2230, #0b0e16); color: #fff; border-color: rgba(255,255,255,0.1); transform: rotate(3deg); }
+    .cc6 .k { color: #7fb8ff; }
+    .cc6 .s { color: rgba(255,255,255,0.7); font-size: 10px; line-height: 1.5; }
+    .mini-bars { display: flex; gap: 3px; align-items: flex-end; height: 34px; margin-top: 8px; }
+    .mini-bars i { width: 5px; border-radius: 2px; background: linear-gradient(#4aa3ff, #1e5fd8); }
+    .progress { height: 5px; border-radius: 99px; background: rgba(20,120,80,0.15); overflow: hidden; margin-top: 8px; }
+    .progress i { display: block; height: 100%; background: #24b57a; border-radius: 99px; }
+    .ai-banner { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 11px; margin-bottom: 12px; border-radius: 16px; background: linear-gradient(110deg, rgba(36,87,232,0.1), rgba(80,190,230,0.12)); border: 1px solid rgba(36,87,232,0.18); text-align: left; }
+    .mini-orb { width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto; background: radial-gradient(circle at 32% 28%, #bfefff, #2f8fd8 45%, #0a3b8f); box-shadow: 0 4px 10px rgba(15,80,170,0.35); }
+    .ai-banner strong { display: block; font-size: 10px; font-weight: 800; color: #17409b; }
+    .ai-banner small { display: block; font-size: 8px; color: #5a6f8c; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+    .ai-banner .chev { margin-left: auto; color: #17409b; font-size: 14px; }
+    .comp-chat { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding: 4px 2px 10px; }
+    .bubble { max-width: 85%; padding: 10px 13px; border-radius: 16px; font-size: 11px; line-height: 1.55; }
+    .bubble.ai { align-self: flex-start; background: var(--gold-soft); border: 1px solid rgba(217,178,106,0.25); }
+    .bubble.me { align-self: flex-end; background: var(--ink); color: #fff; }
+    .comp-ask { display: flex; gap: 7px; margin-top: 12px; }
+    .comp-ask input { flex: 1; min-width: 0; padding: 11px 13px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--paper); font-size: 12px; outline: 0; }
+    .comp-ask button { padding: 0 17px; height: 42px; border-radius: var(--r-pill); background: var(--gold); color: #000; font-size: 11px; font-weight: 800; }
+
+    /* ---------- Feature bento ---------- */
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+    .feature { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r-panel); padding: 30px; box-shadow: 0 18px 48px rgba(30,60,100,0.05); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+    .feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.8) 50%, transparent 65%); transform: translateX(-130%); transition: transform 0.9s var(--ease); }
+    .feature:hover { transform: translateY(-6px); box-shadow: 0 28px 64px rgba(30,60,100,0.1); }
+    .feature:hover::after { transform: translateX(130%); }
+    .feature-ico { width: 44px; height: 44px; border-radius: 14px; background: var(--gold-soft); display: grid; place-items: center; font-size: 19px; }
+    .feature h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.035em; margin-top: 22px; }
+    .feature p { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin-top: 10px; }
+
+    /* ---------- AI ---------- */
+    .dark { background: radial-gradient(ellipse 70% 50% at 85% 10%, rgba(217,178,106,0.06), transparent 65%), var(--navy); color: #fff; }
+    .dark .eyebrow { background: rgba(255,255,255,0.06); border-color: var(--light-line); color: rgba(255,255,255,0.7); }
+    .dark .display { color: #fff; }
+    .dark .lede { color: rgba(255,255,255,0.55); }
+    .dark .section-head { border-color: var(--light-line); }
+    .ai-status-strip { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 12px; margin-top: 26px; }
+    .status-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 24px; background: rgba(255,255,255,0.04); border: 1px solid var(--light-line); }
+    .status-item strong { display: block; font-size: 13px; }
+    .status-item small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+    .status-item .big { font-size: 22px; font-weight: 750; }
+    .status-live { display: flex; align-items: center; gap: 9px; }
+    .status-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .ai-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 14px; margin-top: 14px; align-items: stretch; }
+    .console { display: flex; flex-direction: column; background: rgba(255,255,255,0.04); border: 1px solid var(--light-line); border-radius: var(--r-panel); padding: 26px; }
+    .console h3 { font-size: 18px; font-weight: 700; }
+    .console-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 6px; }
+    .console-head { margin-bottom: 18px; }
+    .ai-input-row { display: flex; gap: 8px; }
+    .ai-input-row input { flex: 1; min-width: 0; padding: 13px 15px; border-radius: var(--r-control); background: rgba(255,255,255,0.05); border: 1px solid var(--light-line); font-size: 13px; outline: 0; color: #fff; }
+    .btn-gold { padding: 0 20px; height: 46px; border-radius: var(--r-pill); background: var(--gold); color: #000; font-size: 12px; font-weight: 800; }
+    .ai-samples { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .ai-samples button { padding: 6px 11px; border-radius: var(--r-pill); background: rgba(255,255,255,0.06); border: 1px solid var(--light-line); font-size: 10px; color: rgba(255,255,255,0.55); }
+    .ai-samples button:hover { color: #fff; border-color: var(--gold); }
+    .ai-result { margin-top: auto; padding: 20px; border-radius: var(--r-card); background: linear-gradient(150deg, rgba(217,178,106,0.12), rgba(217,178,106,0.03)); border: 1px solid rgba(217,178,106,0.28); min-height: 168px; display: flex; flex-direction: column; }
+    .ai-result .label { font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    .ai-result .value { font-size: clamp(24px, 3vw, 34px); font-weight: 750; margin-top: 10px; }
+    .ai-bar { height: 6px; border-radius: var(--r-pill); background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 14px; }
+    .ai-bar i { display: block; height: 100%; width: 0; border-radius: var(--r-pill); background: var(--gold); transition: width 0.7s var(--ease); }
+    .ai-reason { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: auto; padding-top: 12px; }
+    .ai-source { align-self: flex-start; margin-top: 10px; padding: 5px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,0.09); font-size: 9px; font-weight: 800; text-transform: uppercase; }
+    .insight-list { display: flex; flex-direction: column; gap: 8px; }
+    .insight { display: flex; gap: 12px; padding: 12px 14px; border-radius: var(--r-card); background: rgba(255,255,255,0.045); border: 1px solid var(--light-line); font-size: 12px; line-height: 1.55; color: rgba(255,255,255,0.75); }
+    .insight b { color: var(--gold); }
+    .insight-foot { margin-top: auto; padding-top: 14px; font-size: 10px; color: rgba(255,255,255,0.35); }
+
+    /* ---------- Sync / download / footer ---------- */
+    .sync-card { margin-top: 44px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-hero); padding: 44px; box-shadow: 0 20px 60px rgba(30,60,100,0.06); }
+    .sync-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 34px; }
+    .sync-step { border-top: 1px solid var(--line); padding-top: 18px; }
+    .sync-step strong { display: block; font-size: 15px; font-weight: 700; }
+    .sync-step p { font-size: 13px; line-height: 1.6; color: var(--ink-2); margin-top: 8px; }
+    .download-wrap { display: grid; grid-template-columns: 1fr 340px; gap: 34px; margin-top: 44px; align-items: center; }
+    .download-card { padding: 32px; border-radius: var(--r-panel); background: linear-gradient(150deg, #171e2b, #0b1220); border: 1px solid var(--light-line); }
+    .download-card h3 { font-size: 21px; font-weight: 700; }
+    .download-card p { font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.55); margin-top: 10px; }
+    .qr-frame { display: inline-block; padding: 12px; background: #fff; border-radius: 18px; margin-top: 18px; }
+    .qr-frame img { width: 140px; height: 140px; display: block; border-radius: 9px; }
+    .url-row { display: flex; gap: 7px; margin-top: 12px; }
+    .url-row input { flex: 1; min-width: 0; padding: 11px 13px; border-radius: var(--r-pill); border: 1px solid var(--light-line); background: rgba(255,255,255,0.06); font-family: var(--mono); font-size: 10px; outline: 0; color: var(--gold); }
+    .download-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+    .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .step { background: rgba(255,255,255,0.04); border: 1px solid var(--light-line); border-radius: var(--r-card); padding: 13px; }
+    .step strong { display: block; font-size: 11px; text-transform: uppercase; }
+    .step ol { padding-left: 15px; margin-top: 6px; font-size: 10px; line-height: 1.6; color: rgba(255,255,255,0.45); }
+    .site-footer { position: relative; z-index: 1; background: #fff; color: var(--ink-2); padding: 42px 24px 56px; font-size: 11px; line-height: 1.7; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+    .footer-links a, .footer-links button { color: var(--ink-2); font-size: 11px; }
+
+    /* ---------- Overlays ---------- */
+    .overlay { position: fixed; inset: 0; z-index: 120; display: none; align-items: flex-end; justify-content: center; padding: 16px; background: rgba(8,14,24,0.46); backdrop-filter: blur(7px); }
+    .overlay.center { align-items: center; }
+    .overlay.open { display: flex; animation: fade 0.22s ease both; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .sheet, .dialog { width: min(392px, 100%); padding: 22px; border-radius: 30px; background: #fff; box-shadow: 0 30px 70px rgba(10,30,60,0.3); animation: sheetIn 0.38s var(--spring) both; }
+    .dialog { max-height: 86vh; overflow-y: auto; }
+    .dialog.wide { width: min(560px, 100%); }
+    @keyframes sheetIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .grip { width: 34px; height: 4px; border-radius: 4px; background: rgba(0,0,0,0.16); margin: 0 auto 14px; }
+    .sheet-item { display: flex; justify-content: space-between; width: 100%; padding: 12px 2px; border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .sheet-item:last-child { border-bottom: 0; }
+    .sheet-item span:last-child { color: var(--ink-2); }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .dialog-title { font-size: 19px; font-weight: 750; }
+    .close { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 12px; }
+    .dialog-copy { font-size: 11px; line-height: 1.6; color: var(--ink-2); margin-bottom: 16px; }
+    .input-label { display: block; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 12px 0 6px; }
+    .dialog input, .dialog select, .dialog textarea { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); font-size: 13px; outline: 0; resize: vertical; }
+    .dialog input:focus, .dialog select:focus, .dialog textarea:focus { border-color: var(--gold-deep); }
+    .dialog textarea { font-family: var(--mono); font-size: 11px; min-height: 110px; }
+    .dialog select { height: 42px; appearance: none; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .dialog-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .btn { height: 42px; padding: 0 16px; border-radius: var(--r-pill); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .btn-quiet { background: var(--paper); border: 1px solid var(--line); }
+    .btn-gold-solid { background: var(--gold); color: #000; }
+    .dialog-actions .btn { flex: 1; }
+    .dialog-actions .btn-gold-solid { flex: 1.5; }
+    .notice { padding: 11px 13px; border-radius: 14px; background: var(--gold-soft); border: 1px solid rgba(217,178,106,0.3); font-size: 10px; line-height: 1.6; color: #6b5730; margin-bottom: 14px; }
+    .notice b { color: #8a6a2f; }
+    .inline-link { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #8a6a2f; }
+    .upload-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: var(--paper); border: 1px dashed var(--line); font-size: 10px; color: var(--ink-2); }
+    .upload-row input { width: auto; padding: 0; font-size: 9px; max-width: 160px; }
+    .modes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .cat-choice { display: flex; align-items: center; gap: 9px; padding: 11px; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); font-size: 11px; font-weight: 700; text-align: left; }
+    .cat-choice.selected, .cat-choice:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .sql-examples { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sql-examples button { padding: 6px 9px; border-radius: var(--r-pill); background: var(--paper); border: 1px solid var(--line); font-size: 9px; color: var(--ink-2); }
+    .sql-box { padding: 12px; border-radius: 14px; background: var(--navy); }
+    .sql-box textarea { width: 100%; padding: 0; min-height: 70px; background: transparent; border: 0; color: #9fd8c0; font-family: var(--mono); font-size: 11px; resize: vertical; outline: 0; }
+    .sql-run { padding: 7px 14px; border-radius: var(--r-pill); background: var(--gold); color: #000; font-size: 10px; font-weight: 800; }
+    .sql-status { font-size: 9px; color: var(--ink-2); margin: 10px 0; }
+    .sql-scroll { overflow-x: auto; }
+    .sql-scroll table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .sql-scroll th { text-align: left; padding: 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    .sql-scroll td { padding: 7px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+
+    .toasts { position: fixed; z-index: 200; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+    .toast { padding: 10px 17px; border-radius: var(--r-pill); background: var(--navy); color: #fff; font-size: 11px; font-weight: 700; animation: sheetIn 0.3s var(--spring) both; }
+    .toast.error { background: #3a2a20; color: #ffd8a8; }
+
+    @media (max-width: 1020px) {
+      .nav-links { display: none; }
+      .section-head, .feature-grid, .sync-grid, .ai-grid, .download-wrap { grid-template-columns: 1fr; }
+      .section { padding: 80px 20px; }
+      .f1, .f2, .f3, .f4 { display: none; }
+    }
+    @media (max-width: 620px) {
+      .hero { padding-top: 108px; }
+      .phone { width: min(100%, 340px); height: 630px; }
+      .waitlist { flex-direction: column; border-radius: 24px; }
+      .waitlist button { width: 100%; }
+      .steps, .grid-2, .cat-grid { grid-template-columns: 1fr; }
+      .sync-card { padding: 26px 20px; border-radius: var(--r-panel); }
+      .dialog { padding: 20px; }
+      .nav-login { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-smoke s1" aria-hidden="true"></div>
+  <div class="nav-smoke s2" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <nav class="site-nav" id="nav">
+    <a class="logo" href="#top"><span class="logo-mark">P</span><span class="logo-name">PULSE</span></a>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" data-target="top">Overview</button>
+      <button class="nav-link" data-target="features">Features</button>
+      <button class="nav-link" data-target="guide">How it works</button>
+      <button class="nav-link" data-target="ai">AI manager</button>
+      <button class="nav-link" data-target="download">Download</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-login" onclick="openBankModal()">Log in</button>
+      <button class="nav-cta" onclick="installApp()">Get the app</button>
+    </div>
+    <span class="nav-progress" id="navProgress"></span>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><i></i> AI expense tracker · private by default</span>
+      <h1>Stop typing.<br><em>Start tracking.</em></h1>
+      <p class="hero-sub">The offline-first tracker that respects your privacy. Connect a bank, import a statement, and let adaptive AI handle the rest.</p>
+
+      <form class="waitlist" onsubmit="startHere(event)">
+        <input id="startEmail" type="email" placeholder="Your email address" required>
+        <button type="submit">Get started →</button>
+      </form>
+      <div class="rating"><b>★★★★★</b><span>Join 1,200+ early users tracking smarter</span></div>
+
+      <div class="device-stage">
+        <div class="float-card f1"><span class="ic">⚠</span><div><strong>High spend alert</strong><span>Rent crossed ₹12,000 this month</span></div></div>
+        <div class="float-card f2"><span class="ic">✦</span><div><strong>Weekly insight</strong><span>You're 15% under budget</span></div></div>
+        <div class="float-card f3"><span class="ic">🧺</span><div><strong>Auto-categorised</strong><span>Blinkit → Grocery · 96% sure</span></div></div>
+        <div class="float-card f4"><span class="ic">◈</span><div><strong>Privacy mode</strong><span>Everything stays on your device</span></div></div>
+
+        <div class="phone" id="phone">
+          <div class="screen">
+            <div class="statusbar">
+              <span>9:41</span><span class="island"></span>
+              <span class="status-icons">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 17h3v4H2zm5-4h3v8H7zm5-4h3v12h-3zm5-5h3v17h-3z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="4" y="9" width="12" height="6" rx="1" fill="currentColor"/><path d="M21 10v4"/></svg>
+              </span>
+            </div>
+
+            <div class="app-scroll">
+              <header class="app-head">
+                <div><div class="app-brand">PULSE</div><div class="app-date" id="dayLabel">Spent · day 25 of 30</div></div>
+                <button class="head-btn" onclick="openSheet()" aria-label="More">···</button>
+              </header>
+
+              <button class="ai-banner" onclick="openCompanion()">
+                <span class="mini-orb"></span>
+                <span><strong>PULSE AI companion</strong><small id="phoneAiLine">Analyzing your spending…</small></span>
+                <span class="chev">›</span>
+              </button>
+
+              <div class="stats">
+                <div class="stat"><div class="stat-label">Spent today</div><div class="stat-value" id="statToday">₹0</div></div>
+                <div class="stat"><div class="stat-label">Month</div><div class="stat-value" id="statMonth">₹0</div></div>
+                <div class="stat gold"><div class="stat-label">Left</div><div class="stat-value" id="statLeft">₹0</div></div>
+              </div>
+
+              <div class="filters">
+                <div class="chips" id="categoryChips">
+                  <button class="chip active" data-category="All">All</button>
+                  <button class="chip" data-category="Food">Food</button>
+                  <button class="chip" data-category="Grocery">Grocery</button>
+                  <button class="chip" data-category="Salary">Salary</button>
+                  <button class="chip" data-category="Travel">Travel</button>
+                  <button class="chip" data-category="Shopping">Shopping</button>
+                  <button class="chip" data-category="Bills">Bills</button>
+                </div>
+                <div class="periods">
+                  <button class="period active" data-range="All">All</button>
+                  <button class="period" data-range="Daily">Day</button>
+                  <button class="period" data-range="Weekly">Week</button>
+                  <button class="period" data-range="Monthly">Month</button>
+                </div>
+              </div>
+
+              <section class="rhythm">
+                <div class="rhythm-head"><span class="rhythm-title">Month pulse</span><span class="rhythm-total" id="pulseTotal">₹0</span></div>
+                <div class="chart" id="chart"></div>
+                <div class="chart-dates"><span id="chartStart">—</span><span>TODAY</span></div>
+              </section>
+
+              <div class="groups" id="transactionsListFeed"></div>
+            </div>
+
+            <button class="actions" onclick="openSheet()">⌄&nbsp; Actions — add · import · auto-sort</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trusted">
+      <p>Trusted by people who'd rather see a clear picture than a spreadsheet</p>
+      <div class="ticker-track" id="tickerTrack"></div>
+      <div class="trusted-row"><span>Northwind</span><span>Loop</span><span>Basis</span><span>Studio Nine</span><span>Nova</span></div>
+    </div>
+  </header>
+
+  <!-- ================= AI COMPANION ================= -->
+  <section class="section companion" id="companion">
+    <div class="wrap comp-head reveal">
+      <div class="eyebrow"><i></i> Meet your money companion</div>
+      <h2 class="display">Your AI, right in the flow.</h2>
+      <p class="lede" style="margin:12px auto 0;">PULSE watches the numbers, explains the why, and tells you when something needs attention.</p>
+    </div>
+
+    <div class="wrap comp-stage reveal">
+      <div class="comp-center">
+        <div class="comp-screen">
+          <div class="orb"></div>
+          <div class="comp-brand"><i></i> PULSE</div>
+          <div class="comp-tag">Your AI-powered money companion</div>
+          <div class="comp-lock">◈ Bank-level encryption · on-device learning</div>
+        </div>
+      </div>
+
+      <div class="comp-card dark cc1">
+        <div class="k">Available balance</div>
+        <div class="v" id="compBalance">₹0</div>
+        <div class="s" id="compDelta">— this month</div>
+      </div>
+
+      <div class="comp-card cc2">
+        <div class="k">Spending · this week</div>
+        <div class="v" id="compSpend">₹0</div>
+        <div class="mini-bars" id="compBars"></div>
+      </div>
+
+      <div class="comp-card cc3">
+        <div class="k">Saved this month</div>
+        <div class="v" id="compSaved">₹0</div>
+        <div class="s">↗ healthier than last month</div>
+      </div>
+
+      <div class="comp-card cc4">
+        <div class="k">Food spending</div>
+        <div class="v" id="compFood">₹0</div>
+        <div class="s down" id="compFoodTrend">−12% vs last week</div>
+      </div>
+
+      <div class="comp-card cc5">
+        <div class="k">Emergency fund</div>
+        <div class="v" id="compFund">₹0</div>
+        <div class="progress"><i id="compFundBar" style="width:64%"></i></div>
+        <div class="k" style="margin-top:6px;">64% of ₹1,00,000 goal</div>
+      </div>
+
+      <div class="comp-card cc6">
+        <div class="k">✦ PULSE AI</div>
+        <div class="s" id="compInsight">Analyzing your transactions…</div>
+      </div>
+    </div>
+
+    <div class="wrap" style="display:flex;justify-content:center;margin-top:34px;">
+      <button class="pill-btn" onclick="openCompanion()">Open AI companion →</button>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section" id="features">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">Why PULSE</div><h2 class="display">Less bookkeeping.<br>More living.</h2></div>
+        <div class="head-side"><p class="lede">PULSE does the quiet work in the background so your money always makes sense at a glance.</p></div>
+      </div>
+    </div>
+    <div class="wrap feature-grid reveal">
+      <article class="feature sq-card"><div class="feature-ico">✦</div><h3>Auto-categorised</h3><p>A merchant appears, PULSE recognises it — grocery, coffee, cab, salary — and files it without you lifting a finger.</p></article>
+      <article class="feature sq-card"><div class="feature-ico">◎</div><h3>Learns from you</h3><p>Correct it once and it remembers forever. Every correction becomes a rule for the next statement you import.</p></article>
+      <article class="feature sq-card"><div class="feature-ico">↻</div><h3>Always in sync</h3><p>Add a charge on the website, see it on your phone. Balances, pulse chart and insights refresh together.</p></article>
+    </div>
+  </section>
+
+  <!-- ================= PAPER GUIDE ================= -->
+  <section class="section paper-section" id="guide">
+    <div class="wrap comp-head reveal">
+      <div class="eyebrow"><i></i> How it works</div>
+      <h2 class="display">Your money, on one card.</h2>
+      <p class="lede" style="margin:12px auto 0;">A simple flow for real life: connect, spend, categorise, understand. No spreadsheets, no manual entry.</p>
+    </div>
+
+    <div class="wrap paper-stage reveal">
+      <button class="paper-nav prev" onclick="rotateSheets(-1)" aria-label="Previous">‹</button>
+
+      <div class="paper-sheet sheet-back" id="paperBack">
+        <h3>Setting up <span>PULSE</span></h3>
+        <p class="sub">Follow these simple steps to connect your account and let PULSE handle the rest.</p>
+        <div class="lead">To connect your bank:</div>
+        <ol class="steps-list">
+          <li>Open PULSE and choose <strong>My bank account</strong>.</li>
+          <li>Enter your bank name, account number and opening balance.</li>
+          <li>Import a statement or paste UPI transactions.</li>
+          <li>Confirm a category once — PULSE learns it forever.</li>
+          <li>Your dashboard updates instantly across web and app.</li>
+        </ol>
+      </div>
+
+      <div class="paper-sheet sheet-front" id="paperFront">
+        <h3>Using PULSE <span>every day</span></h3>
+        <p class="sub">Turn on the categories you want PULSE to watch. It categorises every charge and flags anything unusual.</p>
+        <div class="toggle-list">
+          <div class="toggle-row"><span>Dining &amp; coffee</span><button class="switch on" onclick="toggleSwitch(this)"></button></div>
+          <div class="toggle-row"><span>Grocery &amp; bills</span><button class="switch on" onclick="toggleSwitch(this)"></button></div>
+          <div class="toggle-row"><span>Travel &amp; shopping</span><button class="switch" onclick="toggleSwitch(this)"></button></div>
+        </div>
+        <div class="bank-card">
+          <div class="row"><span>PULSE</span><span>✦ AI ACCOUNT</span></div>
+          <div class="num">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4092</div>
+          <div class="row"><span>VIRAJ KUMAR</span><span class="visa">PULSE</span></div>
+        </div>
+      </div>
+
+      <button class="paper-nav next" onclick="rotateSheets(1)" aria-label="Next">›</button>
+    </div>
+  </section>
+
+  <!-- ================= AI ================= -->
+  <section class="section dark" id="ai">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">Adaptive intelligence</div><h2 class="display">An AI that learns<br>your money.</h2></div>
+        <div class="head-side"><p class="lede">Type any merchant and watch PULSE decide — then correct it once and it remembers forever.</p><button class="pill-btn gold" style="margin-top:16px;" onclick="autoTidy()">✦ Auto-sort everything</button></div>
+      </div>
+      <div class="ai-status-strip">
+        <div class="status-item"><div class="status-live"><i></i><div><strong>PULSE Adaptive Intelligence</strong><small id="aiEngineMode">local-learning engine</small></div></div><small>Live</small></div>
+        <div class="status-item"><div><strong>Auto-sorted</strong><small>entries tidied</small></div><span class="big" id="aiTidyCount">0</span></div>
+        <div class="status-item"><div><strong>Rules learned</strong><small>from corrections</small></div><span class="big" id="aiLearnedCount">0</span></div>
+      </div>
+      <div class="ai-grid reveal">
+        <div class="console sq-panel">
+          <div class="console-head"><h3>Live classifier</h3><div class="console-sub">Try a merchant name below.</div></div>
+          <div class="ai-input-row"><input id="aiMerchantInput" placeholder="e.g. Blinkit Grocery" value="Blinkit Grocery"><button class="btn-gold" onclick="classifyMerchant()">Classify</button></div>
+          <div class="ai-samples"><button onclick="sampleAi(this)">Blinkit Grocery</button><button onclick="sampleAi(this)">Swiggy</button><button onclick="sampleAi(this)">Netflix</button><button onclick="sampleAi(this)">Apollo Pharmacy</button></div>
+          <div class="ai-result"><div class="label">Prediction</div><div class="value" id="aiCategory">Waiting…</div><div class="ai-bar"><i id="aiConfidenceBar"></i></div><div class="ai-reason" id="aiReason">Run the classifier to see a prediction.</div><span class="ai-source" id="aiSource">idle</span></div>
+        </div>
+        <div class="console sq-panel">
+          <div class="console-head"><h3>Ledger insights</h3><div class="console-sub">Generated from your live transactions.</div></div>
+          <div class="insight-list" id="aiInsights"></div>
+          <div class="insight-foot">Projected month-end spend: <strong id="aiProjected">₹0</strong> · tap ✎ on any transaction to teach PULSE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SYNC ================= -->
+  <section class="section" id="sync">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">One source of truth</div><h2 class="display">From statement<br>to insight.</h2></div>
+        <div class="head-side"><p class="lede">One connected flow: connect your bank, import a statement, and let the AI keep it tidy.</p></div>
+      </div>
+    </div>
+    <div class="wrap sync-card sq-hero reveal">
+      <h3 style="font-size:22px;font-weight:700;">Three steps. Then it runs itself.</h3>
+      <div class="sync-grid">
+        <div class="sync-step"><strong>01 · Connect</strong><p>Add your real bank, account number and opening balance. Your figures become the baseline.</p></div>
+        <div class="sync-step"><strong>02 · Import</strong><p>Paste UPI text or upload a CSV. PULSE parses, categorises and balances every entry automatically.</p></div>
+        <div class="sync-step"><strong>03 · Learn</strong><p>Fix any category you disagree with. The rule is remembered and applied to future imports.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section class="section dark" id="download">
+    <div class="wrap reveal">
+      <div class="section-head">
+        <div><div class="eyebrow">Install anywhere</div><h2 class="display">Take PULSE<br>with you.</h2></div>
+        <div class="head-side"><p class="lede">Run the standalone desktop app — no browser needed — or install the web app on your phone.</p></div>
+      </div>
+    </div>
+    <div class="wrap download-wrap reveal">
+      <div class="download-card sq-panel">
+        <h3>One tap to install</h3>
+        <p>Scan the code with your camera, or tap Install below. On iPhone, use Safari → Share → Add to Home Screen. On Android, choose Install app from the menu.</p>
+        <div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=http://10.129.180.20:4000" alt="Scan to install"></div>
+        <div class="url-row"><input type="text" readonly value="http://10.129.180.20:4000" id="phoneAppUrlInput"><button class="btn btn-quiet" onclick="copyPhoneUrl()">Copy</button></div>
+        <div class="download-actions"><button class="btn btn-gold-solid" onclick="installApp()">Install app</button><button class="btn btn-quiet" onclick="exportBackup()">Download data</button></div>
+      </div>
+      <div class="steps">
+        <div class="step"><strong>iPhone · Safari</strong><ol><li>Scan the QR or open the link</li><li>Tap Share</li><li>Add to Home Screen</li></ol></div>
+        <div class="step"><strong>Android · Chrome</strong><ol><li>Scan the QR or open the link</li><li>Tap the menu</li><li>Install app</li></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer"><div class="wrap"><div class="footer-links"><a href="#top">Overview</a><a href="#features">Features</a><a href="#ai">AI manager</a><a href="#download">Download</a><button onclick="openSqlStudio()">SQL Studio</button><button onclick="openBankModal()">Bank settings</button></div><hr><p>PULSE is a personal finance demo. AI categorisation runs locally by default; set OPENAI_API_KEY for model-assisted classification. Figures come from the active ledger.</p></div></footer>
+
+  <!-- ================= OVERLAYS ================= -->
+  <div class="overlay" id="actionSheetLayer">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="grip"></div>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer');openModal('txModalLayer')"><span>Add transaction</span><span>＋</span></button>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer');openStatementModal()"><span>Import statement</span><span>↧</span></button>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer');openCompanion()"><span>AI companion</span><span>✦</span></button>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer');autoTidy()"><span>Auto-sort with AI</span><span>✦</span></button>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer');openBankModal()"><span>My bank account</span><span>⌂</span></button>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer');openSqlStudio()"><span>SQL studio</span><span>⌘</span></button>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer');openPhoneAppModal()"><span>Install on phone</span><span>◫</span></button>
+      <button class="sheet-item" onclick="closeModal('actionSheetLayer')"><span>Cancel</span><span>✕</span></button>
+    </div>
+  </div>
+
+  <div class="overlay center" id="txModalLayer">
+    <div class="dialog" onclick="event.stopPropagation()">
+      <div class="dialog-head"><h3 class="dialog-title">Add transaction</h3><button class="close" onclick="closeModal('txModalLayer')">✕</button></div>
+      <form id="txForm" onsubmit="handleTransactionSubmit(event)">
+        <label class="input-label" for="inputAmount">Amount (<span class="currency-symbol-label">₹</span>)</label><input type="number" step="0.01" min="1" id="inputAmount" value="350" required>
+        <label class="input-label" for="inputMerchant">Merchant / purpose</label><input type="text" id="inputMerchant" value="Swiggy Delivery" required>
+        <label class="input-label">Category — or let AI decide</label><button type="button" class="cat-choice" style="width:100%;justify-content:space-between;" onclick="openCategoryModal()"><span id="selectedCategoryPill"><span>☕</span> <span id="selectedCategoryLabel">AI decides</span></span><span>⌄</span></button>
+        <label class="input-label">Payment mode</label><div class="modes" id="paymentModes"><button type="button" class="chip active" data-mode="UPI">UPI</button><button type="button" class="chip" data-mode="Card">Card</button><button type="button" class="chip" data-mode="Cash">Cash</button><button type="button" class="chip" data-mode="Bank transfer">Bank</button></div>
+        <div class="dialog-actions"><button type="button" class="btn btn-quiet" onclick="closeModal('txModalLayer')">Cancel</button><button type="submit" class="btn btn-gold-solid">Record</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay center" id="realSetupModalLayer">
+    <div class="dialog" onclick="event.stopPropagation()">
+      <div class="dialog-head"><h3 class="dialog-title">My bank account</h3><button class="close" onclick="closeModal('realSetupModalLayer')">✕</button></div>
+      <p class="dialog-copy">Set your real details. Every figure updates instantly.</p>
+      <form onsubmit="handleRealAccountSetup(event)">
+        <label class="input-label" for="realUserNameInput">Your name</label><input id="realUserNameInput" value="Viraj Kumar" required>
+        <label class="input-label" for="realBankNameInput">Bank name</label><input id="realBankNameInput" value="HDFC Bank" required>
+        <label class="input-label" for="realAccountNoInput">Account number</label><input id="realAccountNoInput" value="501002948192" required>
+        <div class="grid-2"><div><label class="input-label" for="realBalanceInput">Opening balance</label><input type="number" step="0.01" id="realBalanceInput" value="66580" required></div><div><label class="input-label" for="realCurrencyInput">Currency</label><select id="realCurrencyInput"><option value="₹" selected>₹ INR</option><option value="$">$ USD</option><option value="€">€ EUR</option><option value="£">£ GBP</option></select></div></div>
+        <div class="dialog-actions"><button type="button" class="btn btn-quiet" onclick="closeModal('realSetupModalLayer')">Cancel</button><button type="submit" class="btn btn-gold-solid">Save</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay center" id="statementModalLayer">
+    <div class="dialog wide" onclick="event.stopPropagation()">
+      <div class="dialog-head"><h3 class="dialog-title">Import statement</h3><button class="close" onclick="closeModal('statementModalLayer')">✕</button></div>
+      <div class="notice"><b>No passwords.</b> Paste UPI / card debits or upload a CSV — PULSE categorises and learns automatically.</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><label class="input-label" for="statementCsvText" style="margin:0;">Statement / UPI export</label><button type="button" class="inline-link" onclick="loadSampleStatement()">Load sample</button></div>
+      <textarea id="statementCsvText" style="margin-top:8px;" placeholder="Date, Merchant, Category, Amount"></textarea>
+      <div class="upload-row"><span>Or upload .csv / .txt</span><input type="file" id="statementFileInput" accept=".csv,.txt" onchange="handleStatementFileUpload(event)"></div>
+      <div class="dialog-actions"><button type="button" class="btn btn-quiet" onclick="closeModal('statementModalLayer')">Cancel</button><button type="button" class="btn btn-gold-solid" onclick="importStatementCsv()">Sync</button></div>
+    </div>
+  </div>
+
+  <div class="overlay center" id="catModalLayer">
+    <div class="dialog" onclick="event.stopPropagation()"><div class="dialog-head"><h3 class="dialog-title" id="catModalTitle">Select category</h3><button class="close" onclick="closeModal('catModalLayer')">✕</button></div><div class="cat-grid" id="catGrid"></div></div>
+  </div>
+
+  <div class="overlay center" id="phoneAppModalLayer">
+    <div class="dialog" onclick="event.stopPropagation()">
+      <div class="dialog-head"><h3 class="dialog-title">Install on your phone</h3><button class="close" onclick="closeModal('phoneAppModalLayer')">✕</button></div>
+      <p class="dialog-copy">Add PULSE to your home screen and use it like a native app.</p>
+      <div style="text-align:center;"><div class="qr-frame"><img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=http://10.129.180.20:4000" alt="Scan"></div></div>
+      <div class="url-row"><input type="text" readonly value="http://10.129.180.20:4000" id="phoneModalUrlInput"><button class="btn btn-quiet" onclick="copyPhoneUrl()">Copy</button></div>
+      <button class="btn btn-gold-solid" style="width:100%;margin-top:14px;" onclick="installApp()">Install app</button>
+    </div>
+  </div>
+
+  <div class="overlay center" id="companionModalLayer">
+    <div class="dialog wide" onclick="event.stopPropagation()">
+      <div class="dialog-head"><h3 class="dialog-title">✦ PULSE AI companion</h3><button class="close" onclick="closeModal('companionModalLayer')">✕</button></div>
+      <p class="dialog-copy">Ask about a merchant or what your spending is telling you.</p>
+      <div class="comp-chat" id="compChat"></div>
+      <div class="comp-ask"><input id="compQuestion" placeholder="Ask PULSE AI…"><button onclick="askCompanion()">Ask</button></div>
+    </div>
+  </div>
+
+  <div class="overlay center" id="sqlTerminalModal">
+    <div class="dialog wide" onclick="event.stopPropagation()">
+      <div class="dialog-head"><h3 class="dialog-title">SQL studio</h3><button class="close" onclick="closeModal('sqlTerminalModal')">✕</button></div>
+      <div class="sql-examples"><button onclick="setSql(this)">SELECT * FROM transactions ORDER BY tx_id DESC</button><button onclick="setSql(this)">SELECT category, SUM(amount) FROM transactions GROUP BY category</button></div>
+      <div class="sql-box"><textarea id="sqlTerminalCode">SELECT * FROM transactions ORDER BY tx_id DESC;</textarea><button class="sql-run" onclick="runSqlTerminalQuery()">Run query</button></div>
+      <div class="sql-status" id="sqlExecutionMsg">Ready</div>
+      <div class="sql-scroll"><table id="sqlResultGrid"><thead id="sqlGridHead"></thead><tbody id="sqlGridBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script>
+    /* ===================================================================
+       STATE
+       =================================================================== */
+    const state = {
+      transactions: [], accounts: [], metrics: null, aiStatus: null, aiInsights: null,
+      currency: '₹', category: 'All', range: 'All',
+      selectedCategory: '', selectedIcon: '', paymentMode: 'UPI',
+      editingTxId: null, installPrompt: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const icons = { Food: '☕', Grocery: '🧺', Salary: '💵', Travel: '✈️', Shopping: '🛍️', Entertainment: '🎟️', Bills: '🧾', Health: '💊', Transfer: '⇄' };
+
+    function toast(msg, kind = '') {
+      const el = document.createElement('div');
+      el.className = `toast ${kind}`;
+      el.textContent = msg;
+      $('toasts').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; }, 2500);
+      setTimeout(() => el.remove(), 2900);
+    }
+
+    async function api(path, options) {
+      const res = await fetch(path, options);
+      const data = await res.json();
+      if (!data.success && data.message) throw new Error(data.message);
+      return data;
+    }
+
+    function money(v, d = 0) {
+      const n = Number(v) || 0;
+      try {
+        return new Intl.NumberFormat('en-IN', { style: 'currency', currency: state.currency === '₹' ? 'INR' : state.currency, minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+      } catch (_) { return `${state.currency}${n.toLocaleString('en-IN')}`; }
+    }
+
+    function escapeHtml(v) {
+      return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function dayKey(value) {
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return 'unknown';
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function groupLabel(value) {
+      const d = new Date(value);
+      if (Number.isNaN(d.getTime())) return 'Earlier';
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const y = new Date(t); y.setDate(y.getDate() - 1);
+      if (d >= t) return 'Today';
+      if (d >= y) return 'Yesterday';
+      return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+    }
+
+    function initials(name) {
+      return String(name || 'P').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    }
+
+    /* ===================================================================
+       DATA
+       =================================================================== */
+    async function hydrate() {
+      try {
+        const q = new URLSearchParams();
+        if (state.category !== 'All') q.set('category', state.category);
+        if (state.range !== 'All') q.set('range', state.range);
+
+        const [m, a, t, ai, ins] = await Promise.all([
+          api('/api/metrics'), api('/api/accounts'), api(`/api/transactions?${q}`),
+          api('/api/ai/status'), api('/api/ai/insights')
+        ]);
+
+        state.metrics = m.metrics;
+        state.accounts = a.accounts;
+        state.currency = (a.accounts[0] && a.accounts[0].currency) || '₹';
+        state.transactions = t.transactions;
+        state.aiStatus = ai.status;
+        state.aiInsights = ins.insights;
+
+        document.querySelectorAll('.currency-symbol-label').forEach(el => el.textContent = state.currency);
+        renderHeroMeta();
+        renderStats();
+        renderChart();
+        renderFeed();
+        renderAI();
+        renderCompanion();
+      } catch (err) { toast('Sync failed — ' + err.message, 'error'); }
+    }
+
+    function renderHeroMeta() {
+      const set = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+      set('heroIncome', money(state.metrics?.income || 0));
+      set('heroRules', state.aiStatus?.learnedRules ?? 0);
+      set('heroTidy', state.aiStatus?.autoTidied ?? 0);
+      set('aiEngineMode', state.aiStatus ? `${state.aiStatus.mode} engine` : 'local-learning engine');
+    }
+
+    function renderStats() {
+      const now = new Date();
+      $('dayLabel').textContent = `Spent · day ${now.getDate()} of ${new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()}`;
+      const today = dayKey(now);
+      const monthAgo = new Date(now); monthAgo.setDate(monthAgo.getDate() - 30);
+      let day = 0, month = 0;
+      state.transactions.forEach(tx => {
+        const amt = Math.abs(Number(tx.amount) || 0);
+        const key = dayKey(tx.date || tx.created_at);
+        if (Number(tx.amount) < 0 && key === today) day += amt;
+        if (Number(tx.amount) < 0 && new Date(tx.date || tx.created_at) >= monthAgo) month += amt;
+      });
+      $('statToday').textContent = money(day);
+      $('statMonth').textContent = money(month);
+      $('statLeft').textContent = money(state.accounts[0] ? state.accounts[0].balance : 0);
+      $('pulseTotal').textContent = money(month);
+    }
+
+    function renderChart() {
+      const chart = $('chart');
+      const end = new Date(); end.setHours(0, 0, 0, 0);
+      const buckets = [];
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(end); d.setDate(d.getDate() - i);
+        const key = dayKey(d);
+        let total = 0;
+        state.transactions.forEach(tx => {
+          if (Number(tx.amount) < 0 && dayKey(tx.date || tx.created_at) === key) total += Math.abs(tx.amount);
+        });
+        buckets.push({ date: d, total });
+      }
+      const max = Math.max(1, ...buckets.map(b => b.total));
+      chart.innerHTML = buckets.map((b, i) => {
+        const hot = i === buckets.length - 1;
+        const h = b.total > 0 ? Math.max(8, (b.total / max) * 100) : 4;
+        return `<div class="bar-wrap" title="${b.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${money(b.total)}">
+          <div class="bar ${hot ? 'hot' : ''}" style="height:${h}%"></div>
+          ${hot && b.total > 0 ? `<span class="bar-tip" style="bottom:${h}%">${money(b.total)}</span>` : ''}
+        </div>`;
+      }).join('');
+      $('chartStart').textContent = buckets[0].date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }).toUpperCase();
+    }
+
+    function renderFeed() {
+      const feed = $('transactionsListFeed');
+      if (!state.transactions.length) { feed.innerHTML = '<div class="empty">No charges in this view</div>'; return; }
+      const groups = new Map();
+      state.transactions.forEach(tx => {
+        const label = groupLabel(tx.date || tx.created_at);
+        if (!groups.has(label)) groups.set(label, []);
+        groups.get(label).push(tx);
+      });
+      feed.innerHTML = [...groups.entries()].map(([label, items]) => {
+        const total = items.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        return `<div class="group">
+          <div class="group-head"><span class="group-title">${escapeHtml(label)}</span><span class="group-total">${total < 0 ? '−' : '+'}${money(Math.abs(total))}</span></div>
+          ${items.map(tx => {
+            const credit = Number(tx.amount) > 0;
+            const cat = tx.category || 'Transfer';
+            const d = new Date(tx.date || tx.created_at);
+            const time = Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+            const tag = tx.aiSuggested ? `<span class="ai-dot">✦ AI</span>` : '';
+            return `<div class="tx">
+              <div class="avatar ${escapeHtml(cat)}">${initials(tx.merchant || tx.title || cat)}</div>
+              <div class="tx-main">
+                <div class="tx-title">${escapeHtml(tx.merchant || tx.title || cat)}</div>
+                <div class="tx-sub">${time ? escapeHtml(time) + ' · ' : ''}${escapeHtml(cat)} ${tag}</div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amt ${credit ? 'in' : ''}">${credit ? '+' : '−'}${money(Math.abs(tx.amount))}</div>
+                <button class="tx-edit" title="Teach PULSE" onclick="editTxCategory(${tx.tx_id})">✎</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      }).join('');
+    }
+
+    function renderAI() {
+      const i = state.aiInsights;
+      if (!i) return;
+      $('aiInsights').innerHTML = (i.notes || []).map(n => `<div class="insight"><b>✦</b><span>${escapeHtml(n)}</span></div>`).join('');
+      $('aiTidyCount').textContent = i.autoTidied ?? 0;
+      $('aiLearnedCount').textContent = i.learnedRules ?? 0;
+      $('aiProjected').textContent = money(i.projectedMonthEnd || 0);
+    }
+
+    /* ===================================================================
+       NAV + MOTION
+       =================================================================== */
+    function initNav() {
+      const nav = $('nav');
+      const links = [...document.querySelectorAll('.nav-link')];
+      links.forEach(link => link.addEventListener('click', () => {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        document.getElementById(link.dataset.target).scrollIntoView({ behavior: 'smooth' });
+      }));
+
+      nav.addEventListener('pointermove', e => {
+        const r = nav.getBoundingClientRect();
+        nav.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        nav.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', scrollY > 20);
+        const max = document.documentElement.scrollHeight - innerHeight;
+        $('navProgress').style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+        $('phone').style.transform = `translateY(${Math.min(scrollY * 0.035, 22)}px)`;
+
+        const ids = ['top', 'features', 'guide', 'ai', 'download'];
+        let current = 'top';
+        ids.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 160) current = id; });
+        links.forEach(l => l.classList.toggle('active', l.dataset.target === current));
+      }, { passive: true });
+      window.dispatchEvent(new Event('scroll'));
+    }
+
+    function initReveals() {
+      const items = document.querySelectorAll('.reveal:not(.in)');
+      if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      items.forEach(el => io.observe(el));
+    }
+
+    function buildTicker() {
+      const cats = ['✦ AUTO-CATEGORISED', '✦ LEARNS FROM YOU', '✦ ALWAYS IN SYNC', '✦ AI MANAGER', '✦ INSTALL ANYWHERE'];
+      const html = cats.map(c => `<span>${c}</span>`).join('');
+      $('tickerTrack').innerHTML = html + html;
+    }
+
+    function buildCategoryPicker() {
+      const list = state.aiStatus?.categories || ['Food', 'Grocery', 'Salary', 'Travel', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Transfer'];
+      $('catGrid').innerHTML = list.map(c => `<button class="cat-choice" onclick="setCategoryChoice('${c}','${icons[c] || '⇄'}',this)"><span>${icons[c] || '⇄'}</span><span>${c}</span></button>`).join('');
+    }
+
+    /* ===================================================================
+       FILTERS
+       =================================================================== */
+    document.querySelectorAll('.chip[data-category]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-category]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.category = btn.dataset.category;
+      hydrate();
+    }));
+    document.querySelectorAll('.period').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.period').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.range = btn.dataset.range;
+      hydrate();
+    }));
+    document.querySelectorAll('.chip[data-mode]').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.paymentMode = btn.dataset.mode;
+    }));
+
+    /* ===================================================================
+       AI ACTIONS
+       =================================================================== */
+    function sampleAi(el) { $('aiMerchantInput').value = el.textContent; classifyMerchant(); }
+
+    async function classifyMerchant() {
+      const merchant = $('aiMerchantInput').value.trim();
+      if (!merchant) { toast('Enter a merchant name.', 'error'); return; }
+      try {
+        const data = await api('/api/ai/classify', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ merchant })
+        });
+        const p = data.prediction;
+        $('aiCategory').textContent = `${icons[p.category] || '✦'} ${p.category}`;
+        $('aiConfidenceBar').style.width = `${Math.round(p.confidence * 100)}%`;
+        $('aiReason').textContent = p.reason;
+        $('aiSource').textContent = `${p.source} · ${Math.round(p.confidence * 100)}% confident`;
+      } catch (err) { toast(err.message, 'error'); }
+    }
+
+    async function autoTidy() {
+      try {
+        const data = await api('/api/ai/autocategorize', { method: 'POST' });
+        toast(data.message);
+        await hydrate();
+      } catch (err) { toast(err.message, 'error'); }
+    }
+
+    function editTxCategory(id) {
+      state.editingTxId = id;
+      $('catModalTitle').textContent = 'Teach PULSE';
+      buildCategoryPicker();
+      openModal('catModalLayer');
+    }
+
+    async function setCategoryChoice(name, icon, element) {
+      document.querySelectorAll('.cat-choice').forEach(c => c.classList.remove('selected'));
+      element.classList.add('selected');
+
+      if (state.editingTxId) {
+        try {
+          const data = await api(`/api/transactions/${state.editingTxId}/category`, {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ category: name })
+          });
+          toast(data.message);
+          state.editingTxId = null;
+          closeModal('catModalLayer');
+          await hydrate();
+        } catch (err) { toast(err.message, 'error'); }
+        return;
+      }
+
+      state.selectedCategory = name;
+      state.selectedIcon = icon;
+      $('selectedCategoryPill').innerHTML = `<span>${icon}</span> <span>${name}</span>`;
+      closeModal('catModalLayer');
+    }
+
+    /* ===================================================================
+       MODALS / INSTALL
+       =================================================================== */
+    /* ---------- AI companion ---------- */
+    function renderCompanion() {
+      const m = state.metrics || {};
+      const i = state.aiInsights || {};
+      const spends = state.transactions.filter(t => Number(t.amount) < 0);
+      const food = spends.filter(t => (t.category || '').toLowerCase() === 'food')
+        .reduce((s, t) => s + Math.abs(Number(t.amount)), 0);
+      const week = spends.filter(t => (Date.now() - new Date(t.date || t.created_at).getTime()) <= 7 * 86400000)
+        .reduce((s, t) => s + Math.abs(Number(t.amount)), 0);
+      const saved = Math.max(0, Number(m.netSavings) || 0);
+
+      $('compBalance').textContent = money(m.totalLiquidity || 0);
+      $('compDelta').textContent = `${m.savingsRate || 0}% retained this month`;
+      $('compSpend').textContent = money(week);
+      $('compSaved').textContent = money(saved);
+      $('compFood').textContent = money(food);
+      $('compFund').textContent = money(Math.min(saved, 100000));
+      $('compFundBar').style.width = `${Math.min(100, (saved / 100000) * 100)}%`;
+      $('compInsight').textContent = (i.notes && i.notes[0]) || 'Analyzing your transactions…';
+      $('phoneAiLine').textContent = (i.notes && i.notes[0]) || 'Analyzing your spending…';
+
+      const days = [0, 0, 0, 0, 0, 0, 0];
+      spends.forEach(t => {
+        const d = new Date(t.date || t.created_at);
+        const idx = Math.floor((Date.now() - d.getTime()) / 86400000);
+        if (idx >= 0 && idx < 7) days[6 - idx] += Math.abs(Number(t.amount));
+      });
+      const max = Math.max(1, ...days);
+      $('compBars').innerHTML = days.map(v => `<i style="height:${Math.max(4, (v / max) * 100)}%"></i>`).join('');
+    }
+
+    function openCompanion() {
+      openModal('companionModalLayer');
+      renderCompanionChat();
+    }
+
+    function renderCompanionChat() {
+      const notes = (state.aiInsights && state.aiInsights.notes) || ['I am reading your ledger.'];
+      $('compChat').innerHTML = `<div class="bubble ai">Hi — I'm PULSE AI. ${notes[0]}</div>` +
+        `<div class="bubble ai">Ask me about a merchant, a category, or your spending pattern.</div>`;
+    }
+
+    async function askCompanion() {
+      const input = $('compQuestion');
+      const text = input.value.trim();
+      if (!text) return;
+      const chat = $('compChat');
+      chat.insertAdjacentHTML('beforeend', `<div class="bubble me">${escapeHtml(text)}</div>`);
+      input.value = '';
+      try {
+        const data = await api('/api/ai/classify', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ merchant: text })
+        });
+        const p = data.prediction;
+        chat.insertAdjacentHTML('beforeend', `<div class="bubble ai">That looks like <strong>${p.category}</strong> — ${p.reason}. I'm ${Math.round(p.confidence * 100)}% confident.</div>`);
+      } catch (err) {
+        const notes = (state.aiInsights && state.aiInsights.notes) || [];
+        chat.insertAdjacentHTML('beforeend', `<div class="bubble ai">${escapeHtml(notes[0] || err.message)}</div>`);
+      }
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function startHere(event) {
+      event.preventDefault();
+      toast(`Thanks — ${$('startEmail').value} is on the list`);
+      openModal('txModalLayer');
+    }
+
+    function toggleSwitch(el) { el.classList.toggle('on'); toast(el.classList.contains('on') ? 'Category tracking on' : 'Category tracking off'); }
+
+    let sheetAngle = 0;
+    function rotateSheets(dir) {
+      sheetAngle += dir * 8;
+      const front = $('paperFront');
+      const back = $('paperBack');
+      if (front) front.style.transform = `rotate(${5 + sheetAngle}deg)`;
+      if (back) back.style.transform = `rotate(${-12 + sheetAngle}deg) translate(-90px, 46px)`;
+    }
+
+    function openSheet() { openModal('actionSheetLayer'); }
+    function openModal(id) { $(id).classList.add('open'); }
+    function closeModal(id) { $(id).classList.remove('open'); }
+    function openBankModal() { openModal('realSetupModalLayer'); }
+    function openStatementModal() { openModal('statementModalLayer'); }
+    function openCategoryModal() { state.editingTxId = null; $('catModalTitle').textContent = 'Select category'; buildCategoryPicker(); openModal('catModalLayer'); }
+    function openPhoneAppModal() { openModal('phoneAppModalLayer'); }
+
+    document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeModal(o.id); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(o => closeModal(o.id)); });
+
+    async function handleTransactionSubmit(event) {
+      event.preventDefault();
+      const amount = Number($('inputAmount').value);
+      const merchant = $('inputMerchant').value.trim();
+      if (!Number.isFinite(amount) || amount <= 0) { toast('Enter an amount above zero.', 'error'); return; }
+      try {
+        const data = await api('/api/transactions', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount, category: state.selectedCategory || 'Transfer', merchant, payment_type: state.paymentMode })
+        });
+        const c = data.transaction.category;
+        toast(`${money(amount)} recorded as ${c}`);
+        closeModal('txModalLayer');
+        $('inputAmount').value = '';
+        await hydrate();
+      } catch (err) { toast(err.message, 'error'); }
+    }
+
+    async function handleRealAccountSetup(event) {
+      event.preventDefault();
+      try {
+        await api('/api/user/setup-real-account', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            full_name: $('realUserNameInput').value.trim(), bank_name: $('realBankNameInput').value.trim(),
+            account_no: $('realAccountNoInput').value.trim(), initial_balance: Number($('realBalanceInput').value),
+            currency: $('realCurrencyInput').value
+          })
+        });
+        closeModal('realSetupModalLayer');
+        toast('Bank saved');
+        await hydrate();
+      } catch (err) { toast(err.message, 'error'); }
+    }
+
+    function loadSampleStatement() {
+      $('statementCsvText').value = [
+        '2026-11-25, Blinkit Grocery, , -840',
+        '2026-11-24, Amazon India, , -1899',
+        '2026-11-23, Uber, , -290',
+        '2026-11-22, Apollo Pharmacy, , -649',
+        '2026-11-20, Salary Credit, Salary, +85000'
+      ].join('\n');
+    }
+
+    function handleStatementFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => { $('statementCsvText').value = e.target.result; };
+      reader.readAsText(file);
+    }
+
+    async function importStatementCsv() {
+      const rawText = $('statementCsvText').value.trim();
+      if (!rawText) { toast('Paste or upload a statement first.', 'error'); return; }
+      try {
+        const data = await api('/api/transactions/import-statement', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rawText })
+        });
+        closeModal('statementModalLayer');
+        toast(`Imported ${data.result.importedCount} charges — auto-sorted`);
+        $('statementCsvText').value = '';
+        await hydrate();
+      } catch (err) { toast(err.message, 'error'); }
+    }
+
+    async function copyPhoneUrl() {
+      const input = $('phoneAppUrlInput');
+      try { await navigator.clipboard.writeText(input.value); toast('Link copied'); }
+      catch (_) { input.select(); document.execCommand('copy'); toast('Link copied'); }
+    }
+
+    function exportBackup() {
+      const payload = { exportedAt: new Date().toISOString(), accounts: state.accounts, metrics: state.metrics, transactions: state.transactions, ai: state.aiInsights };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'pulse-backup.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('Backup downloaded');
+    }
+
+    async function installApp() {
+      closeModal('phoneAppModalLayer');
+      if (state.installPrompt) {
+        await state.installPrompt.prompt();
+        const choice = await state.installPrompt.userChoice;
+        if (choice.outcome === 'accepted') { toast('Installing PULSE'); state.installPrompt = null; return; }
+      }
+      openPhoneAppModal();
+      toast('Use the menu to add PULSE to your home screen');
+    }
+
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); state.installPrompt = e; });
+
+    /* ===================================================================
+       SQL
+       =================================================================== */
+    function openSqlStudio() { openModal('sqlTerminalModal'); runSqlTerminalQuery(); }
+    function setSql(el) { $('sqlTerminalCode').value = el.textContent; runSqlTerminalQuery(); }
+
+    async function runSqlTerminalQuery() {
+      const status = $('sqlExecutionMsg');
+      status.textContent = 'Running…';
+      try {
+        const data = await api('/api/sql-query', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: $('sqlTerminalCode').value })
+        });
+        status.textContent = `${data.rowCount} row${data.rowCount === 1 ? '' : 's'} · ${data.executionMs} ms`;
+        const cols = data.columns || [];
+        $('sqlGridHead').innerHTML = cols.length ? `<tr>${cols.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr>` : '';
+        $('sqlGridBody').innerHTML = data.data.map(row => `<tr>${cols.map(c => `<td>${escapeHtml(row[c] ?? '—')}</td>`).join('')}</tr>`).join('');
+      } catch (err) {
+        status.textContent = err.message;
+        $('sqlGridHead').innerHTML = ''; $('sqlGridBody').innerHTML = '';
+      }
+    }
+
+    /* ===================================================================
+       BOOT
+       =================================================================== */
+    if (/Electron/i.test(navigator.userAgent)) {
+      document.body.classList.add('is-desktop');
+      const navBtn = document.querySelector('.nav-download');
+      if (navBtn) { navBtn.textContent = 'Native app'; navBtn.onclick = () => toast('PULSE is running as a standalone desktop app'); }
+      const heroBtn = document.querySelector('.hero-buttons .pill-link');
+      if (heroBtn) { heroBtn.textContent = 'Native app ✓'; heroBtn.onclick = () => toast('You are inside the PULSE desktop app'); }
+    }
+
+    initNav();
+    initReveals();
+    buildTicker();
+    hydrate();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  </script>
+</body>
+</html>

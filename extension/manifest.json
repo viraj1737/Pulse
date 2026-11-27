@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "PULSE — AI Expense Companion",
+  "short_name": "PULSE",
+  "version": "1.0.0",
+  "description": "A standalone, offline expense tracker with adaptive AI categorisation. Opens as its own app window.",
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "Open PULSE"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon-512.png"
+  },
+  "permissions": ["storage"]
+}

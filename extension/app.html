@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PULSE — AI Expense Companion</title>
+<style>
+  :root{--ink:#0b0b0d;--muted:#737985;--paper:#f5f8fb;--card:#fff;--blue:#2457e8;--cyan:#39b8e0;--gold:#d9b26a;--line:rgba(11,11,13,.09);--pill:999px;--spring:cubic-bezier(.34,1.35,.64,1)}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:linear-gradient(180deg,#eaf6fd,#d9e9f7 45%,#eef4fa);color:var(--ink);min-height:100vh;padding:16px;letter-spacing:-.01em}
+  button,input,select{font-family:inherit;color:inherit}button{cursor:pointer;border:0}
+  .head{display:flex;align-items:center;gap:10px;margin:6px 2px 18px}
+  .orb{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#bfefff,#3ba7e8 35%,#0a3b8f 75%);box-shadow:inset -5px -6px 12px rgba(0,0,0,.3),0 8px 18px rgba(15,80,170,.35)}
+  .head h1{font-size:20px;font-weight:800;letter-spacing:-.05em}.head span{display:block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:2px}
+  .head button{margin-left:auto;font-size:10px;font-weight:700;padding:8px 12px;border-radius:var(--pill);background:#fff;border:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:18px;box-shadow:0 16px 40px -22px rgba(30,70,120,.35);margin-bottom:12px}
+  .balance{background:linear-gradient(140deg,#16233c,#0a1020);color:#fff;border-color:rgba(255,255,255,.1)}
+  .balance .k{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .balance .v{font-size:38px;font-weight:780;letter-spacing:-.055em;margin:8px 0;font-variant-numeric:tabular-nums}
+  .balance .s{font-size:10px;color:#7fb8ff;font-weight:650}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .stat{background:rgba(255,255,255,.07);border-radius:15px;padding:10px}.stat b{display:block;font-size:15px;font-weight:750;margin-top:5px}.stat span{font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+  .title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px;display:flex;justify-content:space-between}
+  .chart{height:110px;display:flex;align-items:flex-end;gap:5px}
+  .bar{flex:1;min-height:4px;border-radius:5px 5px 2px 2px;background:linear-gradient(#5ab6ef,#2f6fd8);transition:height .6s cubic-bezier(.28,.75,.2,1)}
+  .bar.hot{background:var(--gold)}
+  .form-row{display:flex;gap:7px;margin-bottom:8px}
+  input,select{flex:1;min-width:0;width:100%;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:12px;outline:0}
+  input:focus,select:focus{border-color:var(--blue)}
+  .primary{padding:0 16px;height:42px;border-radius:var(--pill);background:var(--blue);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase}
+  .ghost{padding:0 14px;height:42px;border-radius:var(--pill);background:var(--paper);border:1px solid var(--line);font-size:11px;font-weight:700}
+  .tx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .tx:last-child{border:0}.ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--paper);font-size:14px;flex:0 0 auto}
+  .tx .m{flex:1;min-width:0}.tx .t{font-size:11px;font-weight:750;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tx .s{font-size:9px;color:var(--muted);margin-top:2px}.tx .a{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.tx .a.in{color:#0f9b60}
+  .tx select{width:88px;flex:0 0 auto;padding:5px 6px;font-size:9px;border-radius:9px}
+  .learned{font-size:10px;color:var(--muted);line-height:1.6}.learned b{color:var(--blue)}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--pill);font-size:11px;opacity:0;transition:opacity .25s;z-index:9}
+  .toast.on{opacity:1}
+  @keyframes rIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes bGrow{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
+  .head{animation:rIn .6s cubic-bezier(.28,.75,.2,1) both}
+  .card{animation:rIn .6s cubic-bezier(.28,.75,.2,1) backwards}
+  .card:nth-of-type(2){animation-delay:.08s}
+  .card:nth-of-type(3){animation-delay:.16s}
+  .card:nth-of-type(4){animation-delay:.24s}
+  .card:nth-of-type(5){animation-delay:.32s}
+  .card:nth-of-type(6){animation-delay:.4s}
+  .bar{transform-origin:bottom;animation:bGrow .8s cubic-bezier(.28,.75,.2,1) backwards}
+  .tx{animation:rIn .45s cubic-bezier(.28,.75,.2,1) backwards}
+  .tx:hover{transform:translateX(3px)!important}
+  .orb{animation:pulse 4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:inset -5px -6px 12px rgba(0,0,0,.3),0 8px 18px rgba(15,80,170,.35)}50%{box-shadow:inset -5px -6px 12px rgba(0,0,0,.3),0 12px 26px rgba(15,80,170,.55)}}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="orb"></div>
+    <div><h1>PULSE</h1><span>AI expense companion</span></div>
+    <button onclick="exportData()">Export</button>
+  </div>
+
+  <div class="card balance">
+    <div class="k">Available balance</div>
+    <div class="v" id="balance">₹0</div>
+    <div class="s" id="retained">— retained this month</div>
+    <div class="stats">
+      <div class="stat"><span>Spent today</span><b id="today">₹0</b></div>
+      <div class="stat"><span>This month</span><b id="month">₹0</b></div>
+      <div class="stat"><span>Learned rules</span><b id="rules">0</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="title"><span>Spending pulse · 14 days</span><span id="chartTotal">₹0</span></div>
+    <div class="chart" id="chart"></div>
+  </div>
+
+  <div class="card">
+    <div class="title"><span>Add transaction</span><span>AI decides</span></div>
+    <div class="form-row"><input id="merchant" placeholder="Merchant (e.g. Blinkit)"><input id="amount" type="number" placeholder="Amount" min="1"></div>
+    <div class="form-row">
+      <select id="category"><option value="auto">✦ Auto-categorise</option><option>Food</option><option>Grocery</option><option>Salary</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Transfer</option></select>
+      <button class="primary" onclick="addTx()">Add</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="title"><span>Recent activity</span><button class="ghost" onclick="clearData()" style="height:28px;">Reset</button></div>
+    <div id="feed"></div>
+  </div>
+
+  <div class="card">
+    <div class="title"><span>What PULSE learned</span></div>
+    <div class="learned" id="learned">Nothing yet — change a category below and PULSE will remember it.</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const KEY='pulse_extension_v1';
+const RULES={
+  Grocery:['blinkit','zepto','bigbasket','dmart','grocer','supermarket','kirana'],
+  Food:['swiggy','zomato','starbucks','cafe','coffee','pizza','burger','restaurant','dining'],
+  Travel:['uber','ola','petrol','fuel','metro','cab','flight','train'],
+  Shopping:['amazon','flipkart','myntra','shopping','mall','nykaa'],
+  Entertainment:['netflix','spotify','movie','cinema','youtube','game'],
+  Bills:['rent','electricity','internet','broadband','recharge','insurance'],
+  Health:['pharmacy','hospital','doctor','medical','gym','medicine'],
+  Salary:['salary','payroll','income','credit','refund']
+};
+const ICONS={Food:'☕',Grocery:'🧺',Salary:'💵',Travel:'✈️',Shopping:'🛍️',Entertainment:'🎟️',Bills:'🧾',Health:'💊',Transfer:'⇄'};
+
+function daysAgo(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d.toISOString()}
+function seed(){
+  return {
+    balance:66580,
+    learned:[],
+    txs:[
+      ['Monthly salary','Salary',85000,18],['Rent','Bills',-12000,25],['HP Petrol','Travel',-2417,22],
+      ['Zomato','Food',-360,14],['Starbucks','Food',-385,9],['Netflix','Entertainment',-649,6],
+      ['Uber','Travel',-290,3],['Amazon','Shopping',-1899,2],['Swiggy','Food',-420,0]
+    ].map((r,i)=>({id:i+1,merchant:r[0],category:r[1],amount:r[2],date:daysAgo(r[3]),manual:true}))
+  };
+}
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){data=seed()}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+
+function money(v){return '₹'+Math.round(Number(v)||0).toLocaleString('en-IN')}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function normalize(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function classify(name){
+  const key=normalize(name);
+  const learned=data.learned.find(r=>r.key===key);
+  if(learned)return learned.category;
+  let best=null;
+  for(const [cat,words] of Object.entries(RULES)){
+    const hits=words.filter(w=>key.includes(w));
+    if(hits.length&&(!best||hits.length>best.hits))best={cat,hits};
+  }
+  return best?best.cat:'Transfer';
+}
+function addTx(){
+  const merchant=document.getElementById('merchant').value.trim();
+  const amount=Number(document.getElementById('amount').value);
+  if(!merchant||!Number.isFinite(amount)||amount<=0){toast('Enter a merchant and amount');return}
+  const chosen=document.getElementById('category').value;
+  const category=chosen==='auto'?classify(merchant):chosen;
+  const signed=category==='Salary'?amount:-amount;
+  data.balance+=signed;
+  data.txs.unshift({id:Date.now(),merchant,category,amount:signed,date:new Date().toISOString(),manual:chosen!=='auto'});
+  save();document.getElementById('merchant').value='';document.getElementById('amount').value='';
+  toast(`Saved as ${category}`);render();
+}
+function learn(id,cat){
+  const tx=data.txs.find(t=>t.id===id);if(!tx)return;
+  tx.category=cat;tx.manual=true;
+  const key=normalize(tx.merchant);
+  const rule=data.learned.find(r=>r.key===key);
+  if(rule){rule.category=cat;rule.count++}else data.learned.push({key,merchant:tx.merchant,category:cat,count:1});
+  save();toast(`Learned: ${tx.merchant} → ${cat}`);render();
+}
+function dateLabel(d){
+  const t=new Date();t.setHours(0,0,0,0);const y=new Date(t);y.setDate(t.getDate()-1);
+  if(d>=t)return 'Today';if(d>=y)return 'Yesterday';return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+function render(){
+  const spends=data.txs.filter(t=>Number(t.amount)<0);
+  const income=data.txs.filter(t=>Number(t.amount)>0).reduce((s,t)=>s+Number(t.amount),0);
+  const spent=spends.reduce((s,t)=>s+Math.abs(Number(t.amount)),0);
+  const today=new Date().toISOString().slice(0,10);
+  const todaySpend=spends.filter(t=>new Date(t.date).toISOString().slice(0,10)===today).reduce((s,t)=>s+Math.abs(Number(t.amount)),0);
+  const rate=income?Math.round(((income-spent)/income)*100):0;
+  document.getElementById('balance').textContent=money(data.balance);
+  document.getElementById('retained').textContent=`${rate}% retained this month`;
+  document.getElementById('today').textContent=money(todaySpend);
+  document.getElementById('month').textContent=money(spent);
+  document.getElementById('rules').textContent=data.learned.length;
+  document.getElementById('chartTotal').textContent=money(spent);
+
+  const days=new Array(14).fill(0);
+  spends.forEach(t=>{const i=13-Math.floor((Date.now()-new Date(t.date).getTime())/86400000);if(i>=0&&i<14)days[i]+=Math.abs(Number(t.amount))});
+  const max=Math.max(1,...days);
+  document.getElementById('chart').innerHTML=days.map((v,i)=>`<div class="bar ${i===13?'hot':''}" style="height:${Math.max(4,v/max*100)}%" title="${money(v)}"></div>`).join('');
+
+  document.getElementById('feed').innerHTML=[...data.txs].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,30).map(t=>{
+    const cat=t.category||'Transfer';
+    return `<div class="tx"><div class="ico">${ICONS[cat]||'⇄'}</div><div class="m"><div class="t">${escapeHtml(t.merchant)}</div><div class="s">${dateLabel(new Date(t.date))} · ${cat}${t.manual?'':' · ✦ AI'}</div></div><div class="a ${t.amount>0?'in':''}">${t.amount>0?'+':'−'}${money(Math.abs(t.amount))}</div><select onchange="learn(${t.id},this.value)">${Object.keys(ICONS).map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('')}</select></div>`;
+  }).join('');
+
+  document.getElementById('learned').innerHTML=data.learned.length
+    ? data.learned.map(r=>`<div><b>${escapeHtml(r.merchant)}</b> → ${r.category} <span style="opacity:.6">(${r.count}×)</span></div>`).join('')
+    : 'Nothing yet — change a category above and PULSE will remember it.';
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pulse-data.json';a.click();URL.revokeObjectURL(a.href);
+  toast('Data exported');
+}
+function clearData(){if(confirm('Reset all PULSE data?')){data=seed();save();render();toast('Reset done')}}
+render();
+</script>
+</body>
+</html>

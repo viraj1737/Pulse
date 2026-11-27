@@ -1,0 +1,300 @@
+/**
+ * Banking domain service — calculations, filters, statements and linking.
+ * All mutations go through here so balances and ledger entries stay in sync.
+ */
+
+const { store, daysAgo, nextTxId } = require('../config/db');
+const AIService = require('./aiService');
+
+const CATEGORIES = AIService.CATEGORIES;
+
+class BankingService {
+  /** Currency and primary account used by the UI. */
+  static getPrimaryAccount() {
+    return store.accounts.find(a => a.is_primary) || store.accounts[0] || { currency: '₹' };
+  }
+
+  /** Summary metrics derived from the live ledger. */
+  static getMetrics() {
+    let income = 0;
+    let spent = 0;
+    const byCategory = {};
+
+    store.transactions.forEach(t => {
+      const amount = Number(t.amount) || 0;
+      if (amount > 0) {
+        income += amount;
+      } else {
+        spent += Math.abs(amount);
+        const cat = CATEGORIES.includes(t.category) ? t.category : 'Transfer';
+        byCategory[cat] = (byCategory[cat] || 0) + Math.abs(amount);
+      }
+    });
+
+    const totalLiquidity = store.accounts.reduce((sum, a) => sum + (Number(a.balance) || 0), 0);
+    const netSavings = income - spent;
+
+    const breakdown = Object.entries(byCategory)
+      .map(([category, amount]) => ({
+        category,
+        amount: Math.round(amount * 100) / 100,
+        percent: spent > 0 ? Math.round((amount / spent) * 100) : 0
+      }))
+      .sort((a, b) => b.amount - a.amount);
+
+    return {
+      income: Math.round(income * 100) / 100,
+      spent: Math.round(spent * 100) / 100,
+      totalLiquidity: Math.round(totalLiquidity * 100) / 100,
+      netSavings: Math.round(netSavings * 100) / 100,
+      savingsRate: income > 0 ? Math.max(0, Math.round((netSavings / income) * 100)) : 0,
+      activeAccounts: store.accounts.filter(a => a.status === 'active').length,
+      transactionCount: store.transactions.length,
+      breakdown,
+      currency: this.getPrimaryAccount().currency || '₹'
+    };
+  }
+
+  static getUserProfile() {
+    return {
+      user: store.users[0] || { full_name: 'Viraj Kumar' },
+      accounts: store.accounts
+    };
+  }
+
+  /**
+   * Configure the user's real bank account. Replaces mock ledger with an
+   * opening-balance entry so every figure on screen matches the real input.
+   */
+  static setupRealAccount({ full_name, bank_name, account_no, initial_balance, currency } = {}) {
+    const name = String(full_name || 'Viraj Kumar').trim();
+    const bank = String(bank_name || 'Bank').trim();
+    const cleanAccountNo = String(account_no || '').replace(/\s+/g, '') || 'XXXX-0000';
+    const balance = Number(initial_balance);
+    if (!Number.isFinite(balance) || balance < 0) {
+      throw new Error('Opening balance must be a valid positive number.');
+    }
+
+    if (store.users.length) store.users[0].full_name = name;
+
+    const realAccount = {
+      account_id: 1,
+      user_id: 1,
+      institution: bank,
+      account_no: cleanAccountNo,
+      account_type: 'savings',
+      balance,
+      currency: currency || '₹',
+      status: 'active',
+      is_primary: true,
+      created_at: daysAgo(0)
+    };
+    store.accounts[0] = realAccount;
+
+    store.transactions = [
+      {
+        tx_id: 1,
+        tx_ref: `TX-OPEN-${Math.floor(1000 + Math.random() * 9000)}`,
+        account_no: cleanAccountNo,
+        title: 'Opening balance',
+        category: 'Salary',
+        amount: balance,
+        payment_type: 'Bank transfer',
+        merchant: `${bank} · account sync`,
+        date: daysAgo(0),
+        created_at: daysAgo(0),
+        balance_after: balance
+      }
+    ];
+
+    return { user: store.users[0], account: realAccount, transactions: store.transactions };
+  }
+
+  /** Transactions with optional category and relative-range filtering. */
+  static getTransactions(category, range) {
+    let list = [...store.transactions];
+
+    if (category && category !== 'All') {
+      list = list.filter(t => (t.category || '').toLowerCase() === category.toLowerCase());
+    }
+
+    if (range && range !== 'All') {
+      const days = { Daily: 0, Weekly: 7, Monthly: 30 }[range];
+      if (days !== undefined) {
+        const now = new Date();
+        list = list.filter(t => {
+          const d = new Date(t.date || t.created_at);
+          if (Number.isNaN(d.getTime())) return false;
+          if (days === 0) return d.toDateString() === now.toDateString();
+          return (now - d) / 86400000 <= days;
+        });
+      }
+    }
+
+    return list.sort((a, b) => new Date(b.date || b.created_at) - new Date(a.date || a.created_at));
+  }
+
+  /** Record a signed transaction and update the affected account balance. */
+  static addTransaction({ amount, category = 'Food', merchant, payment_type = 'UPI', account_no } = {}) {
+    const amt = Number(amount);
+    if (!Number.isFinite(amt) || amt <= 0) {
+      throw new Error('Enter an amount greater than zero.');
+    }
+
+    const acc = store.accounts.find(a => a.account_no === account_no) || this.getPrimaryAccount();
+    const merchantName = String(merchant || 'Manual entry').trim();
+    const prediction = AIService.classifySync(merchantName, amt);
+    const explicit = CATEGORIES.includes(category) && category !== 'Transfer';
+    const cat = explicit ? category : prediction.category;
+    const signed = cat === 'Salary' ? amt : -amt;
+    acc.balance = Math.round((acc.balance + signed) * 100) / 100;
+
+    const date = daysAgo(0);
+    const entry = {
+      tx_id: nextTxId(),
+      tx_ref: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
+      account_no: acc.account_no,
+      title: cat === 'Salary' ? 'Income received' : cat,
+      category: cat,
+      amount: signed,
+      payment_type: payment_type || 'UPI',
+      merchant: merchantName,
+      date,
+      created_at: date,
+      balance_after: acc.balance,
+      manual: explicit,
+      aiSuggested: !explicit,
+      aiConfidence: prediction.confidence,
+      aiSource: prediction.source
+    };
+
+    store.transactions.unshift(entry);
+    return entry;
+  }
+
+  /** Auto-categorise a merchant name from statement text. */
+  static categorizeMerchant(merchantName = '', amount = 0) {
+    return AIService.classifySync(merchantName, amount).category;
+  }
+
+  /** Parse CSV / TSV / pipe / narration exports into typed items. */
+  static parseRawStatementText(rawText) {
+    if (typeof rawText !== 'string' || !rawText.trim()) return [];
+
+    return rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean).flatMap(line => {
+      if (/^(date|tx|transaction|timestamp|merchant|description|narration)/i.test(line)) return [];
+
+      let parts = line.split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
+      if (parts.length < 2) parts = line.split('\t').map(s => s.trim());
+      if (parts.length < 2) parts = line.split('|').map(s => s.trim());
+
+      let date = daysAgo(0);
+      let merchant = 'Payment';
+      let category = '';
+      let amount = NaN;
+
+      if (parts.length >= 4) {
+        date = parts[0];
+        merchant = parts[1];
+        category = parts[2];
+        amount = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
+      } else if (parts.length === 3) {
+        const maybeAmount = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+        if (Number.isFinite(maybeAmount)) {
+          date = parts[0];
+          merchant = parts[1];
+          amount = maybeAmount;
+        } else {
+          merchant = parts[0];
+          category = parts[1];
+          amount = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+        }
+      } else if (parts.length === 2) {
+        merchant = parts[0];
+        amount = parseFloat(parts[1].replace(/[^0-9.-]/g, ''));
+      }
+
+      if (!Number.isFinite(amount) || amount === 0) return [];
+      if (!category) category = this.categorizeMerchant(merchant);
+
+      const isCredit = category === 'Salary' || /\+\s*[\d,]|\bcr\b|credit/i.test(line);
+      if (category !== 'Salary' && amount > 0 && !isCredit) amount = -Math.abs(amount);
+
+      const parsedDate = new Date(date);
+      if (!Number.isNaN(parsedDate.getTime())) date = parsedDate.toISOString();
+
+      return [{ date, merchant, category, amount, payment_type: 'UPI' }];
+    });
+  }
+
+  /** Bulk import statement items or raw text. */
+  static importStatement(itemsOrRaw) {
+    const items = typeof itemsOrRaw === 'string'
+      ? this.parseRawStatementText(itemsOrRaw)
+      : itemsOrRaw;
+
+    if (!Array.isArray(items) || !items.length) {
+      throw new Error('No valid transactions found in that statement.');
+    }
+
+    const acc = this.getPrimaryAccount();
+    let imported = 0;
+
+    items.forEach(item => {
+      let amount = Number(item.amount);
+      if (!Number.isFinite(amount)) return;
+
+      const prediction = AIService.classifySync(item.merchant, amount);
+      const category = CATEGORIES.includes(item.category) ? item.category : prediction.category;
+      if (category !== 'Salary' && amount > 0 && !item.isCredit) amount = -Math.abs(amount);
+
+      acc.balance = Math.round((acc.balance + amount) * 100) / 100;
+      const date = item.date || daysAgo(0);
+      store.transactions.unshift({
+        tx_id: nextTxId(),
+        tx_ref: `TX-IMP-${Math.floor(1000 + Math.random() * 9000)}`,
+        account_no: acc.account_no,
+        title: `${category} · statement`,
+        category,
+        amount,
+        payment_type: item.payment_type || 'UPI',
+        merchant: item.merchant || 'Statement entry',
+        date,
+        created_at: date,
+        balance_after: acc.balance,
+        manual: false,
+        aiSuggested: true,
+        aiConfidence: prediction.confidence,
+        aiSource: prediction.source
+      });
+      imported++;
+    });
+
+    if (!imported) throw new Error('No valid amounts found in that statement.');
+    return { importedCount: imported, newBalance: acc.balance };
+  }
+
+  /** Simulate an open-banking link. */
+  static linkBankAccount({ institution, account_type = 'checking', initial_balance = 5000 } = {}) {
+    const bank = String(institution || 'Bank').trim();
+    const amount = Number(initial_balance);
+    if (!Number.isFinite(amount) || amount < 0) throw new Error('Invalid opening balance.');
+
+    const account = {
+      account_id: store.accounts.length + 1,
+      user_id: 1,
+      institution: bank,
+      account_no: `${bank.slice(0, 2).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}9182`,
+      account_type,
+      balance: amount,
+      currency: this.getPrimaryAccount().currency || '₹',
+      status: 'active',
+      is_primary: false,
+      created_at: daysAgo(0)
+    };
+    store.accounts.push(account);
+    return account;
+  }
+}
+
+module.exports = BankingService;
