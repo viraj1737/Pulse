@@ -37,12 +37,58 @@ class AIService {
   static status() {
     return {
       engine: 'PULSE Adaptive Intelligence',
-      mode: process.env.ANTHROPIC_API_KEY ? 'claude-assisted' : process.env.OPENAI_API_KEY ? 'llm-assisted' : 'local-learning',
+      mode: process.env.GEMINI_API_KEY ? 'gemini-powered' : process.env.ANTHROPIC_API_KEY ? 'claude-assisted' : process.env.OPENAI_API_KEY ? 'llm-assisted' : 'local-learning',
       learnedRules: (store.learnings || []).length,
+      memoryNotes: (store.aiMemory?.notes || []).length,
+      habits: store.aiMemory?.habits || [],
       categories: CATEGORIES,
       icons: CATEGORY_ICONS,
       autoTidied: store.transactions.filter(t => t.aiSuggested).length
     };
+  }
+
+  /** Analyze all transactions and update persistent habit memory automatically. */
+  static refreshHabitMemory() {
+    if (!store.aiMemory) store.aiMemory = { notes: [], habits: [], lastAnalyzedCount: 0 };
+    const deep = AnalyticsService.computeDeep(store.transactions, store.budgets);
+    const habits = [];
+    const peakDay = [...deep.weekdays].sort((a, b) => b.amount - a.amount)[0];
+    if (peakDay && peakDay.amount > 0) habits.push(`Highest spend weekday: ${peakDay.day} (₹${peakDay.amount})`);
+    const peakSlot = Object.entries(deep.timeOfDay).sort((a, b) => b[1].amount - a[1].amount)[0];
+    if (peakSlot && peakSlot[1].amount > 0) habits.push(`Peak spending window: ${peakSlot[0]} (${peakSlot[1].count} txs)`);
+    if (deep.paymentModes[0]) habits.push(`Primary channel: ${deep.paymentModes[0].mode} (${deep.paymentModes[0].percent}%)`);
+    if (deep.merchants[0]) habits.push(`Top merchant: ${deep.merchants[0].merchant} (${deep.merchants[0].count} visits, ₹${deep.merchants[0].total})`);
+    store.aiMemory.habits = habits;
+    store.aiMemory.lastAnalyzedCount = store.transactions.length;
+    persistStore();
+    return store.aiMemory;
+  }
+
+  /** Call Google Gemini API with structured JSON response. */
+  static async geminiGenerate(promptText, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-2.5-flash') {
+    if (!apiKey || typeof fetch !== 'function') return null;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        signal: controller.signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+        })
+      });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      const body = await res.json();
+      const raw = body?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const match = raw.match(/\{[\s\S]*\}/);
+      return match ? JSON.parse(match[0]) : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   /** Remember a user correction so the same merchant is classified its way next time. */
@@ -64,9 +110,19 @@ class AIService {
     return rule;
   }
 
-  /** Optional LLM call — supports Claude (ANTHROPIC_API_KEY) or OpenAI (OPENAI_API_KEY). */
-  static async llmClassify(merchant, amount) {
+  /** Optional LLM call — supports Gemini (GEMINI_API_KEY), Claude, or OpenAI. */
+  static async llmClassify(merchant, amount, geminiKey = process.env.GEMINI_API_KEY) {
     if (typeof fetch !== 'function') return null;
+
+    if (geminiKey) {
+      const parsed = await this.geminiGenerate(
+        `Classify bank transaction into exactly one of: ${CATEGORIES.join(', ')}. Merchant: "${merchant}". Amount: ${amount}. Reply JSON: {"category":"...","confidence":0.95,"reason":"short reason"}.`,
+        geminiKey
+      );
+      if (parsed && CATEGORIES.includes(parsed.category)) {
+        return { category: parsed.category, confidence: clamp(parsed.confidence || 0.94), source: 'gemini', reason: parsed.reason || 'Gemini classification' };
+      }
+    }
 
     if (process.env.ANTHROPIC_API_KEY) {
       try {
@@ -209,6 +265,107 @@ class AIService {
     }
     if (changed > 0) persistStore();
     return { updated: changed, total: store.transactions.length };
+  }
+
+  /** Gemini-powered command & full-ledger assistant with deterministic fallback. */
+  static async commandWithGemini(rawInput, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-2.5-flash') {
+    const key = apiKey || process.env.GEMINI_API_KEY;
+    this.refreshHabitMemory();
+    if (!key) return this.command(rawInput);
+
+    const deep = AnalyticsService.computeDeep(store.transactions, store.budgets);
+    const bal = store.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+    const recent = store.transactions.slice(0, 60).map(t => ({
+      id: t.tx_id,
+      date: t.date,
+      day: new Date(t.date).toLocaleDateString('en-US', { weekday: 'short' }),
+      time: new Date(t.date).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }),
+      merchant: t.merchant || t.title,
+      category: t.category,
+      amount: t.amount,
+      mode: t.payment_type,
+      location: t.location || 'India'
+    }));
+
+    const prompt = [
+      'You are PULSE AI, an agentic personal finance assistant with full memory of the user ledger.',
+      `Categories: ${CATEGORIES.join(', ')}.`,
+      `Account Balance: ₹${bal}. Totals: ${JSON.stringify(deep.totals)}.`,
+      `Budgets: ${JSON.stringify(store.budgets || {})}.`,
+      `Learned Rules: ${JSON.stringify(store.learnings || [])}.`,
+      `Habits & Memory: ${JSON.stringify(store.aiMemory || {})}.`,
+      `Payment Channels: ${JSON.stringify(deep.paymentModes)}.`,
+      `Time of Day: ${JSON.stringify(deep.timeOfDay)}.`,
+      `Weekdays: ${JSON.stringify(deep.weekdays)}.`,
+      `Recent Transactions: ${JSON.stringify(recent)}.`,
+      `User input (English or Hinglish): """${rawInput}"""`,
+      'Reply strictly in JSON: {"reply":"clear concise answer","actions":[{"type":"ADD_TX|SET_BUDGET|LEARN_RULE|SAVE_MEMORY|DELETE_LAST|AUTO_TIDY","merchant":"","amount":0,"isIncome":false,"category":"Food","mode":"UPI","location":"","dateOffsetDays":0,"limit":0,"note":""}],"card":{"title":"optional card title","rows":[{"label":"","value":""}]}}.',
+      'Only include actions if the user asked to add/update/delete/remember something. Otherwise return actions:[].'
+    ].join('\n');
+
+    const res = await this.geminiGenerate(prompt, key, model);
+    if (!res || !res.reply) return this.command(rawInput);
+
+    let mutated = false;
+    const actions = Array.isArray(res.actions) ? res.actions : [];
+    for (const act of actions) {
+      if (act.type === 'ADD_TX' && Number(act.amount) > 0) {
+        const cat = CATEGORIES.includes(act.category) ? act.category : this.classifySync(act.merchant || 'Entry', act.amount).category;
+        const isInc = Boolean(act.isIncome) || cat === 'Salary';
+        const signed = isInc ? Math.abs(Number(act.amount)) : -Math.abs(Number(act.amount));
+        const acc = store.accounts.find(a => a.is_primary) || store.accounts[0];
+        if (acc) acc.balance = Math.round((acc.balance + signed) * 100) / 100;
+        const d = new Date();
+        if (Number(act.dateOffsetDays)) d.setDate(d.getDate() - Math.abs(Number(act.dateOffsetDays)));
+        store.transactions.unshift({
+          tx_id: nextTxId(),
+          tx_ref: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
+          account_no: acc ? acc.account_no : '501002948192',
+          title: cat === 'Salary' ? 'Income received' : cat,
+          category: cat,
+          amount: signed,
+          payment_type: act.mode || 'UPI',
+          merchant: act.merchant || 'AI Entry',
+          location: act.location || 'India',
+          date: d.toISOString(),
+          created_at: d.toISOString(),
+          balance_after: acc ? acc.balance : null,
+          manual: true
+        });
+        mutated = true;
+      } else if (act.type === 'SET_BUDGET' && CATEGORIES.includes(act.category)) {
+        if (!store.budgets) store.budgets = {};
+        store.budgets[act.category] = Math.max(0, Math.round(Number(act.limit) || 0));
+        mutated = true;
+      } else if (act.type === 'LEARN_RULE' && act.merchant && CATEGORIES.includes(act.category)) {
+        this.learn(act.merchant, act.category);
+        mutated = true;
+      } else if (act.type === 'SAVE_MEMORY' && act.note) {
+        if (!store.aiMemory) store.aiMemory = { notes: [], habits: [], lastAnalyzedCount: 0 };
+        if (!store.aiMemory.notes.includes(act.note)) store.aiMemory.notes.unshift(act.note);
+        store.aiMemory.notes = store.aiMemory.notes.slice(0, 30);
+        mutated = true;
+      } else if (act.type === 'DELETE_LAST' && store.transactions.length) {
+        const [rem] = store.transactions.splice(0, 1);
+        const acc = store.accounts.find(a => a.account_no === rem.account_no) || store.accounts[0];
+        if (acc) acc.balance = Math.round((acc.balance - (Number(rem.amount) || 0)) * 100) / 100;
+        mutated = true;
+      } else if (act.type === 'AUTO_TIDY') {
+        await this.autoCategorize();
+        mutated = true;
+      }
+    }
+    if (mutated) {
+      this.refreshHabitMemory();
+      persistStore();
+    }
+
+    return {
+      action: 'GEMINI_AGENT',
+      mutated,
+      reply: res.reply,
+      card: res.card && Array.isArray(res.card.rows) && res.card.rows.length ? res.card : null
+    };
   }
 
   /**

@@ -1143,10 +1143,13 @@
 
       <!-- ==================== TAB 2: AI COMMAND CENTER ==================== -->
       <section id="viewAi" class="view">
-        <div class="ai-hero-box">
+        <div class="ai-hero-box" onclick="openSheet('geminiModal')" style="cursor:pointer;">
           <span class="ai-orb" style="width:44px;height:44px;"></span>
-          <div>
-            <div style="font-size:15px;font-weight:800;">PULSE AI Assistant</div>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="font-size:15px;font-weight:800;">PULSE AI Assistant</div>
+              <span id="aiModelBadge" style="font-size:10px;font-weight:750;padding:3px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(212,175,90,0.28);white-space:nowrap;">Local AI</span>
+            </div>
             <div style="font-size:12px;color:var(--ink-2);margin-top:2px;" id="aiBriefLine">
               Ask any detail or speak a command in English / Hinglish.
             </div>
@@ -1214,6 +1217,18 @@
 
       <!-- ==================== TAB 4: VAULT (SYNC & SETTINGS) ==================== -->
       <section id="viewVault" class="view">
+        <div class="group-head"><span>Google Gemini AI Brain</span></div>
+        <div class="tx-card">
+          <div class="setting-row">
+            <div><h4>Gemini API Key &amp; Model</h4><p id="geminiStatusSub">Not configured · Using Offline AI</p></div>
+            <button class="mini-btn gold tap" onclick="openSheet('geminiModal')">Setup</button>
+          </div>
+          <div class="setting-row">
+            <div><h4>Learned Habits &amp; Memory</h4><p id="geminiMemorySub">Learns from every transaction automatically</p></div>
+            <button class="mini-btn tap" onclick="openSheet('geminiModal')">Inspect</button>
+          </div>
+        </div>
+
         <div class="group-head"><span>MacBook Live Sync &amp; OTA</span></div>
         <div class="tx-card">
           <div class="setting-row">
@@ -1270,7 +1285,7 @@
         </div>
 
         <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:8px;" id="buildFooter">
-          PULSE Obsidian v2.0 · On-Device Intelligence
+          PULSE Obsidian v2.3 · Gemini AI Brain
         </p>
       </section>
     </main>
@@ -1492,6 +1507,48 @@
     </div>
   </div>
 
+  <!-- ==================== SHEET: GOOGLE GEMINI AI BRAIN ==================== -->
+  <div class="overlay" id="geminiModal" onclick="closeOnBackdrop(event, 'geminiModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h3>✦ Google Gemini Brain</h3>
+        <button class="sheet-close tap" onclick="closeSheet('geminiModal')">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-2); line-height:1.5; margin-bottom:14px;">
+        100% isolated inside PULSE on your phone — never touches external apps or your MacBook setup, and runs 24/7 even when your laptop is off.
+      </p>
+      <div class="field">
+        <label>Your Gemini API Key (Saved Privately on Device)</label>
+        <div style="display:flex; gap:8px;">
+          <input id="geminiKeyInput" type="password" placeholder="AIza..." autocomplete="off" style="flex:1;">
+          <button type="button" class="mini-btn tap" onclick="toggleGeminiKeyVis()">Show</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Gemini Model</label>
+        <select id="geminiModelSelect">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fastest · Recommended)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
+          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+        </select>
+      </div>
+      <button type="button" class="btn-gold tap" id="saveGeminiBtn" onclick="saveAndTestGemini()">Save &amp; Test Gemini</button>
+      <button type="button" class="btn-ghost tap" id="clearGeminiBtn" style="display:none; color:var(--coral);" onclick="clearGeminiKey()">Remove API Key (Use Offline AI)</button>
+
+      <div style="margin-top:16px; border-top:1px solid var(--line); padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:11px; font-weight:750; letter-spacing:0.6px; text-transform:uppercase; color:var(--ink-2);">Learned Memory &amp; Habits</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="mini-btn tap" onclick="refreshHabitMemory(true)">Refresh</button>
+            <button type="button" class="mini-btn tap" style="color:var(--coral);" onclick="clearAiMemoryNotes()">Clear Notes</button>
+          </div>
+        </div>
+        <div id="geminiLearnedList" style="max-height:190px; overflow-y:auto; font-size:12px; color:var(--ink-2); display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== IOS UIALERTCONTROLLER POP-UP ==================== -->
   <div class="alert-overlay" id="iosAlert" onclick="if(event.target===this) resolveIosAlert(false)">
     <div class="ios-alert">
@@ -1515,6 +1572,7 @@
     const DB_KEY = 'pulse_obsidian_v2';
     const THEME_KEY = 'pulse_theme_v2';
     const SYNC_KEY = 'pulse_mac_sync_v1';
+    const GEMINI_KEY = 'pulse_gemini_v1';
     const DEFAULT_MAC_URL = 'http://172.31.230.20:4000';
     const GITHUB_RAW_APP = 'https://raw.githubusercontent.com/viraj1737/Pulse/main/public/app.html';
 
@@ -1549,6 +1607,7 @@
         profile: { name: 'Viraj Kumar', bank: 'HDFC Bank', currency: '₹', openingBalance: 0 },
         budgets: { Food: 5000, Grocery: 4000, Travel: 4500, Shopping: 6000, Bills: 15000, Entertainment: 2000, Health: 3000 },
         learned: [],
+        aiMemory: { notes: [], habits: [], lastAnalyzedCount: 0 },
         txs: [
           { id: 101, merchant: 'Monthly Salary', category: 'Salary', amount: 85000, mode: 'Bank transfer', location: 'Direct Deposit', date: daysAgo(18, 10), manual: true },
           { id: 102, merchant: 'Rent & Utilities', category: 'Bills', amount: -12000, mode: 'UPI', location: 'Home', date: daysAgo(15, 11), manual: true },
@@ -1566,6 +1625,7 @@
 
     let db = loadDb();
     let syncCfg = loadSyncCfg();
+    let geminiCfg = loadGeminiCfg();
     let homeCat = 'All';
     let selectedBarDay = null;
     let txType = 'expense';
@@ -1579,7 +1639,17 @@
         if (raw) {
           const p = JSON.parse(raw);
           const fresh = starterData();
-          return { ...fresh, ...p, budgets: { ...fresh.budgets, ...(p.budgets || {}) } };
+          const mem = p.aiMemory && typeof p.aiMemory === 'object' ? p.aiMemory : {};
+          return {
+            ...fresh,
+            ...p,
+            budgets: { ...fresh.budgets, ...(p.budgets || {}) },
+            aiMemory: {
+              notes: Array.isArray(mem.notes) ? mem.notes : [],
+              habits: Array.isArray(mem.habits) ? mem.habits : [],
+              lastAnalyzedCount: Number(mem.lastAnalyzedCount) || 0
+            }
+          };
         }
       } catch {}
       const init = starterData();
@@ -1587,7 +1657,105 @@
       return init;
     }
 
-    function saveDb() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch {} }
+    function computeHabitSnapshot() {
+      if (!db || !Array.isArray(db.txs)) return [];
+      const expenses = db.txs.filter(t => Number(t.amount) < 0);
+      if (!expenses.length) return ['No expenses recorded yet'];
+
+      const sym = (db.profile && db.profile.currency) || '₹';
+      const fmt = n => sym + Math.round(n).toLocaleString('en-IN');
+      const byDay = {};
+      const bySlot = {};
+      const byLoc = {};
+      const byMerch = {};
+      const byMode = {};
+
+      expenses.forEach(t => {
+        const amt = Math.abs(Number(t.amount) || 0);
+        const d = new Date(t.date);
+        if (!Number.isNaN(d.getTime())) {
+          const wd = d.toLocaleDateString('en-IN', { weekday: 'long' });
+          if (!byDay[wd]) byDay[wd] = { amt: 0, count: 0 };
+          byDay[wd].amt += amt; byDay[wd].count++;
+          const slot = timeBucket(d);
+          if (!bySlot[slot]) bySlot[slot] = { amt: 0, count: 0 };
+          bySlot[slot].amt += amt; bySlot[slot].count++;
+        }
+        const loc = (t.location || '').trim();
+        if (loc && !['on-device', 'device', 'auto', 'india'].includes(loc.toLowerCase())) {
+          if (!byLoc[loc]) byLoc[loc] = { amt: 0, count: 0 };
+          byLoc[loc].amt += amt; byLoc[loc].count++;
+        }
+        const m = (t.merchant || 'Merchant').trim();
+        if (!byMerch[m]) byMerch[m] = { amt: 0, count: 0 };
+        byMerch[m].amt += amt; byMerch[m].count++;
+        const mode = (t.mode || 'UPI').trim();
+        if (!byMode[mode]) byMode[mode] = { amt: 0, count: 0 };
+        byMode[mode].amt += amt; byMode[mode].count++;
+      });
+
+      const habits = [];
+      const topDay = Object.entries(byDay).sort((a, b) => b[1].amt - a[1].amt)[0];
+      if (topDay) habits.push(`Highest spending day: ${topDay[0]} (${fmt(topDay[1].amt)} across ${topDay[1].count} tx)`);
+      const topSlot = Object.entries(bySlot).sort((a, b) => b[1].amt - a[1].amt)[0];
+      if (topSlot) habits.push(`Peak spending window: ${topSlot[0]} (${fmt(topSlot[1].amt)} · ${topSlot[1].count} tx)`);
+      const topLoc = Object.entries(byLoc).sort((a, b) => b[1].amt - a[1].amt)[0];
+      if (topLoc) habits.push(`Top location: ${topLoc[0]} (${fmt(topLoc[1].amt)} · ${topLoc[1].count} tx)`);
+      const topMerch = Object.entries(byMerch).sort((a, b) => b[1].count - a[1].count || b[1].amt - a[1].amt)[0];
+      if (topMerch) habits.push(`Frequent merchant: ${topMerch[0]} (${topMerch[1].count}x · Total ${fmt(topMerch[1].amt)})`);
+      const topMode = Object.entries(byMode).sort((a, b) => b[1].amt - a[1].amt)[0];
+      const totalOut = expenses.reduce((s, t) => s + Math.abs(Number(t.amount) || 0), 0);
+      if (topMode && totalOut > 0) {
+        habits.push(`Preferred mode: ${topMode[0]} (${Math.round((topMode[1].amt / totalOut) * 100)}% of spend)`);
+      }
+      if (Array.isArray(db.learned) && db.learned.length) {
+        habits.push(`Custom merchant rules active: ${db.learned.length}`);
+      }
+      return habits;
+    }
+
+    function refreshHabitMemory(notify = false) {
+      if (!db.aiMemory || typeof db.aiMemory !== 'object') db.aiMemory = { notes: [], habits: [], lastAnalyzedCount: 0 };
+      db.aiMemory.habits = computeHabitSnapshot();
+      db.aiMemory.lastAnalyzedCount = Array.isArray(db.txs) ? db.txs.length : 0;
+      if (notify) {
+        saveDb();
+        renderAll();
+        toast('Spending patterns refreshed');
+      }
+    }
+
+    function rememberAiNote(note) {
+      const clean = String(note || '').trim();
+      if (!clean) return;
+      if (!db.aiMemory || typeof db.aiMemory !== 'object') db.aiMemory = { notes: [], habits: [], lastAnalyzedCount: 0 };
+      if (!Array.isArray(db.aiMemory.notes)) db.aiMemory.notes = [];
+      if (!db.aiMemory.notes.some(n => n.toLowerCase() === clean.toLowerCase())) {
+        db.aiMemory.notes.unshift(clean);
+        db.aiMemory.notes = db.aiMemory.notes.slice(0, 40);
+      }
+    }
+
+    function saveDb() {
+      try {
+        if (!db.aiMemory || typeof db.aiMemory !== 'object') db.aiMemory = { notes: [], habits: [], lastAnalyzedCount: 0 };
+        db.aiMemory.habits = computeHabitSnapshot();
+        db.aiMemory.lastAnalyzedCount = Array.isArray(db.txs) ? db.txs.length : 0;
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+      } catch {}
+    }
+
+    function loadGeminiCfg() {
+      try {
+        const r = localStorage.getItem(GEMINI_KEY);
+        if (r) {
+          const p = JSON.parse(r);
+          return { apiKey: (p.apiKey || '').trim(), model: p.model || 'gemini-2.5-flash' };
+        }
+      } catch {}
+      return { apiKey: '', model: 'gemini-2.5-flash' };
+    }
+    function saveGeminiCfg() { try { localStorage.setItem(GEMINI_KEY, JSON.stringify(geminiCfg)); } catch {} }
 
     function loadSyncCfg() {
       try { const r = localStorage.getItem(SYNC_KEY); if (r) return JSON.parse(r); } catch {}
@@ -1722,6 +1890,7 @@
         const usingOta = window.PulseNative && window.PulseNative.isUsingOta && window.PulseNative.isUsingOta();
         $('revertOtaBtn').style.display = usingOta ? 'block' : 'none';
       }
+      if (id === 'geminiModal') renderGeminiModal();
       $(id).classList.add('open');
       document.body.classList.add('sheet-open');
       if (!openSheetStack.includes(id)) openSheetStack.push(id);
@@ -1901,12 +2070,230 @@
     }
 
     /* =====================================================================
-       CLAUDE-STYLE AI COMMAND & VOICE ENGINE (OFFLINE + MAC SYNC)
+       GOOGLE GEMINI + ON-DEVICE AI COMMAND & MEMORY ENGINE
        ===================================================================== */
+    function renderGeminiModal() {
+      const inp = $('geminiKeyInput');
+      if (inp) inp.value = geminiCfg.apiKey || '';
+      const sel = $('geminiModelSelect');
+      if (sel) sel.value = geminiCfg.model || 'gemini-2.5-flash';
+      const clr = $('clearGeminiBtn');
+      if (clr) clr.style.display = geminiCfg.apiKey ? 'block' : 'none';
+
+      const box = $('geminiLearnedList');
+      if (!box) return;
+      const habits = (db.aiMemory && db.aiMemory.habits) || [];
+      const notes = (db.aiMemory && db.aiMemory.notes) || [];
+      const rules = db.learned || [];
+
+      const items = [];
+      habits.forEach(h => items.push(`<div style="padding:7px 10px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);"><strong style="color:var(--gold);">Habit · </strong>${escapeHtml(h)}</div>`));
+      notes.forEach(n => items.push(`<div style="padding:7px 10px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);"><strong style="color:var(--sky);">Memory · </strong>${escapeHtml(n)}</div>`));
+      if (rules.length) {
+        items.push(`<div style="padding:7px 10px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);"><strong style="color:var(--mint);">Merchant Rules · </strong>${rules.slice(0, 8).map(r => `${escapeHtml(r.key)}→${escapeHtml(r.category)}`).join(', ')}${rules.length > 8 ? ` (+${rules.length - 8} more)` : ''}</div>`);
+      }
+      box.innerHTML = items.length ? items.join('') : '<div style="opacity:0.75;">Add transactions or chat with Gemini and your habits will appear here automatically.</div>';
+    }
+
+    function toggleGeminiKeyVis() {
+      const inp = $('geminiKeyInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function callGeminiJson(promptText, keyOverride, modelOverride) {
+      const apiKey = (keyOverride !== undefined ? keyOverride : geminiCfg.apiKey || '').trim();
+      const model = (modelOverride || geminiCfg.model || 'gemini-2.5-flash').trim();
+      if (!apiKey) throw new Error('NO_KEY');
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 22000);
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+            })
+          }
+        );
+        clearTimeout(timer);
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          throw new Error((data.error && data.error.message) || `Gemini HTTP ${res.status}`);
+        }
+        const raw = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+        const cleaned = raw.replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
+        return JSON.parse(cleaned);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function saveAndTestGemini() {
+      const key = ($('geminiKeyInput').value || '').trim();
+      const model = $('geminiModelSelect').value || 'gemini-2.5-flash';
+      if (!key) return toast('Enter your Gemini API key first');
+      const btn = $('saveGeminiBtn');
+      const prevTxt = btn.textContent;
+      btn.textContent = 'Testing Gemini…';
+      btn.disabled = true;
+      try {
+        const res = await callGeminiJson(
+          'Reply strictly with JSON: {"ok":true,"hello":"PULSE Gemini ready"}',
+          key,
+          model
+        );
+        if (!res || res.ok !== true) throw new Error('Unexpected response');
+        geminiCfg = { apiKey: key, model };
+        saveGeminiCfg();
+        haptic('success');
+        renderAll();
+        renderGeminiModal();
+        closeSheet('geminiModal');
+        toast(`✦ Gemini connected (${model})`);
+      } catch (err) {
+        toast('Gemini error: ' + (err && err.message ? err.message : 'Connection failed'));
+      } finally {
+        btn.textContent = prevTxt;
+        btn.disabled = false;
+      }
+    }
+
+    function clearGeminiKey() {
+      geminiCfg = { apiKey: '', model: geminiCfg.model || 'gemini-2.5-flash' };
+      saveGeminiCfg();
+      renderAll();
+      renderGeminiModal();
+      toast('Gemini key removed · Offline AI active');
+    }
+
+    function clearAiMemoryNotes() {
+      if (!db.aiMemory) db.aiMemory = { notes: [], habits: [], lastAnalyzedCount: 0 };
+      db.aiMemory.notes = [];
+      saveDb();
+      renderAll();
+      renderGeminiModal();
+      toast('AI memory notes cleared');
+    }
+
+    function buildGeminiPrompt(userText) {
+      const deep = computeDeep();
+      const sym = (db.profile && db.profile.currency) || '₹';
+      const now = new Date();
+      const txLines = db.txs.slice(0, 80).map(t => {
+        const d = new Date(t.date);
+        const dt = Number.isNaN(d.getTime()) ? String(t.date).slice(0, 10) : d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'short' });
+        const tm = Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        return `- [${dt} ${tm}] ${t.merchant} | ${t.category} | ${t.amount > 0 ? '+' : '-'}${sym}${Math.abs(Math.round(t.amount))} | mode:${t.mode || 'UPI'} | loc:${t.location || 'India'}`;
+      }).join('\n');
+
+      return `You are PULSE AI, the personal on-device finance assistant & autonomous agent for ${db.profile.name} (${db.profile.bank}, currency ${sym}).
+Today: ${now.toLocaleString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}.
+
+LIVE SNAPSHOT:
+- Opening Balance: ${sym}${db.profile.openingBalance || 0} | Inflow: ${sym}${deep.inflow} | Outflow: ${sym}${deep.outflow} | Left: ${sym}${deep.left}
+- Today Spend: ${sym}${deep.todaySpend} | This Week: ${sym}${deep.weekSpend} (${deep.weekDeltaPct}% vs prev week) | This Month: ${sym}${deep.monthSpend} | Savings Rate: ${deep.savingsRate}%
+- Top Categories: ${deep.catList.slice(0, 7).map(c => `${c.category}:${sym}${c.amount}(${c.sharePercent}%,budget:${sym}${c.budget || 0})`).join(', ')}
+- Payment Modes: ${deep.modeList.map(m => `${m.mode}:${sym}${m.amount}(${m.percent}%)`).join(', ')}
+- Time of Day: ${Object.entries(deep.timeOfDay).map(([k, v]) => `${k}:${sym}${v.amount}(${v.count}tx)`).join(', ')}
+
+LEARNED HABITS (auto-tracked):
+${(db.aiMemory?.habits || []).join('\n') || 'None yet'}
+
+SAVED USER MEMORIES & PREFERENCES:
+${(db.aiMemory?.notes || []).join('\n') || 'None yet'}
+
+CUSTOM MERCHANT RULES:
+${(db.learned || []).map(r => `${r.key}->${r.category}`).join(', ') || 'None yet'}
+
+RECENT TRANSACTIONS (When, Weekday, Time, Merchant, Category, Amount, Mode, Location):
+${txLines || 'None yet'}
+
+Valid categories: ${CATEGORIES.join(', ')}.
+Allowed actions:
+1. {"type":"ADD_TX","merchant":"Swiggy","amount":420,"category":"Food","isIncome":false,"mode":"UPI","location":"Lunch","date":"ISO_optional"}
+2. {"type":"SET_BUDGET","category":"Food","limit":6000}
+3. {"type":"LEARN_RULE","keyword":"blue tokai","category":"Food"}
+4. {"type":"SAVE_MEMORY","note":"concise habit or user preference to remember"}
+5. {"type":"DELETE_LAST"}
+6. {"type":"AUTO_TIDY"}
+
+INSTRUCTIONS:
+- Understand English, Hinglish, Hindi, or pasted bank SMS / statement lines.
+- If the user describes a spend/income or pastes SMS/statement lines, emit ADD_TX action(s) with accurate merchant, amount, category, mode, location, and date.
+- If the user asks about WHERE, WHICH DAY, WHAT TIME, WHICH CATEGORY, HOW (UPI/Card), or WHO they spent on, answer directly from the transactions above with exact amounts, dates, locations, and totals!
+- Proactively emit SAVE_MEMORY (at most 1 concise insight if genuinely new) or LEARN_RULE when the user teaches a preference or corrects a merchant.
+- Return STRICT JSON ONLY:
+{
+  "reply": "Concise helpful answer in 1-4 lines matching user language",
+  "actions": [],
+  "card": { "title": "Optional Summary Title", "rows": [{ "label": "Key", "value": "Value" }] } | null
+}
+
+USER MESSAGE:
+${userText}`;
+    }
+
+    function executeGeminiActions(actions) {
+      let mutated = false;
+      (Array.isArray(actions) ? actions : []).forEach((act, idx) => {
+        if (!act || !act.type) return;
+        if (act.type === 'ADD_TX' && Number(act.amount) > 0 && act.merchant) {
+          const cat = CATEGORIES.includes(act.category) ? act.category : classify(act.merchant).category;
+          const isInc = !!act.isIncome || cat === 'Salary';
+          const amt = isInc ? Math.abs(Number(act.amount)) : -Math.abs(Number(act.amount));
+          const parsedDate = act.date && !Number.isNaN(new Date(act.date).getTime()) ? new Date(act.date).toISOString() : new Date().toISOString();
+          db.txs.unshift({
+            id: Date.now() + idx,
+            merchant: String(act.merchant).trim(),
+            category: cat,
+            amount: amt,
+            mode: String(act.mode || 'UPI'),
+            location: String(act.location || 'AI Voice'),
+            date: parsedDate,
+            manual: true
+          });
+          mutated = true;
+        } else if (act.type === 'SET_BUDGET' && CATEGORIES.includes(act.category) && Number(act.limit) >= 0) {
+          if (!db.budgets) db.budgets = {};
+          db.budgets[act.category] = Math.round(Number(act.limit));
+          mutated = true;
+        } else if (act.type === 'LEARN_RULE' && act.keyword && CATEGORIES.includes(act.category)) {
+          const k = norm(act.keyword);
+          if (k) {
+            const ex = db.learned.find(r => r.key === k);
+            if (ex) ex.category = act.category;
+            else db.learned.push({ key: k, category: act.category });
+            rememberAiNote(`Merchant "${k}" belongs to ${act.category}`);
+            mutated = true;
+          }
+        } else if (act.type === 'SAVE_MEMORY' && act.note) {
+          rememberAiNote(act.note);
+          mutated = true;
+        } else if (act.type === 'DELETE_LAST' && db.txs.length) {
+          db.txs.shift();
+          mutated = true;
+        } else if (act.type === 'AUTO_TIDY') {
+          db.txs.forEach(t => {
+            if (!t.manual) {
+              const c = classify(t.merchant).category;
+              if (c !== t.category) { t.category = c; mutated = true; }
+            }
+          });
+        }
+      });
+      return mutated;
+    }
+
     function initAiWelcome() {
       const deep = computeDeep();
       const top = deep.catList[0];
-      const msg = `Hi ${db.profile.name.split(' ')[0]} — you have ${money(deep.left)} left (${deep.savingsRate}% retained).${top ? ` Top spend is ${top.category} at ${money(top.amount)}.` : ''} Speak or type any command or question below.`;
+      const engine = geminiCfg.apiKey ? `Gemini (${geminiCfg.model})` : 'On-Device AI';
+      const msg = `Hi ${db.profile.name.split(' ')[0]} — ${engine} active. You have ${money(deep.left)} left (${deep.savingsRate}% retained).${top ? ` Top spend is ${top.category} at ${money(top.amount)}.` : ''} Speak or type any command or question below.`;
       $('aiStream').innerHTML = `<div class="msg ai">${msg}</div>`;
     }
 
@@ -1925,7 +2312,36 @@
       stream.innerHTML += `<div class="msg me">${escapeHtml(text)}</div>`;
       stream.scrollTop = stream.scrollHeight;
 
-      const res = executeLocalAiCommand(text);
+      let res = null;
+      let usedGemini = false;
+      let typingEl = null;
+
+      if (geminiCfg.apiKey) {
+        typingEl = document.createElement('div');
+        typingEl.className = 'msg ai';
+        typingEl.style.opacity = '0.7';
+        typingEl.textContent = '✦ Gemini thinking…';
+        stream.appendChild(typingEl);
+        stream.scrollTop = stream.scrollHeight;
+
+        try {
+          const g = await callGeminiJson(buildGeminiPrompt(text));
+          const mutated = executeGeminiActions(g.actions);
+          res = {
+            mutated,
+            reply: g.reply || 'Done.',
+            card: g.card && g.card.title && Array.isArray(g.card.rows) ? g.card : null
+          };
+          usedGemini = true;
+        } catch {
+          res = executeLocalAiCommand(text);
+          res.reply = `(Offline fallback) ${res.reply}`;
+        }
+        if (typingEl && typingEl.parentNode) typingEl.remove();
+      } else {
+        res = executeLocalAiCommand(text);
+      }
+
       if (res.mutated) {
         saveDb();
         renderAll();
@@ -1939,10 +2355,13 @@
         </div>
       ` : '';
 
-      setTimeout(() => {
-        stream.innerHTML += `<div class="msg ai">${escapeHtml(res.reply)}${cardHtml}</div>`;
+      const tag = usedGemini ? '<span style="font-size:10px;font-weight:750;color:var(--gold);margin-right:6px;">✦ GEMINI</span>' : '';
+      const appendReply = () => {
+        stream.innerHTML += `<div class="msg ai">${tag}${escapeHtml(res.reply)}${cardHtml}</div>`;
         stream.scrollTop = stream.scrollHeight;
-      }, 160);
+      };
+      if (usedGemini) appendReply();
+      else setTimeout(appendReply, 140);
     }
 
     function executeLocalAiCommand(raw) {
@@ -2215,6 +2634,7 @@
       const k = norm(tx.merchant);
       const ex = db.learned.find(r => r.key === k);
       if (ex) ex.category = cat; else db.learned.push({ key: k, category: cat });
+      rememberAiNote(`User classifies "${tx.merchant}" as ${cat}`);
       saveDb();
       haptic('success');
       closeSheet('editTxModal');
@@ -2500,8 +2920,8 @@
         } else {
           previewStatement();
           const parsed = parseStatementSmart(extracted);
-          if (parsed.length > 0) {
-            runStatementImport();
+          if (parsed.length > 0 || (geminiCfg.apiKey && extracted.trim().length > 30)) {
+            await runStatementImport();
           } else {
             toast(`Extracted text from ${filename} — review & import`);
           }
@@ -2579,11 +2999,77 @@
       previewStatement();
     }
 
-    function runStatementImport() {
+    async function parseStatementWithGemini(rawText) {
+      const sample = String(rawText || '').slice(0, 18000);
+      const learnedStr = (db.learned || []).map(r => `${r.key}->${r.category}`).join(', ') || 'None';
+      const prompt = `You are a bank statement & UPI transaction parser for Indian accounts (HDFC, SBI, ICICI, Axis, Kotak, Paytm, PhonePe, GPay).
+Categories: ${CATEGORIES.join(', ')}.
+Existing user learned rules: ${learnedStr}.
+
+Parse EVERY transaction line from the statement text below into JSON.
+Return STRICT JSON ONLY:
+{
+  "transactions": [
+    {
+      "merchant": "Clean merchant name",
+      "amount": -420,
+      "category": "Food",
+      "mode": "UPI | Card | Bank transfer | Cash",
+      "location": "City, branch, or brief context",
+      "date": "ISO-8601 date string e.g. 2026-12-03T13:00:00.000Z"
+    }
+  ],
+  "memoryNote": "One concise sentence about any recurring merchant, salary source, or spending habit noticed in this statement"
+}
+Note: debits/expenses must have NEGATIVE amount; credits/salary/refunds must have POSITIVE amount. Ignore header/opening/closing balance summary lines.
+
+STATEMENT TEXT:
+${sample}`;
+
+      const out = await callGeminiJson(prompt);
+      const txs = (Array.isArray(out?.transactions) ? out.transactions : [])
+        .map(t => {
+          const amt = Number(t.amount);
+          if (!t.merchant || !Number.isFinite(amt) || amt === 0) return null;
+          const cat = CATEGORIES.includes(t.category) ? t.category : classify(t.merchant).category;
+          const signed = cat === 'Salary' ? Math.abs(amt) : amt;
+          const dt = t.date && !Number.isNaN(new Date(t.date).getTime()) ? new Date(t.date).toISOString() : new Date().toISOString();
+          return {
+            merchant: String(t.merchant).trim(),
+            category: cat,
+            amount: signed,
+            mode: String(t.mode || 'UPI'),
+            location: String(t.location || 'Statement Import'),
+            date: dt,
+            manual: true
+          };
+        })
+        .filter(Boolean);
+      return { transactions: txs, memoryNote: out?.memoryNote ? String(out.memoryNote).trim() : '' };
+    }
+
+    async function runStatementImport() {
       const text = $('importTextArea').value.trim();
       if (!text) return toast('Paste or upload a statement first');
-      const parsed = parseStatementSmart(text);
+
+      let parsed = parseStatementSmart(text);
+      let geminiUsed = false;
+      let geminiNote = '';
+
+      if (geminiCfg.apiKey) {
+        toast('✦ Gemini analyzing statement…');
+        try {
+          const g = await parseStatementWithGemini(text);
+          if (g.transactions.length > 0) {
+            parsed = g.transactions;
+            geminiUsed = true;
+          }
+          if (g.memoryNote) geminiNote = g.memoryNote;
+        } catch {}
+      }
+
       if (!parsed.length) return toast('No valid transactions found');
+      if (geminiNote) rememberAiNote(geminiNote);
       const res = commitParsedStatement(parsed);
       saveDb();
       haptic('success');
@@ -2598,7 +3084,7 @@
       if (!stream.innerHTML.trim()) initAiWelcome();
       stream.innerHTML += `
         <div class="msg ai">
-          Statement Autopilot finished! Imported <strong>${res.imported}</strong> transaction${res.imported === 1 ? '' : 's'}${res.skipped ? ` (${res.skipped} duplicate${res.skipped === 1 ? '' : 's'} skipped)` : ''}.
+          ${geminiUsed ? '<span style="font-size:10px;font-weight:750;color:var(--gold);margin-right:6px;">✦ GEMINI</span>' : ''}Statement Autopilot finished! Imported <strong>${res.imported}</strong> transaction${res.imported === 1 ? '' : 's'}${res.skipped ? ` (${res.skipped} duplicate${res.skipped === 1 ? '' : 's'} skipped)` : ''}.${geminiNote ? `<div style="margin-top:6px;font-size:12px;color:var(--gold);">✦ Learned: ${escapeHtml(geminiNote)}</div>` : ''}
           <div class="msg-card">
             <div class="msg-card-title">✦ Statement Executive Summary</div>
             <div class="msg-card-row"><span>Imported</span><strong>${res.imported} entries</strong></div>
@@ -2831,6 +3317,17 @@
       $('pulseTotal').textContent = money(deep.monthSpend);
       $('vaultAccountSub').textContent = `${db.profile.bank} · ${db.profile.currency}`;
       $('macUrlDisplay').textContent = syncCfg.macUrl || DEFAULT_MAC_URL;
+      const gActive = !!geminiCfg.apiKey;
+      refreshHabitMemory(false);
+      const habitCount = (db.aiMemory && db.aiMemory.habits ? db.aiMemory.habits.length : 0);
+      const noteCount = (db.aiMemory && db.aiMemory.notes ? db.aiMemory.notes.length : 0);
+      if ($('geminiStatusSub')) $('geminiStatusSub').textContent = gActive ? `Connected · ${geminiCfg.model}` : 'Not configured · Offline AI active';
+      if ($('geminiMemorySub')) $('geminiMemorySub').textContent = `${habitCount} habits tracked · ${noteCount} saved memories`;
+      if ($('aiModelBadge')) $('aiModelBadge').textContent = gActive ? '✦ Gemini Live' : 'Offline AI';
+      if ($('aiBriefLine')) $('aiBriefLine').textContent = gActive
+        ? `Gemini learning from ${db.txs.length} transactions & ${habitCount + noteCount} habits.`
+        : 'Tap here to add your Gemini API key, or ask offline right away.';
+      if ($('geminiModal') && $('geminiModal').classList.contains('open')) renderGeminiModal();
       document.querySelectorAll('.cur-sym').forEach(el => el.textContent = db.profile.currency || '₹');
 
       renderChart();

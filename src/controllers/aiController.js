@@ -38,10 +38,11 @@ exports.autoCategorize = async (req, res) => {
 
 exports.insights = (req, res) => res.json({ success: true, insights: AIService.insights() });
 
-exports.command = (req, res) => {
+exports.command = async (req, res) => {
   try {
-    const { prompt, command, text } = req.body || {};
-    const result = AIService.command(prompt || command || text);
+    const { prompt, command, text, geminiKey, model } = req.body || {};
+    const key = req.headers['x-gemini-key'] || geminiKey || process.env.GEMINI_API_KEY;
+    const result = await AIService.commandWithGemini(prompt || command || text, key, model || 'gemini-2.5-flash');
     res.json({ success: true, ...result });
   } catch (err) {
     res.status(400).json({ success: false, message: err.message });

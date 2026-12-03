@@ -128,7 +128,12 @@ function defaultStore() {
         timestamp: new Date().toISOString()
       }
     ],
-    learnings: []
+    learnings: [],
+    aiMemory: {
+      notes: [],
+      habits: [],
+      lastAnalyzedCount: 0
+    }
   };
 }
 
@@ -141,7 +146,8 @@ function loadPersistedStore() {
         return {
           ...fresh,
           ...parsed,
-          budgets: { ...fresh.budgets, ...(parsed.budgets || {}) }
+          budgets: { ...fresh.budgets, ...(parsed.budgets || {}) },
+          aiMemory: { ...fresh.aiMemory, ...(parsed.aiMemory || {}) }
         };
       }
     }
