@@ -16,36 +16,37 @@
 
   <style>
     /* =====================================================================
-       PULSE — APPLE CUPERTINO LUXURY DESIGN SYSTEM
-       Airy porcelain canvas (or obsidian dark), deep navy pulse chart,
-       champagne gold signature, continuous squircle curves & spring physics.
+       PULSE — APPLE iOS HIG DESIGN SYSTEM
+       Continuous squircles, stacked sheet presentation scaling, collapsing
+       frosted header, sliding segmented controls, UIAlert popups & haptics.
        ===================================================================== */
     :root {
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
       --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
-      --canvas: #f5f7fb;
+      --canvas: #f2f4f8;
       --surface: #ffffff;
-      --surface-2: #eef2f8;
-      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-2: #e9edf4;
+      --surface-glass: rgba(247, 249, 252, 0.78);
+      --alert-glass: rgba(255, 255, 255, 0.88);
       --ink: #0b0b0d;
-      --ink-2: #68707d;
-      --ink-3: #9aa2af;
-      --line: rgba(11, 11, 13, 0.075);
+      --ink-2: #636b78;
+      --ink-3: #9aa2b0;
+      --hairline: rgba(60, 60, 67, 0.12);
 
       --navy: #0b1220;
-      --navy-2: #151e33;
+      --navy-2: #162036;
       --gold: #d9b26a;
-      --gold-deep: #a47b36;
-      --gold-soft: rgba(217, 178, 106, 0.14);
-      --emerald: #0e9f6e;
-      --emerald-soft: rgba(14, 159, 110, 0.11);
-      --coral: #e05248;
-      --coral-soft: rgba(224, 82, 72, 0.11);
-      --blue: #2457e8;
+      --gold-deep: #9c742e;
+      --gold-soft: rgba(217, 178, 106, 0.16);
+      --emerald: #109e69;
+      --emerald-soft: rgba(16, 158, 105, 0.12);
+      --coral: #ff3b30;
+      --coral-soft: rgba(255, 59, 48, 0.12);
+      --blue: #007aff;
 
-      --shadow-card: 0 12px 32px -18px rgba(20, 40, 80, 0.18), 0 1px 2px rgba(11, 11, 13, 0.04);
-      --shadow-float: 0 18px 42px -14px rgba(11, 18, 32, 0.22);
+      --shadow-card: 0 10px 28px -16px rgba(15, 32, 64, 0.16), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-dock: 0 18px 42px -12px rgba(11, 18, 32, 0.22), 0 0 0 0.5px rgba(255, 255, 255, 0.65) inset;
 
       --r-xl: 28px;
       --r-lg: 22px;
@@ -53,31 +54,34 @@
       --r-sm: 12px;
       --r-pill: 999px;
 
-      --ease: cubic-bezier(0.32, 0.72, 0, 1);
-      --spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+      --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+      --ios-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
 
-      --safe-top: env(safe-area-inset-top, 12px);
-      --safe-bottom: env(safe-area-inset-bottom, 12px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     html[data-theme="dark"] {
-      --canvas: #06070a;
-      --surface: #12141b;
-      --surface-2: #1a1e28;
-      --surface-glass: rgba(18, 20, 27, 0.8);
-      --ink: #f5f6fa;
-      --ink-2: #9098a8;
-      --ink-3: #5b6373;
-      --line: rgba(255, 255, 255, 0.08);
-      --navy: #0f1628;
-      --navy-2: #19233d;
+      --canvas: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --surface-glass: rgba(22, 22, 24, 0.82);
+      --alert-glass: rgba(36, 36, 38, 0.9);
+      --ink: #ffffff;
+      --ink-2: #98989f;
+      --ink-3: #636366;
+      --hairline: rgba(255, 255, 255, 0.12);
+      --navy: #0e1526;
+      --navy-2: #18233c;
       --gold-deep: #e2be79;
-      --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      --shadow-float: 0 22px 48px -12px rgba(0, 0, 0, 0.8);
+      --coral: #ff453a;
+      --blue: #0a84ff;
+      --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+      --shadow-dock: 0 22px 48px -10px rgba(0, 0, 0, 0.85), 0 0 0 0.5px rgba(255, 255, 255, 0.14) inset;
     }
 
     @supports (corner-shape: squircle) {
-      .sq, .card, .stat-card, .tx-avatar, .sheet { corner-shape: squircle; }
+      .sq, .card, .stat-card, .tx-avatar, .sheet, .ios-alert, .tx-list-card, .rhythm-card { corner-shape: squircle; }
     }
 
     *, *::before, *::after {
@@ -87,56 +91,68 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-      background: var(--canvas);
-    }
-
-    body {
+    html, body {
+      background: #000000;
       font-family: var(--font);
-      background: var(--canvas);
       color: var(--ink);
-      min-height: 100vh;
-      min-height: 100dvh;
+      min-height: 100%;
       letter-spacing: -0.015em;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      overscroll-behavior-y: contain;
-      padding-top: var(--safe-top);
-      padding-bottom: calc(92px + var(--safe-bottom));
-      transition: background 0.35s var(--ease), color 0.35s var(--ease);
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
+    /* Stacked iOS Sheet Background Container */
+    .app-viewport {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--canvas);
+      padding-top: var(--safe-top);
+      padding-bottom: calc(96px + var(--safe-bottom));
+      transform-origin: center top;
+      transition: transform 0.42s var(--ios-ease), border-radius 0.42s var(--ios-ease), filter 0.42s var(--ios-ease), background 0.3s var(--ios-ease);
+      will-change: transform, border-radius;
     }
+    body.sheet-open .app-viewport {
+      transform: scale(0.935) translateY(8px);
+      border-radius: 26px;
+      overflow: hidden;
+      filter: brightness(0.92);
+    }
+    html[data-theme="dark"] body.sheet-open .app-viewport {
+      filter: brightness(0.75);
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: 0; background: none; }
 
-    /* Tactile Apple press feedback */
+    /* Tactile iOS press physics */
     .tap {
-      transition: transform 0.22s var(--spring), opacity 0.2s ease, background 0.25s var(--ease);
+      transition: transform 0.22s var(--ios-spring), opacity 0.18s ease, background 0.22s var(--ios-ease);
       will-change: transform;
     }
     .tap:active {
-      transform: scale(0.96);
-      opacity: 0.88;
+      transform: scale(0.955);
+      opacity: 0.85;
     }
 
-    /* Sticky Frosted Cupertino Header */
-    .top-bar {
+    /* Collapsing iOS Navigation Bar */
+    .nav-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      padding: calc(10px + var(--safe-top)) 20px 12px;
+      padding: calc(10px + var(--safe-top)) 18px 12px;
       margin-top: calc(-1 * var(--safe-top));
-      background: var(--surface-glass);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border-bottom: 1px solid var(--line);
-      transition: background 0.35s var(--ease);
+      background: transparent;
+      border-bottom: 0.5px solid transparent;
+      transition: background 0.28s var(--ios-ease), border-color 0.28s var(--ios-ease), backdrop-filter 0.28s var(--ios-ease);
     }
-    .top-bar-inner {
+    .nav-bar.scrolled {
+      background: var(--surface-glass);
+      backdrop-filter: saturate(180%) blur(26px);
+      -webkit-backdrop-filter: saturate(180%) blur(26px);
+      border-bottom-color: var(--hairline);
+    }
+    .nav-inner {
       max-width: 560px;
       margin: 0 auto;
       display: flex;
@@ -144,77 +160,96 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
     .brand-title {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 850;
       letter-spacing: -0.055em;
       line-height: 1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      transition: font-size 0.25s var(--ios-ease);
     }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
+    .nav-bar.scrolled .brand-title { font-size: 22px; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 0.5px solid var(--hairline);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .sync-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--gold);
-      box-shadow: 0 0 12px rgba(217, 178, 106, 0.7);
+    }
+    .sync-dot.live {
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
     }
     .brand-sub {
-      margin-top: 5px;
+      margin-top: 4px;
       font-size: 10px;
-      font-weight: 750;
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ink-2);
     }
-    .top-actions {
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .pill-action {
+    .nav-pill-btn {
       height: 34px;
-      padding: 0 13px;
+      padding: 0 12px;
       border-radius: var(--r-pill);
       background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.12);
+      border: 0.5px solid var(--hairline);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
       font-size: 11px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .icon-action {
+    .nav-icon-btn {
       width: 34px;
       height: 34px;
       border-radius: 50%;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 0.5px solid var(--hairline);
       display: grid;
       place-items: center;
-      font-size: 15px;
+      font-size: 14px;
     }
 
-    /* Main Content Shell */
+    /* Main Content */
     .shell {
       max-width: 560px;
       margin: 0 auto;
-      padding: 16px 18px 24px;
+      padding: 6px 18px 24px;
     }
-
     .view { display: none; }
     .view.active {
       display: block;
-      animation: viewEnter 0.32s var(--ease) both;
+      animation: iosViewIn 0.34s var(--ios-ease) both;
     }
-    @keyframes viewEnter {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+    @keyframes iosViewIn {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
     }
 
-    /* AI Companion Banner (Matching Website Phone Mockup) */
+    /* AI Companion Banner */
     .ai-banner {
       width: 100%;
       display: flex;
@@ -223,34 +258,26 @@
       padding: 12px 14px;
       margin-bottom: 14px;
       border-radius: 20px;
-      background: linear-gradient(120deg, rgba(36, 87, 232, 0.09), rgba(80, 190, 230, 0.13));
-      border: 1px solid rgba(36, 87, 232, 0.16);
+      background: linear-gradient(125deg, rgba(0, 122, 255, 0.09), rgba(88, 186, 255, 0.14));
+      border: 0.5px solid rgba(0, 122, 255, 0.18);
       text-align: left;
     }
     html[data-theme="dark"] .ai-banner {
-      background: linear-gradient(120deg, rgba(36, 87, 232, 0.2), rgba(59, 130, 246, 0.12));
-      border-color: rgba(80, 150, 255, 0.26);
+      background: linear-gradient(125deg, rgba(10, 132, 255, 0.22), rgba(50, 173, 230, 0.12));
+      border-color: rgba(10, 132, 255, 0.3);
     }
     .mini-orb {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       flex: 0 0 auto;
-      background: radial-gradient(circle at 32% 28%, #c7f2ff, #2f8fd8 45%, #0a3b8f);
-      box-shadow: 0 6px 14px rgba(15, 80, 170, 0.35), inset 2px 2px 6px rgba(255,255,255,0.45);
-      animation: orbBreath 4s ease-in-out infinite alternate;
+      background: radial-gradient(circle at 32% 28%, #cef3ff, #2f8fd8 45%, #0a3b8f);
+      box-shadow: 0 6px 14px rgba(10, 80, 170, 0.32), inset 2px 2px 6px rgba(255, 255, 255, 0.5);
+      animation: orbBreath 4.2s ease-in-out infinite alternate;
     }
-    @keyframes orbBreath {
-      to { transform: scale(1.06); filter: brightness(1.1); }
-    }
+    @keyframes orbBreath { to { transform: scale(1.06); filter: brightness(1.08); } }
     .ai-banner-text { flex: 1; min-width: 0; }
-    .ai-banner strong {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
-      color: #17409b;
-    }
-    html[data-theme="dark"] .ai-banner strong { color: #8cb8ff; }
+    .ai-banner strong { display: block; font-size: 12px; font-weight: 750; color: var(--blue); }
     .ai-banner small {
       display: block;
       font-size: 11px;
@@ -260,13 +287,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .ai-banner .chev {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--ink-2);
-    }
+    .ai-banner .chev { font-size: 18px; color: var(--ink-3); font-weight: 500; }
 
-    /* Tri-Stats Row (Apple Phone Mockup Style) */
+    /* Tri-Stats */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -275,17 +298,17 @@
     }
     .stat-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 0.5px solid var(--hairline);
       border-radius: 18px;
       padding: 13px 12px;
       box-shadow: var(--shadow-card);
       min-width: 0;
     }
     .stat-card.gold {
-      background: linear-gradient(145deg, #e2be79, #d4a95a);
-      border-color: rgba(255, 255, 255, 0.35);
+      background: linear-gradient(145deg, #e5c37e, #d3a757);
+      border-color: rgba(255, 255, 255, 0.4);
       color: #0b0b0d;
-      box-shadow: 0 14px 28px -12px rgba(217, 178, 106, 0.55);
+      box-shadow: 0 14px 28px -12px rgba(217, 178, 106, 0.6);
     }
     .stat-lbl {
       font-size: 9px;
@@ -297,9 +320,9 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .stat-card.gold .stat-lbl { color: rgba(11, 11, 13, 0.65); }
+    .stat-card.gold .stat-lbl { color: rgba(11, 11, 13, 0.64); }
     .stat-val {
-      margin-top: 8px;
+      margin-top: 7px;
       font-size: 20px;
       font-weight: 820;
       letter-spacing: -0.045em;
@@ -309,7 +332,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Filter Chips & Period Switcher */
+    /* Filter Bar + Sliding iOS Segmented Control */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -330,7 +353,7 @@
       padding: 7px 12px;
       border-radius: var(--r-pill);
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 0.5px solid var(--hairline);
       font-size: 10px;
       font-weight: 750;
       letter-spacing: 0.04em;
@@ -342,56 +365,51 @@
       color: var(--canvas);
       border-color: var(--ink);
     }
-    .period-seg {
-      flex: 0 0 auto;
-      display: flex;
-      gap: 2px;
+
+    .ios-seg {
+      position: relative;
+      display: inline-flex;
       padding: 3px;
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--surface-2);
       border-radius: var(--r-pill);
+      border: 0.5px solid var(--hairline);
     }
-    .period-btn {
-      padding: 5px 9px;
+    .ios-seg-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
       border-radius: var(--r-pill);
+      background: var(--surface);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.34s var(--ios-spring), width 0.34s var(--ios-spring);
+      pointer-events: none;
+    }
+    .ios-seg button {
+      position: relative;
+      z-index: 1;
+      padding: 5px 9px;
       font-size: 10px;
       font-weight: 750;
       color: var(--ink-2);
+      transition: color 0.2s ease;
     }
-    .period-btn.active {
-      background: var(--gold-soft);
-      color: var(--gold-deep);
-    }
+    .ios-seg button.active { color: var(--ink); }
 
-    /* Deep Navy Pulse Chart Card (Signature Hero Card) */
+    /* Deep Navy Pulse Chart Card */
     .rhythm-card {
       background: linear-gradient(155deg, var(--navy-2), var(--navy));
       border-radius: var(--r-xl);
       padding: 20px 18px 16px;
       color: #ffffff;
-      box-shadow: 0 20px 44px -18px rgba(11, 18, 32, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 46px -18px rgba(11, 18, 32, 0.45), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
       margin-bottom: 16px;
     }
-    .rhythm-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .rhythm-title {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.55);
-    }
-    .rhythm-total {
-      font-size: 13px;
-      font-weight: 750;
-      font-variant-numeric: tabular-nums;
-      color: var(--gold);
-    }
+    .rhythm-head { display: flex; align-items: center; justify-content: space-between; }
+    .rhythm-title { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+    .rhythm-total { font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--gold); }
     .chart-stage {
-      height: 132px;
+      height: 134px;
       margin-top: 16px;
       display: flex;
       align-items: flex-end;
@@ -411,15 +429,15 @@
       width: 100%;
       min-height: 5px;
       border-radius: 6px 6px 2px 2px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.86);
       transform-origin: bottom;
-      transition: height 0.6s var(--spring), background 0.25s ease, transform 0.2s var(--spring);
+      transition: height 0.6s var(--ios-spring), transform 0.2s var(--ios-spring);
     }
     .bar.hot {
       background: var(--gold);
-      box-shadow: 0 0 14px rgba(217, 178, 106, 0.45);
+      box-shadow: 0 0 14px rgba(217, 178, 106, 0.5);
     }
-    .bar-wrap:active .bar { transform: scaleY(1.06); }
+    .bar-wrap:active .bar { transform: scaleY(1.07); }
     .bar-tip {
       position: absolute;
       top: -6px;
@@ -441,102 +459,82 @@
       font-size: 9px;
       font-weight: 750;
       letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.38);
+      color: rgba(255, 255, 255, 0.4);
       margin-top: 4px;
     }
 
-    /* Generic Apple Surface Card */
+    /* Apple Surface Cards & Inset Grouped Lists */
     .card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 0.5px solid var(--hairline);
       border-radius: var(--r-lg);
       padding: 18px;
       box-shadow: var(--shadow-card);
       margin-bottom: 14px;
     }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-    }
-    .card-link {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold-deep);
-    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .card-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+    .card-link { font-size: 12px; font-weight: 700; color: var(--blue); }
 
-    /* Grouped Ledger Rows (Apple iOS Settings / Wallet feel) */
     .group-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 4px 8px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
+      padding: 6px 6px 8px;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-2);
     }
     .tx-list-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 0.5px solid var(--hairline);
       border-radius: var(--r-lg);
       box-shadow: var(--shadow-card);
       overflow: hidden;
       margin-bottom: 16px;
     }
     .tx-row {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 13px 16px;
-      border-bottom: 1px solid var(--line);
-      transition: background 0.2s ease, transform 0.2s var(--spring);
+      transition: background 0.18s ease;
     }
-    .tx-row:last-child { border-bottom: 0; }
+    .tx-row::after {
+      content: "";
+      position: absolute;
+      left: 66px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: var(--hairline);
+    }
+    .tx-row:last-child::after { display: none; }
     .tx-row:active { background: var(--surface-2); }
     .tx-avatar {
       width: 38px;
       height: 38px;
-      border-radius: 13px;
+      border-radius: 12px;
       flex: 0 0 auto;
       display: grid;
       place-items: center;
-      font-size: 17px;
+      font-size: 18px;
       background: var(--surface-2);
     }
     .tx-avatar.Food { background: rgba(217, 178, 106, 0.16); }
     .tx-avatar.Grocery, .tx-avatar.Salary { background: var(--emerald-soft); }
-    .tx-avatar.Travel { background: rgba(59, 130, 246, 0.13); }
-    .tx-avatar.Shopping { background: rgba(139, 92, 246, 0.14); }
-    .tx-avatar.Bills { background: rgba(245, 158, 11, 0.14); }
-    .tx-avatar.Health { background: rgba(239, 68, 68, 0.12); }
-    .tx-avatar.Entertainment { background: rgba(236, 72, 153, 0.13); }
+    .tx-avatar.Travel { background: rgba(0, 122, 255, 0.12); }
+    .tx-avatar.Shopping { background: rgba(175, 82, 222, 0.13); }
+    .tx-avatar.Bills { background: rgba(255, 149, 0, 0.14); }
+    .tx-avatar.Health { background: rgba(255, 59, 48, 0.12); }
+    .tx-avatar.Entertainment { background: rgba(255, 45, 85, 0.12); }
 
     .tx-main { flex: 1; min-width: 0; }
-    .tx-name {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tx-sub {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 3px;
-      font-size: 11px;
-      color: var(--ink-2);
-    }
+    .tx-name { font-size: 15px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-sub { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--ink-2); }
     .tx-cat-pill {
       padding: 2px 7px;
       border-radius: 6px;
@@ -545,115 +543,88 @@
       font-weight: 700;
       color: var(--ink-2);
     }
-    .tx-right {
-      text-align: right;
-      flex: 0 0 auto;
-    }
-    .tx-amt {
-      font-size: 15px;
-      font-weight: 780;
-      font-variant-numeric: tabular-nums;
-    }
+    .tx-right { text-align: right; flex: 0 0 auto; }
+    .tx-amt { font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
     .tx-amt.in { color: var(--emerald); }
-    .tx-mode {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--ink-3);
-      margin-top: 2px;
-    }
+    .tx-mode { font-size: 10px; font-weight: 600; color: var(--ink-3); margin-top: 2px; }
 
-    /* Search Input */
-    .search-box {
-      position: relative;
-      margin-bottom: 12px;
-    }
+    /* Search */
+    .search-box { position: relative; margin-bottom: 12px; }
     .search-box input {
       width: 100%;
-      padding: 12px 16px 12px 38px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-card);
-      font-size: 14px;
+      padding: 11px 16px 11px 36px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+      font-size: 15px;
       outline: 0;
     }
-    .search-box input:focus { border-color: var(--gold); }
-    .search-ico {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 14px;
-      color: var(--ink-3);
-    }
+    .search-box input:focus { background: var(--surface); border-color: var(--gold); }
+    .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--ink-3); }
 
     /* Breakdown Bars */
     .cat-bar-row { margin-bottom: 12px; }
     .cat-bar-row:last-child { margin-bottom: 0; }
-    .cat-bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .cat-track {
-      height: 7px;
-      border-radius: var(--r-pill);
-      background: var(--surface-2);
-      overflow: hidden;
-    }
-    .cat-fill {
-      height: 100%;
-      border-radius: var(--r-pill);
-      background: linear-gradient(90deg, var(--gold), var(--gold-deep));
-      transition: width 0.6s var(--ease);
-    }
+    .cat-bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 650; margin-bottom: 6px; }
+    .cat-track { height: 7px; border-radius: var(--r-pill); background: var(--surface-2); overflow: hidden; }
+    .cat-fill { height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--gold), var(--gold-deep)); transition: width 0.6s var(--ios-ease); }
 
-    /* Settings List (iOS Grouped Style) */
+    /* iOS Inset Grouped Settings */
     .setting-row {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
     }
-    .setting-row:last-child { border-bottom: 0; }
-    .setting-meta h4 { font-size: 14px; font-weight: 700; }
-    .setting-meta p { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+    .setting-row::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: var(--hairline);
+    }
+    .setting-row:last-child::after { display: none; }
+    .setting-meta h4 { font-size: 15px; font-weight: 600; }
+    .setting-meta p { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
     .setting-btn {
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: var(--r-pill);
       background: var(--surface-2);
       font-size: 12px;
       font-weight: 700;
+      flex: 0 0 auto;
     }
+    .setting-btn.primary { background: var(--gold); color: #0b0b0d; }
     .setting-btn.danger { background: var(--coral-soft); color: var(--coral); }
 
     /* iOS Switch */
     .ios-switch {
-      width: 48px;
-      height: 28px;
+      width: 50px;
+      height: 30px;
       border-radius: 99px;
       background: var(--surface-2);
-      border: 1px solid var(--line);
+      border: 0.5px solid var(--hairline);
       position: relative;
-      transition: background 0.25s var(--ease);
+      flex: 0 0 auto;
+      transition: background 0.25s var(--ios-ease);
     }
     .ios-switch::after {
       content: "";
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 22px;
-      height: 22px;
+      width: 25px;
+      height: 25px;
       border-radius: 50%;
       background: #ffffff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-      transition: transform 0.28s var(--spring);
+      transition: transform 0.28s var(--ios-spring);
     }
-    .ios-switch.on { background: var(--gold); border-color: var(--gold); }
+    .ios-switch.on { background: var(--emerald); border-color: var(--emerald); }
     .ios-switch.on::after { transform: translateX(20px); }
 
     /* Floating Apple Frosted Tab Dock */
@@ -667,7 +638,9 @@
       display: flex;
       justify-content: center;
       pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s var(--ios-ease);
     }
+    body.sheet-open .dock-wrap { opacity: 0; transform: translateY(20px); pointer-events: none; }
     .dock {
       pointer-events: auto;
       width: min(460px, 100%);
@@ -675,10 +648,10 @@
       padding: 0 10px;
       border-radius: var(--r-pill);
       background: var(--surface-glass);
-      backdrop-filter: saturate(190%) blur(26px);
-      -webkit-backdrop-filter: saturate(190%) blur(26px);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-float);
+      backdrop-filter: saturate(190%) blur(28px);
+      -webkit-backdrop-filter: saturate(190%) blur(28px);
+      border: 0.5px solid var(--hairline);
+      box-shadow: var(--shadow-dock);
       display: flex;
       align-items: center;
       justify-content: space-around;
@@ -697,76 +670,63 @@
       border-radius: var(--r-pill);
     }
     .dock-item svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       fill: none;
       stroke: currentColor;
-      stroke-width: 2;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
+      transition: transform 0.28s var(--ios-spring);
     }
     .dock-item.active { color: var(--gold-deep); }
+    .dock-item.active svg { transform: translateY(-1px) scale(1.06); }
     html[data-theme="dark"] .dock-item.active { color: var(--gold); }
 
     .dock-add {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #e3bf78, #c99c4a);
+      background: linear-gradient(145deg, #e5c37e, #ca9c47);
       color: #0b0b0d;
       font-size: 26px;
-      font-weight: 600;
+      font-weight: 500;
       display: grid;
       place-items: center;
-      box-shadow: 0 10px 22px -6px rgba(217, 178, 106, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 22px -6px rgba(217, 178, 106, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       margin: 0 4px;
     }
 
-    /* Bottom Sheet Modals (Cupertino Spring Physics) */
+    /* iOS Sheet Modal Presentation */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(11, 18, 32, 0.42);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.34);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s var(--ease);
+      transition: opacity 0.32s var(--ios-ease);
     }
-    .overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .overlay.open { opacity: 1; pointer-events: auto; }
     .sheet {
       width: min(560px, 100%);
-      max-height: 88dvh;
+      max-height: 90dvh;
       overflow-y: auto;
       background: var(--surface);
-      border-radius: 30px 30px 0 0;
-      padding: 12px 20px calc(24px + var(--safe-bottom));
-      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.22);
-      transform: translateY(100%);
-      transition: transform 0.38s var(--spring);
+      border-radius: 32px 32px 0 0;
+      padding: 10px 20px calc(26px + var(--safe-bottom));
+      box-shadow: 0 -22px 55px rgba(0, 0, 0, 0.24);
+      transform: translateY(105%);
+      transition: transform 0.42s var(--ios-ease);
+      will-change: transform;
     }
     .overlay.open .sheet { transform: translateY(0); }
-    .grabber {
-      width: 38px;
-      height: 5px;
-      border-radius: 99px;
-      background: var(--line);
-      margin: 0 auto 16px;
-    }
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .sheet-head h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+    .grabber { width: 36px; height: 5px; border-radius: 99px; background: var(--hairline); margin: 0 auto 16px; }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .sheet-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
     .sheet-close {
       width: 30px;
       height: 30px;
@@ -774,29 +734,9 @@
       background: var(--surface-2);
       display: grid;
       place-items: center;
-      font-size: 14px;
-      color: var(--ink-2);
-    }
-
-    .seg {
-      display: flex;
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    .seg button {
-      flex: 1;
-      padding: 9px;
-      border-radius: 11px;
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-2);
-    }
-    .seg button.active {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .field { margin-bottom: 14px; }
@@ -812,93 +752,96 @@
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 13px 15px;
-      border-radius: 15px;
+      border-radius: 14px;
       background: var(--surface-2);
       border: 1px solid transparent;
-      font-size: 15px;
+      font-size: 16px;
       outline: 0;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--gold);
-      background: var(--surface);
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); background: var(--surface); }
 
     .btn-gold {
       width: 100%;
       height: 50px;
       border-radius: var(--r-pill);
-      background: linear-gradient(145deg, #e2be79, #cfa24e);
+      background: linear-gradient(145deg, #e5c37e, #ce9f4a);
       color: #0b0b0d;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      box-shadow: 0 12px 24px -10px rgba(217, 178, 106, 0.6);
+      box-shadow: 0 12px 24px -10px rgba(217, 178, 106, 0.62);
     }
     .btn-ghost {
       width: 100%;
       height: 46px;
       border-radius: var(--r-pill);
       background: var(--surface-2);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       margin-top: 8px;
     }
 
-    /* AI Chat Bubbles */
-    .chat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 42dvh;
-      overflow-y: auto;
-      padding: 6px 2px 12px;
-    }
-    .bubble {
-      max-width: 85%;
-      padding: 11px 14px;
-      border-radius: 18px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .bubble.ai {
-      align-self: flex-start;
-      background: var(--gold-soft);
-      border: 1px solid rgba(217, 178, 106, 0.28);
-    }
-    .bubble.me {
-      align-self: flex-end;
-      background: var(--navy);
-      color: #ffffff;
-    }
-    .chat-input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .chat-input-row input {
-      flex: 1;
-      padding: 12px 15px;
-      border-radius: var(--r-pill);
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      font-size: 14px;
-      outline: 0;
-    }
-    .chat-input-row button {
-      padding: 0 18px;
-      border-radius: var(--r-pill);
-      background: var(--gold);
-      color: #0b0b0d;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    /* Category Grid Picker inside Tx Edit */
-    .cat-grid {
+    /* iOS UIAlertController Pop-up Dialog */
+    .alert-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      place-items: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
     }
+    .alert-overlay.open { opacity: 1; pointer-events: auto; }
+    .ios-alert {
+      width: min(290px, 100%);
+      border-radius: 18px;
+      background: var(--alert-glass);
+      backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 0.5px solid var(--hairline);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      text-align: center;
+      overflow: hidden;
+      transform: scale(1.12);
+      opacity: 0;
+      transition: transform 0.28s var(--ios-spring), opacity 0.22s ease;
+    }
+    .alert-overlay.open .ios-alert { transform: scale(1); opacity: 1; }
+    .ios-alert-body { padding: 20px 18px 16px; }
+    .ios-alert-body h4 { font-size: 17px; font-weight: 750; letter-spacing: -0.02em; }
+    .ios-alert-body p { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.4; }
+    .ios-alert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 0.5px solid var(--hairline);
+    }
+    .ios-alert-actions button {
+      height: 44px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .ios-alert-actions button:first-child { border-right: 0.5px solid var(--hairline); }
+    .ios-alert-actions button.destructive { color: var(--coral); font-weight: 700; }
+    .ios-alert-actions button.bold { font-weight: 750; }
+    .ios-alert-actions button:active { background: var(--surface-2); }
+
+    /* AI Chat */
+    .chat-box { display: flex; flex-direction: column; gap: 10px; max-height: 40dvh; overflow-y: auto; padding: 4px 2px 12px; }
+    .bubble { max-width: 85%; padding: 11px 14px; border-radius: 18px; font-size: 14px; line-height: 1.45; }
+    .bubble.ai { align-self: flex-start; background: var(--gold-soft); border: 0.5px solid rgba(217, 178, 106, 0.3); }
+    .bubble.me { align-self: flex-end; background: var(--blue); color: #ffffff; }
+    .chat-input-row { display: flex; gap: 8px; margin-top: 10px; }
+    .chat-input-row input { flex: 1; padding: 12px 15px; border-radius: var(--r-pill); background: var(--surface-2); border: 0.5px solid var(--hairline); font-size: 15px; outline: 0; }
+    .chat-input-row button { padding: 0 18px; border-radius: var(--r-pill); background: var(--gold); color: #0b0b0d; font-size: 13px; font-weight: 800; }
+
+    /* Category Grid */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cat-option {
       padding: 12px 8px;
       border-radius: 16px;
@@ -906,244 +849,257 @@
       text-align: center;
       font-size: 12px;
       font-weight: 700;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
     }
-    .cat-option span { display: block; font-size: 20px; margin-bottom: 4px; }
+    .cat-option span { display: block; font-size: 21px; margin-bottom: 4px; }
     .cat-option.selected { border-color: var(--gold); background: var(--gold-soft); }
 
-    /* Dynamic Island Toast */
+    /* Dynamic Island Pop-down Toast */
     .toast {
       position: fixed;
-      top: calc(14px + var(--safe-top));
+      top: calc(10px + var(--safe-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-80px) scale(0.92);
-      z-index: 200;
-      background: var(--navy);
+      transform: translateX(-50%) translateY(-90px) scale(0.88);
+      z-index: 250;
+      background: #0b1220;
       color: #ffffff;
       padding: 10px 18px;
       border-radius: var(--r-pill);
       font-size: 12px;
       font-weight: 700;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+      border: 0.5px solid rgba(255, 255, 255, 0.16);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.38s var(--spring), opacity 0.25s ease;
+      transition: transform 0.42s var(--ios-spring), opacity 0.24s ease;
     }
-    .toast.show {
-      transform: translateX(-50%) translateY(0) scale(1);
-      opacity: 1;
-    }
+    .toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
   </style>
 </head>
 <body>
 
-  <!-- Frosted Cupertino Header -->
-  <header class="top-bar">
-    <div class="top-bar-inner">
-      <div>
-        <div class="brand-title">PULSE <span class="brand-dot"></span></div>
-        <div class="brand-sub" id="headerDateLine">SPENT · DAY 1 OF 30</div>
-      </div>
-      <div class="top-actions">
-        <button class="pill-action tap" onclick="openSheet('importModal')">↧ Import</button>
-        <button class="icon-action tap" onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle theme">◐</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="shell">
-
-    <!-- ==================== TAB 1: HOME ==================== -->
-    <section id="viewHome" class="view active">
-
-      <!-- AI Companion Banner -->
-      <button class="ai-banner tap" onclick="openCompanion()">
-        <span class="mini-orb"></span>
-        <span class="ai-banner-text">
-          <strong>PULSE AI companion</strong>
-          <small id="aiBannerSub">Tap to ask about your spending &amp; budget</small>
-        </span>
-        <span class="chev">›</span>
-      </button>
-
-      <!-- Apple-style Tri-Stats -->
-      <div class="stats-row">
-        <div class="stat-card tap" onclick="switchTab('activity')">
-          <div class="stat-lbl">Spent today</div>
-          <div class="stat-val" id="statToday">₹0</div>
+  <div class="app-viewport" id="appViewport">
+    <!-- Collapsing iOS Frosted Header -->
+    <header class="nav-bar" id="navBar">
+      <div class="nav-inner">
+        <div>
+          <div class="brand-row">
+            <div class="brand-title">PULSE</div>
+            <button class="sync-pill tap" onclick="openSyncSheet()" title="MacBook Live Sync">
+              <span class="sync-dot" id="macSyncDot"></span>
+              <span id="macSyncLabel">Offline</span>
+            </button>
+          </div>
+          <div class="brand-sub" id="headerDateLine">SPENT · DAY 1 OF 30</div>
         </div>
-        <div class="stat-card tap" onclick="switchTab('analytics')">
-          <div class="stat-lbl">Month</div>
-          <div class="stat-val" id="statMonth">₹0</div>
-        </div>
-        <div class="stat-card gold tap" onclick="openSheet('accountModal')">
-          <div class="stat-lbl">Left</div>
-          <div class="stat-val" id="statLeft">₹0</div>
+        <div class="nav-actions">
+          <button class="nav-pill-btn tap" onclick="openSheet('importModal')">↧ Import</button>
+          <button class="nav-icon-btn tap" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
         </div>
       </div>
+    </header>
 
-      <!-- Category & Period Filters -->
-      <div class="filter-bar">
-        <div class="chips-scroll" id="homeCategoryChips">
-          <button class="chip active tap" onclick="setFilterCat('All', this)">All</button>
-          <button class="chip tap" onclick="setFilterCat('Food', this)">Food</button>
-          <button class="chip tap" onclick="setFilterCat('Grocery', this)">Grocery</button>
-          <button class="chip tap" onclick="setFilterCat('Travel', this)">Travel</button>
-          <button class="chip tap" onclick="setFilterCat('Shopping', this)">Shopping</button>
-          <button class="chip tap" onclick="setFilterCat('Bills', this)">Bills</button>
-          <button class="chip tap" onclick="setFilterCat('Salary', this)">Salary</button>
-        </div>
-        <div class="period-seg">
-          <button class="period-btn active" onclick="setFilterRange('All', this)">All</button>
-          <button class="period-btn" onclick="setFilterRange('Day', this)">Day</button>
-          <button class="period-btn" onclick="setFilterRange('Week', this)">Wk</button>
-          <button class="period-btn" onclick="setFilterRange('Month', this)">Mo</button>
-        </div>
-      </div>
+    <main class="shell">
 
-      <!-- Deep Navy 14-Day Pulse Chart -->
-      <section class="rhythm-card">
-        <div class="rhythm-head">
-          <span class="rhythm-title">Month pulse · 14 days</span>
-          <span class="rhythm-total" id="pulseTotal">₹0</span>
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="viewHome" class="view active">
+        <button class="ai-banner tap" onclick="openCompanion()">
+          <span class="mini-orb"></span>
+          <span class="ai-banner-text">
+            <strong>PULSE AI companion</strong>
+            <small id="aiBannerSub">Tap to ask about your spending &amp; budget</small>
+          </span>
+          <span class="chev">›</span>
+        </button>
+
+        <div class="stats-row">
+          <div class="stat-card tap" onclick="switchTab('activity')">
+            <div class="stat-lbl">Spent today</div>
+            <div class="stat-val" id="statToday">₹0</div>
+          </div>
+          <div class="stat-card tap" onclick="switchTab('analytics')">
+            <div class="stat-lbl">Month</div>
+            <div class="stat-val" id="statMonth">₹0</div>
+          </div>
+          <div class="stat-card gold tap" onclick="openSheet('accountModal')">
+            <div class="stat-lbl">Left</div>
+            <div class="stat-val" id="statLeft">₹0</div>
+          </div>
         </div>
-        <div class="chart-stage" id="homeChart"></div>
-        <div class="chart-dates">
-          <span id="chartStartLbl">14 DAYS AGO</span>
-          <span>TODAY</span>
+
+        <div class="filter-bar">
+          <div class="chips-scroll" id="homeCategoryChips">
+            <button class="chip active tap" onclick="setFilterCat('All', this)">All</button>
+            <button class="chip tap" onclick="setFilterCat('Food', this)">Food</button>
+            <button class="chip tap" onclick="setFilterCat('Grocery', this)">Grocery</button>
+            <button class="chip tap" onclick="setFilterCat('Travel', this)">Travel</button>
+            <button class="chip tap" onclick="setFilterCat('Shopping', this)">Shopping</button>
+            <button class="chip tap" onclick="setFilterCat('Bills', this)">Bills</button>
+            <button class="chip tap" onclick="setFilterCat('Salary', this)">Salary</button>
+          </div>
+          <div class="ios-seg" id="rangeSeg">
+            <div class="ios-seg-thumb" id="rangeThumb"></div>
+            <button class="active" onclick="setFilterRange('All', this)">All</button>
+            <button onclick="setFilterRange('Day', this)">Day</button>
+            <button onclick="setFilterRange('Week', this)">Wk</button>
+            <button onclick="setFilterRange('Month', this)">Mo</button>
+          </div>
+        </div>
+
+        <section class="rhythm-card">
+          <div class="rhythm-head">
+            <span class="rhythm-title">Month pulse · 14 days</span>
+            <span class="rhythm-total" id="pulseTotal">₹0</span>
+          </div>
+          <div class="chart-stage" id="homeChart"></div>
+          <div class="chart-dates">
+            <span id="chartStartLbl">14 DAYS AGO</span>
+            <span>TODAY</span>
+          </div>
+        </section>
+
+        <div id="homeFeed"></div>
+      </section>
+
+      <!-- ==================== TAB 2: ACTIVITY ==================== -->
+      <section id="viewActivity" class="view">
+        <div class="search-box">
+          <span class="search-ico">⌕</span>
+          <input type="text" id="activitySearch" placeholder="Search merchant, category or mode…" oninput="renderActivity()">
+        </div>
+
+        <div class="chips-scroll" style="margin-bottom:14px;" id="activityCatChips">
+          <button class="chip active tap" onclick="setActivityCat('All', this)">All</button>
+          <button class="chip tap" onclick="setActivityCat('Food', this)">Food</button>
+          <button class="chip tap" onclick="setActivityCat('Grocery', this)">Grocery</button>
+          <button class="chip tap" onclick="setActivityCat('Travel', this)">Travel</button>
+          <button class="chip tap" onclick="setActivityCat('Shopping', this)">Shopping</button>
+          <button class="chip tap" onclick="setActivityCat('Bills', this)">Bills</button>
+          <button class="chip tap" onclick="setActivityCat('Entertainment', this)">Entertainment</button>
+          <button class="chip tap" onclick="setActivityCat('Health', this)">Health</button>
+          <button class="chip tap" onclick="setActivityCat('Salary', this)">Salary</button>
+        </div>
+
+        <div id="activityFeed"></div>
+      </section>
+
+      <!-- ==================== TAB 3: INSIGHTS ==================== -->
+      <section id="viewAnalytics" class="view">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Live Merchant Classifier</span>
+            <span class="card-link">On-Device AI</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input id="testMerchantInput" type="text" placeholder="Try: Blinkit, Apollo, Uber…" value="Blinkit Grocery" style="flex:1; padding:11px 14px; border-radius:14px; background:var(--surface-2); border:0.5px solid var(--hairline); font-size:14px; outline:0;">
+            <button onclick="runTestClassify()" class="tap" style="padding:0 16px; border-radius:14px; background:var(--gold); color:#0b0b0d; font-size:12px; font-weight:800;">Classify</button>
+          </div>
+          <div id="testClassifyResult" style="margin-top:12px; font-size:13px; color:var(--ink-2);">
+            Predicted: <strong style="color:var(--ink);">🧺 Grocery</strong> (rules)
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Category Breakdown</span>
+            <span class="card-link" id="retainedBadge">78% retained</span>
+          </div>
+          <div id="categoryBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Learned Rules (<span id="rulesCount">0</span>)</span>
+            <button class="card-link tap" onclick="autoTidy()">✦ Auto-sort</button>
+          </div>
+          <div id="learnedRulesBox" style="font-size:13px; color:var(--ink-2);"></div>
         </div>
       </section>
 
-      <!-- Grouped Recent Transactions -->
-      <div id="homeFeed"></div>
-
-    </section>
-
-    <!-- ==================== TAB 2: ACTIVITY ==================== -->
-    <section id="viewActivity" class="view">
-      <div class="search-box">
-        <span class="search-ico">⌕</span>
-        <input type="text" id="activitySearch" placeholder="Search merchant, category or mode…" oninput="renderActivity()">
-      </div>
-
-      <div class="chips-scroll" style="margin-bottom:14px;" id="activityCatChips">
-        <button class="chip active tap" onclick="setActivityCat('All', this)">All</button>
-        <button class="chip tap" onclick="setActivityCat('Food', this)">Food</button>
-        <button class="chip tap" onclick="setActivityCat('Grocery', this)">Grocery</button>
-        <button class="chip tap" onclick="setActivityCat('Travel', this)">Travel</button>
-        <button class="chip tap" onclick="setActivityCat('Shopping', this)">Shopping</button>
-        <button class="chip tap" onclick="setActivityCat('Bills', this)">Bills</button>
-        <button class="chip tap" onclick="setActivityCat('Entertainment', this)">Entertainment</button>
-        <button class="chip tap" onclick="setActivityCat('Health', this)">Health</button>
-        <button class="chip tap" onclick="setActivityCat('Salary', this)">Salary</button>
-      </div>
-
-      <div id="activityFeed"></div>
-    </section>
-
-    <!-- ==================== TAB 3: AI INSIGHTS ==================== -->
-    <section id="viewAnalytics" class="view">
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">Live Merchant Classifier</span>
-          <span class="card-link" id="aiEngineBadge">On-Device AI</span>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <input id="testMerchantInput" type="text" placeholder="Try: Blinkit, Apollo, Uber…" value="Blinkit Grocery" style="flex:1; padding:11px 14px; border-radius:14px; background:var(--surface-2); border:1px solid var(--line); font-size:13px; outline:0;">
-          <button onclick="runTestClassify()" class="tap" style="padding:0 16px; border-radius:14px; background:var(--gold); color:#0b0b0d; font-size:12px; font-weight:800;">Classify</button>
-        </div>
-        <div id="testClassifyResult" style="margin-top:12px; font-size:12px; color:var(--ink-2);">
-          Predicted: <strong style="color:var(--ink);">Grocery</strong> (local dictionary)
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">Category Breakdown</span>
-          <span class="card-link" id="retainedBadge">78% retained</span>
-        </div>
-        <div id="categoryBars"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span class="card-title">Learned Rules (<span id="rulesCount">0</span>)</span>
-          <button class="card-link" onclick="autoTidy()">✦ Auto-sort</button>
-        </div>
-        <div id="learnedRulesBox" style="font-size:12px; color:var(--ink-2);"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: VAULT (SETTINGS) ==================== -->
-    <section id="viewVault" class="view">
-      <div class="card" style="padding:0; overflow:hidden;">
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Appearance</h4>
-            <p>Switch between Apple Porcelain Light &amp; Obsidian Dark</p>
+      <!-- ==================== TAB 4: VAULT ==================== -->
+      <section id="viewVault" class="view">
+        <div class="group-header"><span>MacBook &amp; Live OTA Sync</span></div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>MacBook Live Sync</h4>
+              <p id="macSyncDesc">Auto-apply edits made on your MacBook</p>
+            </div>
+            <button class="setting-btn primary tap" onclick="openSyncSheet()">Configure</button>
           </div>
-          <button class="ios-switch" id="darkSwitch" onclick="toggleTheme()" aria-label="Dark mode"></button>
-        </div>
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Account &amp; Opening Balance</h4>
-            <p id="vaultAccountSub">HDFC Bank · ₹ INR</p>
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Update from GitHub Live</h4>
+              <p>Pull latest UI from viraj1737/Pulse main</p>
+            </div>
+            <button class="setting-btn tap" onclick="syncFromGithub()">Pull OTA</button>
           </div>
-          <button class="setting-btn tap" onclick="openSheet('accountModal')">Edit</button>
         </div>
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Import UPI / CSV Statement</h4>
-            <p>Paste bank SMS or upload statement text</p>
-          </div>
-          <button class="setting-btn tap" onclick="openSheet('importModal')">Import</button>
-        </div>
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Export JSON Backup</h4>
-            <p>Save all transactions &amp; learned AI rules</p>
-          </div>
-          <button class="setting-btn tap" onclick="exportJson()">Export</button>
-        </div>
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Export CSV Spreadsheet</h4>
-            <p>Compatible with Excel, Numbers &amp; Sheets</p>
-          </div>
-          <button class="setting-btn tap" onclick="exportCsv()">CSV</button>
-        </div>
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Restore Backup</h4>
-            <p>Load a saved PULSE .json file</p>
-          </div>
-          <label class="setting-btn tap" style="cursor:pointer;">
-            Restore <input type="file" accept=".json" style="display:none;" onchange="importJson(event)">
-          </label>
-        </div>
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Reset Demo Data</h4>
-            <p>Restore starter transactions</p>
-          </div>
-          <button class="setting-btn tap" onclick="resetDemo()">Reset</button>
-        </div>
-        <div class="setting-row">
-          <div class="setting-meta">
-            <h4>Wipe Local Storage</h4>
-            <p>Delete everything stored on this phone</p>
-          </div>
-          <button class="setting-btn danger tap" onclick="wipeData()">Wipe</button>
-        </div>
-      </div>
 
-      <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:16px;">
-        PULSE v1.1 · 100% On-Device Storage · Private by default
-      </p>
-    </section>
+        <div class="group-header"><span>Preferences &amp; Storage</span></div>
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Obsidian Dark Mode</h4>
+              <p>Apple Porcelain Light / Obsidian Dark</p>
+            </div>
+            <button class="ios-switch" id="darkSwitch" onclick="toggleTheme()" aria-label="Dark mode"></button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Account &amp; Opening Balance</h4>
+              <p id="vaultAccountSub">HDFC Bank · ₹</p>
+            </div>
+            <button class="setting-btn tap" onclick="openSheet('accountModal')">Edit</button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Import UPI / CSV Statement</h4>
+              <p>Paste bank SMS or CSV lines</p>
+            </div>
+            <button class="setting-btn tap" onclick="openSheet('importModal')">Import</button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Export Backup</h4>
+              <p>Download JSON or CSV ledger</p>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="setting-btn tap" onclick="exportJson()">JSON</button>
+              <button class="setting-btn tap" onclick="exportCsv()">CSV</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Restore Backup</h4>
+              <p>Load a saved PULSE .json file</p>
+            </div>
+            <label class="setting-btn tap" style="cursor:pointer;">
+              Restore <input type="file" accept=".json" style="display:none;" onchange="importJson(event)">
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Reset Demo Data</h4>
+              <p>Restore starter transactions</p>
+            </div>
+            <button class="setting-btn tap" onclick="resetDemo()">Reset</button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-meta">
+              <h4>Wipe Phone Storage</h4>
+              <p>Erase all local transactions</p>
+            </div>
+            <button class="setting-btn danger tap" onclick="wipeData()">Wipe</button>
+          </div>
+        </div>
 
-  </main>
+        <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:10px;" id="buildFooter">
+          PULSE v1.2 · Built-in Bundle · On-Device Storage
+        </p>
+      </section>
+    </main>
+  </div>
 
   <!-- Floating Apple Frosted Tab Dock -->
   <nav class="dock-wrap" aria-label="Primary navigation">
@@ -1176,9 +1132,10 @@
         <h3>Record transaction</h3>
         <button class="sheet-close tap" onclick="closeSheet('addModal')">✕</button>
       </div>
-      <div class="seg">
-        <button type="button" class="active" id="segExp" onclick="setTxType('expense')">Expense</button>
-        <button type="button" id="segInc" onclick="setTxType('income')">Income</button>
+      <div class="ios-seg" id="txTypeSeg" style="width:100%; margin-bottom:16px;">
+        <div class="ios-seg-thumb" id="txTypeThumb"></div>
+        <button type="button" class="active" style="flex:1; padding:9px; font-size:13px;" onclick="setTxType('expense', this)">Expense</button>
+        <button type="button" style="flex:1; padding:9px; font-size:13px;" onclick="setTxType('income', this)">Income</button>
       </div>
       <form onsubmit="saveNewTx(event)">
         <div class="field">
@@ -1188,7 +1145,7 @@
         <div class="field">
           <label>Merchant / Purpose</label>
           <input id="txMerch" type="text" placeholder="e.g. Swiggy, Blinkit, Metro" required oninput="previewAiCat(this.value)">
-          <div id="aiPreviewHint" style="font-size:11px; color:var(--gold-deep); font-weight:700; margin-top:6px; display:none;"></div>
+          <div id="aiPreviewHint" style="font-size:12px; color:var(--gold-deep); font-weight:700; margin-top:6px; display:none;"></div>
         </div>
         <div class="field">
           <label>Category</label>
@@ -1227,8 +1184,8 @@
         <h3 id="editTxTitle">Edit category</h3>
         <button class="sheet-close tap" onclick="closeSheet('editTxModal')">✕</button>
       </div>
-      <p style="font-size:12px; color:var(--ink-2); margin-bottom:14px;">
-        Choose the right category — PULSE will remember this merchant automatically.
+      <p style="font-size:13px; color:var(--ink-2); margin-bottom:14px;">
+        Choose the right category — PULSE learns this merchant automatically.
       </p>
       <div class="cat-grid" id="editCatGrid"></div>
       <button type="button" class="btn-ghost tap" style="color:var(--coral); margin-top:14px;" onclick="deleteEditingTx()">Delete transaction</button>
@@ -1243,13 +1200,13 @@
         <h3>Import statement</h3>
         <button class="sheet-close tap" onclick="closeSheet('importModal')">✕</button>
       </div>
-      <p style="font-size:12px; color:var(--ink-2); margin-bottom:12px;">
-        Paste bank SMS alerts, UPI text, or CSV lines (`Merchant, Amount`). PULSE parses and categorises every entry on your phone.
+      <p style="font-size:13px; color:var(--ink-2); margin-bottom:12px;">
+        Paste bank SMS alerts, UPI text, or CSV lines (`Merchant, Amount`).
       </p>
       <div class="field">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <label style="margin:0;">Statement text</label>
-          <button type="button" onclick="fillSampleImport()" style="font-size:11px; font-weight:700; color:var(--gold-deep);">Load sample</button>
+          <button type="button" onclick="fillSampleImport()" style="font-size:12px; font-weight:700; color:var(--blue);">Load sample</button>
         </div>
         <textarea id="importTextArea" rows="5" placeholder="Blinkit Grocery, 540&#10;Uber Auto, 180&#10;Paid Rs 420 to Swiggy via UPI"></textarea>
       </div>
@@ -1299,14 +1256,68 @@
     </div>
   </div>
 
+  <!-- ==================== SHEET: MACBOOK LIVE SYNC ==================== -->
+  <div class="overlay" id="syncModal" onclick="closeOnBackdrop(event, 'syncModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h3>MacBook Live Sync</h3>
+        <button class="sheet-close tap" onclick="closeSheet('syncModal')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--ink-2); line-height:1.5; margin-bottom:14px;">
+        Whenever you edit code on your MacBook and run <code>npm start</code> (or push to GitHub), PULSE updates this Android app automatically without reinstalling the APK.
+      </p>
+      <div class="field">
+        <label>MacBook Server URL (same Wi-Fi)</label>
+        <input id="macUrlInput" type="url" placeholder="http://172.31.230.20:4000">
+      </div>
+      <div class="card" style="padding:0; overflow:hidden; margin-bottom:14px;">
+        <div class="setting-row">
+          <div class="setting-meta">
+            <h4>Auto-Watch MacBook</h4>
+            <p>Check every 3s for live MacBook edits</p>
+          </div>
+          <button class="ios-switch on" id="autoSyncSwitch" onclick="toggleAutoSync()"></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-meta">
+            <h4>Sync Ledger Data</h4>
+            <p>Push/pull transactions with MacBook</p>
+          </div>
+          <button class="setting-btn tap" onclick="syncLedgerWithMac()">Sync Data</button>
+        </div>
+      </div>
+      <button type="button" class="btn-gold tap" onclick="saveAndSyncMac()">Save &amp; Check MacBook Now</button>
+      <button type="button" class="btn-ghost tap" onclick="syncFromGithub()">Pull Latest from GitHub OTA</button>
+      <button type="button" class="btn-ghost tap" id="revertOtaBtn" style="display:none; color:var(--coral);" onclick="revertOta()">Revert to Built-in APK Version</button>
+    </div>
+  </div>
+
+  <!-- ==================== IOS UIALERTCONTROLLER POP-UP ==================== -->
+  <div class="alert-overlay" id="iosAlert" onclick="if(event.target===this) resolveIosAlert(false)">
+    <div class="ios-alert">
+      <div class="ios-alert-body">
+        <h4 id="iosAlertTitle">Confirm</h4>
+        <p id="iosAlertMsg">Are you sure?</p>
+      </div>
+      <div class="ios-alert-actions">
+        <button onclick="resolveIosAlert(false)">Cancel</button>
+        <button id="iosAlertOk" class="destructive" onclick="resolveIosAlert(true)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Saved</div>
 
   <script>
     /* =====================================================================
-       PULSE ON-DEVICE RELATIONAL ENGINE (100% LOCAL STORAGE)
+       PULSE ENGINE — ON-DEVICE STORAGE + MACBOOK LIVE SYNC + HAPTICS
        ===================================================================== */
     const DB_KEY = 'pulse_apple_vault_v1';
     const THEME_KEY = 'pulse_theme_v1';
+    const SYNC_KEY = 'pulse_mac_sync_v1';
+    const DEFAULT_MAC_URL = 'http://172.31.230.20:4000';
+    const GITHUB_RAW_APP = 'https://raw.githubusercontent.com/viraj1737/Pulse/main/public/app.html';
 
     const ICONS = {
       Food: '☕', Grocery: '🧺', Salary: '💵', Travel: '✈️',
@@ -1323,6 +1334,14 @@
       Health: ['pharmacy', 'hospital', 'doctor', 'medical', 'gym', 'medicine', 'apollo', '1mg', 'cult'],
       Salary: ['salary', 'payroll', 'income', 'credit', 'stipend', 'refund', 'dividend', 'bonus']
     };
+
+    function haptic(style = 'light') {
+      try {
+        if (window.PulseNative && typeof window.PulseNative.haptic === 'function') {
+          window.PulseNative.haptic(style);
+        }
+      } catch {}
+    }
 
     function daysAgo(n) {
       const d = new Date();
@@ -1351,11 +1370,14 @@
     }
 
     let db = loadDb();
+    let syncCfg = loadSyncCfg();
     let homeCat = 'All';
     let homeRange = 'All';
     let activityCat = 'All';
     let txType = 'expense';
     let editingId = null;
+    let alertResolver = null;
+    let openSheetStack = [];
 
     function loadDb() {
       try {
@@ -1371,6 +1393,18 @@
       try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch {}
     }
 
+    function loadSyncCfg() {
+      try {
+        const raw = localStorage.getItem(SYNC_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { macUrl: DEFAULT_MAC_URL, autoSync: true, lastHash: '' };
+    }
+
+    function saveSyncCfg() {
+      try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch {}
+    }
+
     const $ = id => document.getElementById(id);
 
     function money(v) {
@@ -1384,6 +1418,23 @@
       t.classList.add('show');
       clearTimeout(toast._timer);
       toast._timer = setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    /* Native iOS-style UIAlertController */
+    function iosConfirm(title, message, okLabel = 'Confirm', destructive = true) {
+      haptic('medium');
+      $('iosAlertTitle').textContent = title;
+      $('iosAlertMsg').textContent = message;
+      const okBtn = $('iosAlertOk');
+      okBtn.textContent = okLabel;
+      okBtn.className = destructive ? 'destructive' : 'bold';
+      $('iosAlert').classList.add('open');
+      return new Promise(resolve => { alertResolver = resolve; });
+    }
+
+    function resolveIosAlert(result) {
+      $('iosAlert').classList.remove('open');
+      if (alertResolver) { alertResolver(result); alertResolver = null; }
     }
 
     function norm(s) {
@@ -1403,25 +1454,48 @@
       return best ? { category: best.category, source: 'rules' } : { category: 'Transfer', source: 'heuristic' };
     }
 
-    /* Theme Management */
+    /* Theme */
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem(THEME_KEY, theme);
       const sw = $('darkSwitch');
       if (sw) sw.classList.toggle('on', theme === 'dark');
       const meta = $('metaThemeColor');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#06070a' : '#f5f7fb');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f2f4f8');
+      try {
+        if (window.PulseNative && typeof window.PulseNative.setThemeLight === 'function') {
+          window.PulseNative.setThemeLight(theme !== 'dark');
+        }
+      } catch {}
     }
 
     function toggleTheme() {
+      haptic('tick');
       const cur = document.documentElement.getAttribute('data-theme') || 'light';
       applyTheme(cur === 'light' ? 'dark' : 'light');
     }
 
     applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
+    /* Sliding iOS Segmented Thumb */
+    function moveSegThumb(segId, thumbId) {
+      const seg = $(segId);
+      const thumb = $(thumbId);
+      if (!seg || !thumb) return;
+      const active = seg.querySelector('button.active');
+      if (!active) return;
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.transform = `translateX(${active.offsetLeft - 3}px)`;
+    }
+
+    /* Scroll Collapsing Header */
+    window.addEventListener('scroll', () => {
+      $('navBar').classList.toggle('scrolled', window.scrollY > 14);
+    }, { passive: true });
+
     /* Navigation */
     function switchTab(name) {
+      haptic('tick');
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
       if (name === 'home') { $('viewHome').classList.add('active'); $('dockHome').classList.add('active'); }
@@ -1429,25 +1503,49 @@
       if (name === 'analytics') { $('viewAnalytics').classList.add('active'); $('dockAnalytics').classList.add('active'); }
       if (name === 'vault') { $('viewVault').classList.add('active'); $('dockVault').classList.add('active'); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => moveSegThumb('rangeSeg', 'rangeThumb'));
     }
 
-    /* Sheets */
+    /* Stacked iOS Sheet Modals */
     function openSheet(id) {
+      haptic('light');
       if (id === 'accountModal') {
         $('accName').value = db.profile.name || '';
         $('accBank').value = db.profile.bank || '';
         $('accBalance').value = db.profile.openingBalance || 0;
         $('accCurrency').value = db.profile.currency || '₹';
       }
+      if (id === 'syncModal') {
+        $('macUrlInput').value = syncCfg.macUrl || DEFAULT_MAC_URL;
+        $('autoSyncSwitch').classList.toggle('on', !!syncCfg.autoSync);
+        const usingOta = window.PulseNative && window.PulseNative.isUsingOta && window.PulseNative.isUsingOta();
+        $('revertOtaBtn').style.display = usingOta ? 'block' : 'none';
+      }
       $(id).classList.add('open');
-      if (id === 'addModal') setTimeout(() => $('txAmt').focus(), 220);
+      document.body.classList.add('sheet-open');
+      if (!openSheetStack.includes(id)) openSheetStack.push(id);
+      if (id === 'addModal') {
+        requestAnimationFrame(() => moveSegThumb('txTypeSeg', 'txTypeThumb'));
+        setTimeout(() => $('txAmt').focus(), 250);
+      }
     }
 
-    function closeSheet(id) { $(id).classList.remove('open'); }
+    function closeSheet(id) {
+      $(id).classList.remove('open');
+      openSheetStack = openSheetStack.filter(s => s !== id);
+      if (openSheetStack.length === 0) document.body.classList.remove('sheet-open');
+    }
+
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeSheet(id); }
+
+    document.addEventListener('backbutton', e => {
+      if ($('iosAlert').classList.contains('open')) { resolveIosAlert(false); e.preventDefault(); return; }
+      if (openSheetStack.length) { closeSheet(openSheetStack[openSheetStack.length - 1]); e.preventDefault(); }
+    });
 
     /* Filters */
     function setFilterCat(cat, btn) {
+      haptic('tick');
       homeCat = cat;
       document.querySelectorAll('#homeCategoryChips .chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
@@ -1455,13 +1553,16 @@
     }
 
     function setFilterRange(range, btn) {
+      haptic('tick');
       homeRange = range;
-      document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#rangeSeg button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      moveSegThumb('rangeSeg', 'rangeThumb');
       renderHomeFeed();
     }
 
     function setActivityCat(cat, btn) {
+      haptic('tick');
       activityCat = cat;
       document.querySelectorAll('#activityCatChips .chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
@@ -1472,23 +1573,21 @@
       if (range === 'All') return true;
       const t = new Date(dateIso).getTime();
       const now = new Date();
-      if (range === 'Day') {
-        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-        return t >= start;
-      }
+      if (range === 'Day') return t >= new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       if (range === 'Week') return t >= (Date.now() - 7 * 86400000);
-      if (range === 'Month') {
-        const start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-        return t >= start;
-      }
+      if (range === 'Month') return t >= new Date(now.getFullYear(), now.getMonth(), 1).getTime();
       return true;
     }
 
     /* Add Transaction */
-    function setTxType(type) {
+    function setTxType(type, btn) {
+      haptic('tick');
       txType = type;
-      $('segExp').classList.toggle('active', type === 'expense');
-      $('segInc').classList.toggle('active', type === 'income');
+      const seg = $('txTypeSeg');
+      seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else seg.querySelectorAll('button')[type === 'expense' ? 0 : 1].classList.add('active');
+      moveSegThumb('txTypeSeg', 'txTypeThumb');
       if (type === 'income') $('txCat').value = 'Salary';
       else if ($('txCat').value === 'Salary') $('txCat').value = 'auto';
     }
@@ -1497,7 +1596,7 @@
       const hint = $('aiPreviewHint');
       if (!val || val.trim().length < 2) { hint.style.display = 'none'; return; }
       const res = classify(val);
-      hint.textContent = `✦ AI predicts: ${res.category} (${res.source})`;
+      hint.textContent = `✦ AI predicts: ${ICONS[res.category] || '💳'} ${res.category} (${res.source})`;
       hint.style.display = 'block';
     }
 
@@ -1524,6 +1623,7 @@
         manual: chosen !== 'auto'
       });
       saveDb();
+      haptic('success');
       e.target.reset();
       $('aiPreviewHint').style.display = 'none';
       setTxType('expense');
@@ -1534,6 +1634,7 @@
 
     /* Edit Category & Teach AI */
     function openEditTx(id) {
+      haptic('light');
       const tx = db.txs.find(t => t.id === id);
       if (!tx) return;
       editingId = id;
@@ -1560,12 +1661,15 @@
       else db.learned.push({ key: k, category: cat });
 
       saveDb();
+      haptic('success');
       closeSheet('editTxModal');
       toast(`PULSE learned: ${tx.merchant} → ${cat}`);
       renderAll();
     }
 
-    function deleteEditingTx() {
+    async function deleteEditingTx() {
+      const ok = await iosConfirm('Delete Transaction?', 'This entry will be permanently removed from your device.', 'Delete', true);
+      if (!ok) return;
       db.txs = db.txs.filter(t => t.id !== editingId);
       saveDb();
       closeSheet('editTxModal');
@@ -1616,9 +1720,10 @@
 
       if (!count) { toast('No valid amounts found'); return; }
       saveDb();
+      haptic('success');
       $('importTextArea').value = '';
       closeSheet('importModal');
-      toast(`Imported & sorted ${count} transactions`);
+      toast(`Imported & sorted ${count} entries`);
       renderAll();
     }
 
@@ -1632,32 +1737,30 @@
         currency: $('accCurrency').value || '₹'
       };
       saveDb();
+      haptic('success');
       closeSheet('accountModal');
       toast('Account updated');
       renderAll();
     }
 
-    /* AI Companion Chat */
+    /* AI Companion */
     function openCompanion() {
-      renderChatStarter();
-      openSheet('companionModal');
-    }
-
-    function renderChatStarter() {
       const stats = computeMetrics();
       const top = stats.sortedCats[0];
       const box = $('chatBox');
       if (!box.innerHTML.trim()) {
         const intro = top
-          ? `You have ${money(stats.left)} available. Your largest category is ${top[0]} (${money(top[1])}), and ${stats.retained}% of income is retained.`
+          ? `You have ${money(stats.left)} available. Your top category is ${top[0]} (${money(top[1])}), and ${stats.retained}% of income is retained.`
           : `Record a few transactions and I'll track your spending rhythm automatically.`;
         box.innerHTML = `<div class="bubble ai">${intro}</div>`;
       }
+      openSheet('companionModal');
     }
 
     function sendChat() {
       const q = $('chatInput').value.trim();
       if (!q) return;
+      haptic('light');
       const box = $('chatBox');
       box.innerHTML += `<div class="bubble me">${q}</div>`;
       $('chatInput').value = '';
@@ -1667,14 +1770,9 @@
       let reply = `You've spent ${money(stats.monthSpent)} this month with ${money(stats.left)} remaining. ${stats.sortedCats[0] ? `Top spend: ${stats.sortedCats[0][0]} (${money(stats.sortedCats[0][1])}).` : ''}`;
 
       const matchedCat = Object.keys(ICONS).find(c => ql.includes(c.toLowerCase()));
-      if (matchedCat) {
-        const amt = stats.catTotals[matchedCat] || 0;
-        reply = `${matchedCat} spending is currently ${money(amt)} across your active ledger.`;
-      } else if (ql.includes('save') || ql.includes('retain')) {
-        reply = `You are retaining ${stats.retained}% of your inflow (${money(stats.inflow)} in vs ${money(stats.outflow)} out).`;
-      } else if (ql.includes('today')) {
-        reply = `Today's spending is ${money(stats.todaySpent)}.`;
-      }
+      if (matchedCat) reply = `${matchedCat} spending is currently ${money(stats.catTotals[matchedCat] || 0)}.`;
+      else if (ql.includes('save') || ql.includes('retain')) reply = `You are retaining ${stats.retained}% of inflow (${money(stats.inflow)} in vs ${money(stats.outflow)} out).`;
+      else if (ql.includes('today')) reply = `Today's spending is ${money(stats.todaySpent)}.`;
 
       setTimeout(() => {
         box.innerHTML += `<div class="bubble ai">${reply}</div>`;
@@ -1683,9 +1781,10 @@
     }
 
     function runTestClassify() {
+      haptic('light');
       const v = $('testMerchantInput').value.trim();
       const res = classify(v);
-      $('testClassifyResult').innerHTML = `Predicted: <strong style="color:var(--ink);">${ICONS[res.category] || '💳'} ${res.category}</strong> <span style="opacity:.7">(${res.source})</span>`;
+      $('testClassifyResult').innerHTML = `Predicted: <strong style="color:var(--ink);">${ICONS[res.category] || '💳'} ${res.category}</strong> (${res.source})`;
     }
 
     function autoTidy() {
@@ -1697,8 +1796,149 @@
         }
       });
       saveDb();
+      haptic('success');
       renderAll();
       toast(changed ? `Auto-sorted ${changed} transactions` : 'Everything is already tidy');
+    }
+
+    /* =====================================================================
+       MACBOOK LIVE SYNC & GITHUB OTA ENGINE
+       ===================================================================== */
+    function openSyncSheet() { openSheet('syncModal'); }
+
+    function toggleAutoSync() {
+      haptic('tick');
+      syncCfg.autoSync = !syncCfg.autoSync;
+      $('autoSyncSwitch').classList.toggle('on', !!syncCfg.autoSync);
+      saveSyncCfg();
+      toast(syncCfg.autoSync ? 'Auto-watch enabled' : 'Auto-watch paused');
+    }
+
+    function setSyncStatus(isLive, label) {
+      const dot = $('macSyncDot');
+      const txt = $('macSyncLabel');
+      const desc = $('macSyncDesc');
+      if (dot) dot.classList.toggle('live', isLive);
+      if (txt) txt.textContent = label;
+      if (desc) desc.textContent = isLive ? `Connected to ${syncCfg.macUrl}` : 'Auto-apply edits made on your MacBook';
+    }
+
+    async function checkMacBookUpdate(silent = true) {
+      const base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
+      if (!base) return false;
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 1400);
+      try {
+        const res = await fetch(`${base}/api/app-version`, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('Offline');
+        const info = await res.json();
+        setSyncStatus(true, 'Mac Live');
+
+        if (!syncCfg.lastHash) {
+          syncCfg.lastHash = info.hash;
+          saveSyncCfg();
+          if (!silent) toast('Connected to MacBook · Up to date');
+          return true;
+        }
+
+        if (info.hash && info.hash !== syncCfg.lastHash) {
+          const htmlRes = await fetch(`${base}/app.html?t=${Date.now()}`, { cache: 'no-store' });
+          const html = await htmlRes.text();
+          if (html && html.includes('PULSE') && html.length > 5000) {
+            syncCfg.lastHash = info.hash;
+            saveSyncCfg();
+            applyLiveBundle(html, 'Updated from MacBook!');
+          }
+        } else if (!silent) {
+          toast('MacBook connected · Already up to date');
+        }
+        return true;
+      } catch {
+        clearTimeout(timer);
+        setSyncStatus(false, 'Offline');
+        if (!silent) toast('MacBook server not reachable on Wi-Fi');
+        return false;
+      }
+    }
+
+    async function syncFromGithub() {
+      haptic('light');
+      toast('Checking GitHub for updates…');
+      try {
+        const res = await fetch(`${GITHUB_RAW_APP}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Failed');
+        const html = await res.text();
+        if (html && html.includes('PULSE') && html.length > 5000) {
+          applyLiveBundle(html, 'Updated from GitHub!');
+        } else toast('Invalid remote bundle');
+      } catch {
+        toast('Could not reach GitHub');
+      }
+    }
+
+    function applyLiveBundle(html, msg) {
+      haptic('success');
+      if (window.PulseNative && typeof window.PulseNative.applyOtaHtml === 'function') {
+        toast(msg);
+        setTimeout(() => window.PulseNative.applyOtaHtml(html), 450);
+      } else {
+        toast(msg);
+        setTimeout(() => location.reload(), 450);
+      }
+    }
+
+    function revertOta() {
+      if (window.PulseNative && typeof window.PulseNative.resetOta === 'function') {
+        syncCfg.lastHash = '';
+        saveSyncCfg();
+        window.PulseNative.resetOta();
+      }
+    }
+
+    function saveAndSyncMac() {
+      haptic('light');
+      const val = ($('macUrlInput').value || '').trim().replace(/\/+$/, '');
+      syncCfg.macUrl = val || DEFAULT_MAC_URL;
+      syncCfg.lastHash = '';
+      saveSyncCfg();
+      closeSheet('syncModal');
+      checkMacBookUpdate(false);
+    }
+
+    async function syncLedgerWithMac() {
+      const base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
+      try {
+        const res = await fetch(`${base}/api/transactions`);
+        const data = await res.json();
+        if (data && data.success && Array.isArray(data.data)) {
+          const existingKeys = new Set(db.txs.map(t => `${t.merchant}|${Math.abs(t.amount)}`));
+          let added = 0;
+          data.data.forEach(row => {
+            const amt = row.type === 'income' ? Math.abs(row.amount) : -Math.abs(row.amount);
+            const k = `${row.merchant}|${Math.abs(amt)}`;
+            if (!existingKeys.has(k)) {
+              db.txs.unshift({
+                id: Date.now() + added,
+                merchant: row.merchant,
+                category: row.category || 'Transfer',
+                amount: amt,
+                mode: row.payment_mode || 'UPI',
+                date: row.tx_date || new Date().toISOString(),
+                manual: true
+              });
+              added++;
+            }
+          });
+          saveDb();
+          renderAll();
+          haptic('success');
+          toast(added ? `Synced ${added} transactions from MacBook` : 'Ledger already in sync');
+        }
+      } catch {
+        toast('MacBook server not reachable');
+      }
     }
 
     /* Metrics & Rendering */
@@ -1727,13 +1967,12 @@
       const left = opening + inflow - outflow;
       const retained = inflow > 0 ? Math.max(0, Math.round(((inflow - outflow) / inflow) * 100)) : 0;
       const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-
       return { inflow, outflow, todaySpent, monthSpent, left, retained, catTotals, sortedCats };
     }
 
     function renderGroupFeed(txList) {
       if (!txList.length) {
-        return `<div class="card" style="text-align:center; padding:32px 16px; color:var(--ink-2); font-size:12px;">No transactions in this view</div>`;
+        return `<div class="card" style="text-align:center; padding:32px 16px; color:var(--ink-2); font-size:13px;">No transactions in this view</div>`;
       }
 
       const now = new Date();
@@ -1822,7 +2061,7 @@
         const isHot = val > 0 && val === peakVal;
         const label = new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
         return `
-          <div class="bar-wrap" onclick="toast('${label}: ${money(val)}')">
+          <div class="bar-wrap" onclick="haptic('tick'); toast('${label}: ${money(val)}')">
             ${isHot ? `<span class="bar-tip">${money(val)}</span>` : ''}
             <div class="bar ${isHot ? 'hot' : ''}" style="height:${h}%;"></div>
           </div>
@@ -1851,7 +2090,6 @@
       renderHomeFeed();
       renderActivity();
 
-      /* Category Breakdown */
       $('categoryBars').innerHTML = m.sortedCats.length
         ? m.sortedCats.map(([cat, amt]) => {
             const pct = m.outflow > 0 ? Math.round((amt / m.outflow) * 100) : 0;
@@ -1865,13 +2103,15 @@
               </div>
             `;
           }).join('')
-        : `<p style="font-size:12px; color:var(--ink-2);">No expenses recorded yet.</p>`;
+        : `<p style="font-size:13px; color:var(--ink-2);">No expenses recorded yet.</p>`;
 
-      /* Learned Rules */
       $('rulesCount').textContent = db.learned.length;
       $('learnedRulesBox').innerHTML = db.learned.length
-        ? db.learned.map(r => `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);"><span>${r.key}</span><strong style="color:var(--gold-deep)">→ ${r.category}</strong></div>`).join('')
+        ? db.learned.map(r => `<div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:0.5px solid var(--hairline);"><span>${r.key}</span><strong style="color:var(--gold-deep)">→ ${r.category}</strong></div>`).join('')
         : 'Tap any transaction to change its category — PULSE learns automatically.';
+
+      const usingOta = window.PulseNative && window.PulseNative.isUsingOta && window.PulseNative.isUsingOta();
+      $('buildFooter').textContent = `PULSE v1.2 · ${usingOta ? 'Live OTA Synced' : 'Built-in Bundle'} · On-Device Storage`;
     }
 
     /* Export / Import / Reset */
@@ -1908,6 +2148,7 @@
             db = parsed;
             saveDb();
             renderAll();
+            haptic('success');
             toast('Backup restored');
           } else toast('Invalid backup file');
         } catch { toast('Could not parse file'); }
@@ -1915,25 +2156,33 @@
       reader.readAsText(f);
     }
 
-    function resetDemo() {
-      if (confirm('Reset to starter demo ledger?')) {
-        db = starterData();
-        saveDb();
-        renderAll();
-        toast('Demo ledger restored');
-      }
+    async function resetDemo() {
+      const ok = await iosConfirm('Reset Demo Data?', 'Your transactions will revert to starter demo entries.', 'Reset', false);
+      if (!ok) return;
+      db = starterData();
+      saveDb();
+      renderAll();
+      toast('Demo ledger restored');
     }
 
-    function wipeData() {
-      if (confirm('Erase all transactions and learned rules from this device?')) {
-        db = { profile: db.profile, learned: [], txs: [] };
-        saveDb();
-        renderAll();
-        toast('Storage cleared');
-      }
+    async function wipeData() {
+      const ok = await iosConfirm('Wipe Phone Storage?', 'All transactions and learned AI rules will be permanently erased.', 'Wipe', true);
+      if (!ok) return;
+      db = { profile: db.profile, learned: [], txs: [] };
+      saveDb();
+      renderAll();
+      toast('Storage cleared');
     }
 
     renderAll();
+    requestAnimationFrame(() => moveSegThumb('rangeSeg', 'rangeThumb'));
+
+    // Auto-check MacBook Live Sync on startup & every 3s when enabled
+    setTimeout(() => checkMacBookUpdate(true), 500);
+    setInterval(() => {
+      if (syncCfg.autoSync && !document.hidden) checkMacBookUpdate(true);
+    }, 3000);
+
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }

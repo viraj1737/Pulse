@@ -1,4 +1,8 @@
 const express = require('express');
+const crypto = require('crypto');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const router = express.Router();
 
 const accountController = require('../controllers/accountController');
@@ -6,6 +10,31 @@ const transactionController = require('../controllers/transactionController');
 const bankConnectController = require('../controllers/bankConnectController');
 const sqlController = require('../controllers/sqlController');
 const aiController = require('../controllers/aiController');
+
+// Live OTA app version & MacBook LAN info for instant Android sync
+router.get('/app-version', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  try {
+    const appPath = path.join(__dirname, '..', '..', 'public', 'app.html');
+    const content = fs.readFileSync(appPath);
+    const hash = crypto.createHash('sha256').update(content).digest('hex').slice(0, 16);
+    const stat = fs.statSync(appPath);
+    res.json({ success: true, hash, size: stat.size, updatedAt: stat.mtime.toISOString() });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+router.get('/network-info', (req, res) => {
+  const nets = os.networkInterfaces();
+  const addresses = [];
+  for (const list of Object.values(nets)) {
+    for (const net of list || []) {
+      if (net.family === 'IPv4' && !net.internal) addresses.push(net.address);
+    }
+  }
+  res.json({ success: true, addresses, port: Number(process.env.PORT) || 4000 });
+});
 
 // Health & Financial Metrics / Profile
 router.get('/health', (req, res) => res.json({ success: true, status: 'ok', uptime: process.uptime() }));
