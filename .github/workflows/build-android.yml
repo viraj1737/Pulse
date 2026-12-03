@@ -46,32 +46,26 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Prepare APK artifact
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk PULSE-v1.2.0-android.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk PULSE-v1.3.0-android.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: PULSE-android-apk
-          path: PULSE-v1.2.0-android.apk
+          path: PULSE-v1.3.0-android.apk
 
-      - name: Publish Release v1.2.0 with Android APK
+      - name: Publish Release v1.3.0 with Android APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: PULSE v1.2.0 — iOS-Grade UI & MacBook Live Sync
+          tag_name: v1.3.0
+          name: PULSE v1.3.0 — Editorial Apple UI & MacBook Live Sync
           body: |
-            ## PULSE v1.2.0 — Android App (iOS HIG + Live Sync)
+            ## PULSE v1.3.0 — Editorial Apple iOS HIG Edition
 
-            Apple-ecosystem inspired personal finance app for Android with **instant MacBook Live Sync & GitHub Over-The-Air Updates**.
+            Screenshot-faithful porcelain & champagne-gold Apple design for Android with **instant MacBook Live Sync & GitHub Over-The-Air Updates**.
 
             ### 📱 Download & Install
-            1. Tap **`PULSE-v1.2.0-android.apk`** below on your Android phone.
+            1. Tap **`PULSE-v1.3.0-android.apk`** below on your Android phone.
             2. Tap the downloaded file to install.
-            3. Open **PULSE** — edits you save on your MacBook (`npm start`) or push to GitHub sync directly into the app automatically!
-
-            ### ✨ What's New in v1.2.0
-            - **Apple iOS HIG Design**: Continuous squircles, stacked modal sheet depth scaling (`0.935x`), collapsing frosted navbar, sliding segmented controls, native `UIAlertController` pop-ups, and tactile Android haptics.
-            - **MacBook Live Sync**: Auto-watches your MacBook server over Wi-Fi and applies UI changes live inside the APK without reinstalling.
-            - **GitHub OTA Updates**: Pull updates anytime from `viraj1737/Pulse`.
-          files: PULSE-v1.2.0-android.apk
+          files: PULSE-v1.3.0-android.apk
           make_latest: true
