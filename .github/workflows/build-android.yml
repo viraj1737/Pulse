@@ -1,0 +1,77 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'www/**'
+      - 'android/**'
+      - 'capacitor.config.json'
+      - 'package.json'
+      - '.github/workflows/build-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Build Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Prepare APK artifact
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk PULSE-v1.1.0-android.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PULSE-android-apk
+          path: PULSE-v1.1.0-android.apk
+
+      - name: Publish Release v1.1.0 with Android APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.0
+          name: PULSE v1.1.0 — Android App (Apple-Inspired UI)
+          body: |
+            ## PULSE v1.1.0 — Native Android Application
+
+            A smooth, Apple-inspired expense tracker built for Android with 100% on-device storage and adaptive AI categorisation.
+
+            ### 📱 Install on Android
+            1. Download **`PULSE-v1.1.0-android.apk`** below on your Android phone.
+            2. Tap the file to open it (enable *"Install unknown apps"* if prompted).
+            3. Launch **PULSE** directly from your home screen!
+
+            ### ✨ Highlights
+            - **Apple Cupertino Luxury Design**: Porcelain light & Obsidian dark themes, deep navy 14-day pulse chart, champagne gold accents, and smooth spring animations.
+            - **Notch & Gesture Safe**: Full edge-to-edge display cutout support.
+            - **100% On-Device Storage**: Transactions, balances, and learned AI rules stay privately on your phone.
+          files: PULSE-v1.1.0-android.apk
+          make_latest: true
