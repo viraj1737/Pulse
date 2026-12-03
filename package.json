@@ -28,16 +28,22 @@
       "package.json"
     ],
     "mac": {
-      "target": ["dmg"],
+      "target": [
+        "dmg"
+      ],
       "icon": "build/icon.icns",
       "category": "public.app-category.finance"
     },
     "win": {
-      "target": ["nsis"],
+      "target": [
+        "nsis"
+      ],
       "icon": "public/icon.png"
     },
     "linux": {
-      "target": ["AppImage"],
+      "target": [
+        "AppImage"
+      ],
       "icon": "public/icon.png"
     },
     "directories": {
@@ -47,7 +53,8 @@
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.19.2",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.24.6",
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "@capacitor/android": "^8.6.2",

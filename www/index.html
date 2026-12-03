@@ -1257,7 +1257,8 @@
           </div>
           <div class="setting-row">
             <div><h4>Restore Backup</h4><p>Import a saved .json file</p></div>
-            <label class="mini-btn tap" style="cursor:pointer;">Load<input type="file" accept=".json" style="display:none;" onchange="importJson(event)"></label>
+            <button type="button" class="mini-btn tap" onclick="triggerBackupFilePick()">Load</button>
+            <input type="file" id="backupFileInput" accept="*/*" style="display:none;" onchange="importJson(event)">
           </div>
           <div class="setting-row">
             <div><h4>Reset / Wipe</h4><p>Restore demo or erase storage</p></div>
@@ -1387,11 +1388,11 @@
         Upload any Bank CSV / TXT / PDF or paste UPI &amp; SMS alerts — PULSE AI automatically extracts merchants, sorts categories, skips duplicates, and updates all insights.
       </p>
       <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <label class="mini-btn gold tap" style="flex:1; text-align:center; padding:11px; cursor:pointer;">
-          📁 Upload File (.csv / .txt / .pdf)
-          <input type="file" id="statementFileInput" accept=".csv,.txt,.tsv,.pdf,text/csv,text/plain,application/pdf" style="display:none;" onchange="handleStatementFile(event)">
-        </label>
-        <button type="button" class="mini-btn tap" style="padding:11px 14px;" onclick="fillSampleImport()">Sample</button>
+        <button type="button" class="mini-btn gold tap" style="flex:1; text-align:center; padding:12px;" onclick="triggerStatementFilePick()">
+          📁 Choose Statement File (.pdf / .csv / .txt)
+        </button>
+        <input type="file" id="statementFileInput" accept="*/*" style="display:none;" onchange="handleStatementFile(event)">
+        <button type="button" class="mini-btn tap" style="padding:12px 14px;" onclick="fillSampleImport()">Sample</button>
       </div>
       <div class="field">
         <label>Or Paste Statement / Bank SMS</label>
@@ -1399,6 +1400,34 @@
       </div>
       <div id="importPreviewBox" style="display:none; margin-bottom:12px;" class="obsidian-card"></div>
       <button type="button" class="btn-gold tap" onclick="runStatementImport()">✦ Auto-Import &amp; Analyze Everything</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET: PDF PASSWORD UNLOCK ==================== -->
+  <div class="overlay" id="pdfPasswordModal" onclick="closeOnBackdrop(event, 'pdfPasswordModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h3>🔒 Protected PDF Statement</h3>
+        <button class="sheet-close tap" onclick="closeSheet('pdfPasswordModal')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--ink); font-weight:700; margin-bottom:4px;" id="pdfFileNameLbl">statement.pdf</p>
+      <p style="font-size:12px; color:var(--ink-2); line-height:1.45; margin-bottom:12px;">
+        Enter the PDF password to unlock it offline on your device. Bank statements usually use your <strong>DOB (DDMMYYYY)</strong>, <strong>Customer ID</strong>, or <strong>PAN</strong>.
+      </p>
+      <div id="pdfPwdErr" style="display:none; padding:9px 12px; border-radius:12px; background:var(--coral-soft); color:var(--coral); font-size:12px; font-weight:700; margin-bottom:12px;">
+        Incorrect password — please try again.
+      </div>
+      <form onsubmit="submitPdfPassword(event)">
+        <div class="field">
+          <label>Statement Password</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="pdfPasswordInput" type="password" placeholder="Enter PDF password" required style="flex:1;">
+            <button type="button" class="mini-btn tap" onclick="togglePdfPwdVis()" id="pdfEyeBtn" style="padding:12px 14px;">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-gold tap" id="pdfUnlockBtn">🔓 Unlock &amp; Analyze with AI</button>
+      </form>
     </div>
   </div>
 
@@ -2247,42 +2276,62 @@
 
     function parseStatementSmart(rawText) {
       if (!rawText || !rawText.trim()) return [];
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const hasBalanceCol = lines.slice(0, 15).some(l => /\b(closing\s*bal|running\s*bal|balance)\b/i.test(l));
       const items = [];
-      rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
-        if (/^(date|tx|transaction|timestamp|merchant|description|narration|s\.?no)\b/i.test(line)) return;
-        let parts = line.split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
+
+      lines.forEach(line => {
+        if (/^(date|tx|transaction|timestamp|merchant|description|narration|s\.?no|particulars|value\s*dt)\b/i.test(line)) return;
+        if (/\b(opening\s*balance|closing\s*balance|statement\s*summary|page\s*\d+\s*of\s*\d+|generated\s*on)\b/i.test(line)) return;
+
+        let parts = line.split('|').map(s => s.trim());
+        if (parts.length < 2) parts = line.split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
         if (parts.length < 2) parts = line.split('\t').map(s => s.trim());
-        if (parts.length < 2) parts = line.split('|').map(s => s.trim());
 
         let date = new Date().toISOString();
         let merchant = '', category = '', amount = NaN, isCredit = false, mode = 'UPI';
 
-        if (parts.length >= 5) {
+        const parseNum = s => {
+          const cleaned = String(s || '').replace(/,/g, '').replace(/[^0-9.-]/g, '');
+          const n = parseFloat(cleaned);
+          return Number.isFinite(n) && cleaned !== '' ? n : NaN;
+        };
+
+        if (parts.length >= 4) {
           date = parseStatementDate(parts[0]);
           const cl = cleanNarration(parts[1]);
-          merchant = cl.merchant; mode = cl.mode;
-          const w = parseFloat(String(parts[2] || '').replace(/[^0-9.-]/g, ''));
-          const d = parseFloat(String(parts[3] || '').replace(/[^0-9.-]/g, ''));
-          const colA = parseFloat(String(parts[parts.length - 3] || '').replace(/[^0-9.-]/g, ''));
-          const colB = parseFloat(String(parts[parts.length - 2] || '').replace(/[^0-9.-]/g, ''));
-          if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) { amount = d; isCredit = true; }
-          else if (Number.isFinite(w) && w > 0) { amount = -Math.abs(w); }
-          else if (Number.isFinite(colB) && colB > 0 && (!Number.isFinite(colA) || colA === 0)) { amount = colB; isCredit = true; }
-          else if (Number.isFinite(colA) && colA > 0) { amount = -Math.abs(colA); }
-        } else if (parts.length === 4) {
-          date = parseStatementDate(parts[0]);
-          const cl = cleanNarration(parts[1]);
-          merchant = cl.merchant; mode = cl.mode;
-          const w = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
-          const d = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
-          if (Number.isFinite(d) && (!Number.isFinite(w) || parts[2] === '' || w === 0)) {
-            amount = Math.abs(d); isCredit = true;
-          } else {
-            category = parts[2];
-            amount = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
+          merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+
+          // Separate numeric columns after narration, ignoring trailing running balance when present
+          const nums = parts.slice(2).map(p => ({ raw: p, val: parseNum(p) }));
+          const validNums = nums.filter(x => Number.isFinite(x.val) && x.val !== 0);
+
+          if (hasBalanceCol && validNums.length >= 2) {
+            // Drop last numeric column (Closing Balance)
+            const txCols = nums.slice(0, nums.length - 1);
+            const txValid = txCols.filter(x => Number.isFinite(x.val) && x.val !== 0);
+            if (txCols.length >= 2 && Number.isFinite(txCols[txCols.length - 1].val) && txCols[txCols.length - 1].val > 0 && !Number.isFinite(txCols[txCols.length - 2].val)) {
+              amount = txCols[txCols.length - 1].val; isCredit = true;
+            } else if (txValid.length) {
+              amount = txValid[txValid.length - 1].val;
+              if (/\bcr\b/i.test(txValid[txValid.length - 1].raw)) isCredit = true;
+            }
+          } else if (parts.length === 4 && !hasBalanceCol) {
+            const w = parseNum(parts[2]), d = parseNum(parts[3]);
+            if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) {
+              amount = d; isCredit = true;
+            } else if (Number.isFinite(w) && w > 0 && (!Number.isFinite(d) || d === 0)) {
+              amount = -Math.abs(w);
+            } else {
+              category = parts[2];
+              amount = d;
+            }
+          } else if (validNums.length) {
+            // Take first transaction amount before balance if >= 2 numbers exist
+            amount = validNums.length >= 2 ? validNums[validNums.length - 2].val : validNums[0].val;
           }
         } else if (parts.length === 3) {
-          const maybeAmt = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+          const maybeAmt = parseNum(parts[2]);
           if (Number.isFinite(maybeAmt)) {
             date = parseStatementDate(parts[0]);
             const cl = cleanNarration(parts[1]);
@@ -2292,12 +2341,12 @@
             const cl = cleanNarration(parts[0]);
             merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
             category = parts[1];
-            amount = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+            amount = parseNum(parts[2]);
           }
         } else if (parts.length === 2) {
           const cl = cleanNarration(parts[0]);
           merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
-          amount = parseFloat(parts[1].replace(/[^0-9.-]/g, ''));
+          amount = parseNum(parts[1]);
         } else {
           const m = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)/i) || line.match(/\b([\d,]+(?:\.\d+)?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
           if (m) {
@@ -2336,47 +2385,160 @@
       return { imported, skipped, totalOut, totalIn, topCategory };
     }
 
-    async function extractPdfText(arrayBuffer) {
-      const bytes = new Uint8Array(arrayBuffer);
-      const latin = new TextDecoder('latin1').decode(bytes);
-      const chunks = [];
-      const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
-      let match;
-      while ((match = streamRegex.exec(latin)) !== null) {
-        const raw = match[1];
-        const rawBytes = new Uint8Array(raw.length);
-        for (let i = 0; i < raw.length; i++) rawBytes[i] = raw.charCodeAt(i);
-        let decoded = raw;
-        if (typeof DecompressionStream === 'function') {
-          try {
-            const ds = new DecompressionStream('deflate');
-            const writer = ds.writable.getWriter();
-            writer.write(rawBytes);
-            writer.close();
-            const buf = await new Response(ds.readable).arrayBuffer();
-            decoded = new TextDecoder('latin1').decode(buf);
-          } catch {}
-        }
-        const textOps = decoded.match(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g);
-        if (textOps) chunks.push(textOps.map(t => t.slice(1, -1).replace(/\\([()\\])/g, '$1')).join(' '));
+    let pendingPdfBytes = null;
+    let pendingPdfName = 'statement.pdf';
+    let pdfJsCache = null;
+
+    async function getPdfJs() {
+      if (pdfJsCache) return pdfJsCache;
+      try {
+        pdfJsCache = await import('./vendor/pdf.min.mjs');
+        pdfJsCache.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
+      } catch {
+        pdfJsCache = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/legacy/build/pdf.min.mjs');
+        pdfJsCache.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/legacy/build/pdf.worker.min.mjs';
       }
-      return chunks.join('\n');
+      return pdfJsCache;
+    }
+
+    async function extractPdfWithPdfJs(uint8Bytes, password = '') {
+      const pdfjsLib = await getPdfJs();
+      const opts = { data: uint8Bytes.slice() };
+      if (password) opts.password = password;
+      const pdf = await pdfjsLib.getDocument(opts).promise;
+      const allLines = [];
+
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const content = await page.getTextContent();
+        const rows = new Map();
+        content.items.forEach(item => {
+          const str = (item.str || '').trim();
+          if (!str) return;
+          const y = Math.round((item.transform ? item.transform[5] : 0) / 3) * 3;
+          const x = item.transform ? item.transform[4] : 0;
+          if (!rows.has(y)) rows.set(y, []);
+          rows.get(y).push({ x, str, w: item.width || 0 });
+        });
+        [...rows.keys()].sort((a, b) => b - a).forEach(y => {
+          const cols = rows.get(y).sort((a, b) => a.x - b.x);
+          let line = '';
+          let prevEnd = -999;
+          cols.forEach(c => {
+            if (prevEnd > -999) {
+              line += (c.x - prevEnd > 14) ? ' | ' : ' ';
+            }
+            line += c.str;
+            prevEnd = c.x + c.w;
+          });
+          if (line.trim()) allLines.push(line.trim());
+        });
+      }
+      return allLines.join('\n');
+    }
+
+    function triggerStatementFilePick() {
+      haptic('light');
+      if (window.PulseNative && typeof window.PulseNative.pickFile === 'function') {
+        window.PulseNative.pickFile('statement');
+      } else {
+        const inp = $('statementFileInput');
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function triggerBackupFilePick() {
+      haptic('light');
+      if (window.PulseNative && typeof window.PulseNative.pickFile === 'function') {
+        window.PulseNative.pickFile('backup');
+      } else {
+        const inp = $('backupFileInput');
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    window.__onNativeFilePicked = async function(purpose, filename, b64) {
+      const binStr = atob(b64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      if (purpose === 'backup') {
+        try {
+          const txt = new TextDecoder('utf-8').decode(bytes);
+          const p = JSON.parse(txt);
+          if (p && Array.isArray(p.txs)) { db = p; saveDb(); renderAll(); haptic('success'); toast('Backup restored'); }
+          else toast('Invalid backup JSON');
+        } catch { toast('Could not parse backup file'); }
+        return;
+      }
+      await processStatementBytes(filename, bytes);
+    };
+
+    async function processStatementBytes(filename, bytes, password = '') {
+      const isPdf = /\.pdf$/i.test(filename) || (bytes.length > 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46);
+      if (!isPdf) {
+        const text = new TextDecoder('utf-8').decode(bytes);
+        $('importTextArea').value = text;
+        previewStatement();
+        toast(`Loaded ${filename}`);
+        return;
+      }
+
+      pendingPdfBytes = bytes;
+      pendingPdfName = filename || 'statement.pdf';
+      toast(`Analyzing ${pendingPdfName}…`);
+      try {
+        const extracted = await extractPdfWithPdfJs(bytes, password);
+        closeSheet('pdfPasswordModal');
+        $('pdfPasswordInput').value = '';
+        $('pdfPwdErr').style.display = 'none';
+        pendingPdfBytes = null;
+        $('importTextArea').value = extracted;
+        if (!extracted.trim()) {
+          toast('No readable text found in PDF');
+        } else {
+          previewStatement();
+          const parsed = parseStatementSmart(extracted);
+          if (parsed.length > 0) {
+            runStatementImport();
+          } else {
+            toast(`Extracted text from ${filename} — review & import`);
+          }
+        }
+      } catch (err) {
+        if (err && (err.name === 'PasswordException' || /password/i.test(err.message || ''))) {
+          $('pdfFileNameLbl').textContent = pendingPdfName;
+          $('pdfPwdErr').style.display = password ? 'block' : 'none';
+          $('pdfPwdErr').textContent = err.code === 2 ? 'Incorrect password — please try again.' : 'Password required to open this PDF.';
+          openSheet('pdfPasswordModal');
+          setTimeout(() => $('pdfPasswordInput').focus(), 260);
+        } else {
+          toast('Could not read PDF: ' + (err && err.message ? err.message : 'Unsupported format'));
+        }
+      }
+    }
+
+    function submitPdfPassword(e) {
+      e.preventDefault();
+      if (!pendingPdfBytes) return closeSheet('pdfPasswordModal');
+      const pwd = $('pdfPasswordInput').value;
+      if (!pwd) return;
+      haptic('light');
+      processStatementBytes(pendingPdfName, pendingPdfBytes, pwd);
+    }
+
+    function togglePdfPwdVis() {
+      const inp = $('pdfPasswordInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
     }
 
     async function handleStatementFile(e) {
       const file = e.target.files[0];
       if (!file) return;
-      toast(`Reading ${file.name}…`);
       try {
-        if (/\.pdf$/i.test(file.name)) {
-          const buf = await file.arrayBuffer();
-          const txt = await extractPdfText(buf);
-          $('importTextArea').value = txt || '';
-          if (!txt.trim()) toast('Scanned/encrypted PDF — try CSV/TXT or paste text');
-        } else {
-          $('importTextArea').value = await file.text();
-        }
-        previewStatement();
+        const buf = await file.arrayBuffer();
+        await processStatementBytes(file.name, new Uint8Array(buf));
       } catch {
         toast('Could not read file');
       }

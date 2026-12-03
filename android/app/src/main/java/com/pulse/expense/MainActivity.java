@@ -4,14 +4,19 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
+import android.util.Base64;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,14 +24,19 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 
 public class MainActivity extends BridgeActivity {
 
     private File otaDir;
     private File otaIndexFile;
+    private ActivityResultLauncher<String[]> filePickerLauncher;
+    private String pendingPickPurpose = "statement";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +44,11 @@ public class MainActivity extends BridgeActivity {
 
         otaDir = new File(getFilesDir(), "ota");
         otaIndexFile = new File(otaDir, "index.html");
+
+        filePickerLauncher = registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(),
+            uri -> handlePickedUri(uri)
+        );
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);
@@ -60,9 +75,65 @@ public class MainActivity extends BridgeActivity {
             this.bridge.getWebView().addJavascriptInterface(new PulseNativeBridge(), "PulseNative");
 
             if (otaIndexFile.exists() && otaIndexFile.length() > 1024) {
+                ensureOtaVendorAssets();
                 this.bridge.setServerBasePath(otaDir.getAbsolutePath());
             }
         }
+    }
+
+    private void handlePickedUri(Uri uri) {
+        if (uri == null || this.bridge == null || this.bridge.getWebView() == null) return;
+        final String purpose = pendingPickPurpose;
+        new Thread(() -> {
+            try {
+                String filename = "statement";
+                try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
+                    if (cursor != null && cursor.moveToFirst()) {
+                        int idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                        if (idx >= 0) filename = cursor.getString(idx);
+                    }
+                }
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                try (InputStream is = getContentResolver().openInputStream(uri)) {
+                    if (is == null) return;
+                    byte[] buf = new byte[16384];
+                    int read;
+                    int total = 0;
+                    while ((read = is.read(buf)) != -1 && total < 25 * 1024 * 1024) {
+                        baos.write(buf, 0, read);
+                        total += read;
+                    }
+                }
+                String b64 = Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP);
+                String js = "window.__onNativeFilePicked && window.__onNativeFilePicked("
+                    + JSONObject.quote(purpose) + ","
+                    + JSONObject.quote(filename) + ","
+                    + JSONObject.quote(b64) + ");";
+                runOnUiThread(() -> {
+                    if (bridge != null && bridge.getWebView() != null) {
+                        bridge.getWebView().evaluateJavascript(js, null);
+                    }
+                });
+            } catch (Exception ignored) {}
+        }).start();
+    }
+
+    private void ensureOtaVendorAssets() {
+        try {
+            File vendorDir = new File(otaDir, "vendor");
+            if (!vendorDir.exists()) vendorDir.mkdirs();
+            String[] files = { "pdf.min.mjs", "pdf.worker.min.mjs" };
+            for (String f : files) {
+                File target = new File(vendorDir, f);
+                if (target.exists() && target.length() > 1024) continue;
+                try (InputStream is = getAssets().open("public/vendor/" + f);
+                     FileOutputStream fos = new FileOutputStream(target)) {
+                    byte[] buf = new byte[16384];
+                    int r;
+                    while ((r = is.read(buf)) != -1) fos.write(buf, 0, r);
+                } catch (Exception ignored) {}
+            }
+        } catch (Exception ignored) {}
     }
 
     private void applySystemBarAppearance(boolean isLight) {
@@ -81,10 +152,21 @@ public class MainActivity extends BridgeActivity {
 
     public class PulseNativeBridge {
         @JavascriptInterface
+        public void pickFile(String purpose) {
+            pendingPickPurpose = purpose != null ? purpose : "statement";
+            runOnUiThread(() -> {
+                if (filePickerLauncher != null) {
+                    filePickerLauncher.launch(new String[] { "*/*" });
+                }
+            });
+        }
+
+        @JavascriptInterface
         public boolean applyOtaHtml(String html) {
             if (html == null || html.length() < 1024) return false;
             try {
                 if (!otaDir.exists() && !otaDir.mkdirs()) return false;
+                ensureOtaVendorAssets();
                 File tmp = new File(otaDir, "index.html.tmp");
                 try (FileOutputStream fos = new FileOutputStream(tmp)) {
                     fos.write(html.getBytes(StandardCharsets.UTF_8));
