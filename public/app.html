@@ -24,32 +24,32 @@
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
       --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
-      --obsidian: #050608;
-      --surface-1: #0e1118;
-      --surface-2: #161a24;
-      --surface-3: #1f2533;
-      --glass: rgba(14, 17, 24, 0.8);
-      --alert-glass: rgba(26, 30, 40, 0.92);
+      --obsidian: #07090f;
+      --surface-1: #101522;
+      --surface-2: #171e2f;
+      --surface-3: #212a40;
+      --glass: rgba(14, 19, 31, 0.86);
+      --alert-glass: rgba(22, 29, 46, 0.94);
 
-      --ink: #f5f5f7;
-      --ink-2: #8e95a3;
-      --ink-3: #575e6b;
-      --hairline: rgba(255, 255, 255, 0.08);
-      --specular: rgba(255, 255, 255, 0.14);
+      --ink: #f8fafc;
+      --ink-2: #94a3b8;
+      --ink-3: #64748b;
+      --hairline: rgba(255, 255, 255, 0.09);
+      --specular: rgba(255, 255, 255, 0.16);
 
-      --gold: #e5c17b;
-      --gold-deep: #c49545;
-      --gold-soft: rgba(229, 193, 123, 0.14);
-      --indigo: #6366f1;
-      --indigo-soft: rgba(99, 102, 241, 0.16);
-      --emerald: #30d158;
-      --emerald-soft: rgba(48, 209, 88, 0.14);
-      --sapphire: #64d2ff;
-      --sapphire-soft: rgba(100, 210, 255, 0.13);
-      --coral: #ff453a;
-      --coral-soft: rgba(255, 69, 58, 0.14);
-      --violet: #a855f7;
-      --ios-blue: #0a84ff;
+      --gold: #c4ff4d;
+      --gold-deep: #1fe290;
+      --gold-soft: rgba(196, 255, 77, 0.14);
+      --indigo: #6c5ce7;
+      --indigo-soft: rgba(108, 92, 231, 0.18);
+      --emerald: #1fe290;
+      --emerald-soft: rgba(31, 226, 144, 0.15);
+      --sapphire: #38bdf8;
+      --sapphire-soft: rgba(56, 189, 248, 0.15);
+      --coral: #ff5757;
+      --coral-soft: rgba(255, 87, 87, 0.16);
+      --violet: #ff4f9a;
+      --ios-blue: #38bdf8;
 
       --r-xl: 28px;
       --r-lg: 22px;
@@ -204,6 +204,189 @@
     .view { display: none; }
     .view.active { display: block; animation: viewFade 0.34s var(--ios-ease) both; }
     @keyframes viewFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* =====================================================================
+       POP UPI + NAVI SUPER-APP CORE HUB & ACTION ARCHITECTURE
+       ===================================================================== */
+    .pop-reward-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, rgba(255, 87, 87, 0.18), rgba(196, 255, 77, 0.14));
+      border: 1px solid rgba(196, 255, 77, 0.35);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .pop-hub {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      background:
+        radial-gradient(circle at 95% 0%, rgba(196, 255, 77, 0.14), transparent 45%),
+        radial-gradient(circle at 5% 100%, rgba(255, 87, 87, 0.14), transparent 45%),
+        linear-gradient(155deg, #161d31 0%, #0d111d 60%, #101522 100%);
+      border: 1px solid var(--specular);
+      box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    html[data-theme="light"] .pop-hub {
+      background:
+        radial-gradient(circle at 95% 0%, rgba(31, 226, 144, 0.18), transparent 45%),
+        linear-gradient(145deg, #131c36 0%, #1f2b4d 100%);
+    }
+    .pop-hub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .pop-upi-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.72);
+    }
+    .pop-bal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pop-bal-num {
+      font-size: 34px;
+      font-weight: 880;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .pop-eye-btn {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .pop-add-pill {
+      padding: 10px 16px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(135deg, #c4ff4d, #1fe290);
+      color: #07090f;
+      font-size: 12.5px;
+      font-weight: 850;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -4px rgba(196, 255, 77, 0.45);
+    }
+    .pop-actions-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.12);
+    }
+    .pop-act-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .pop-act-sq {
+      width: 50px;
+      height: 50px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .pop-act-sq.coral { background: linear-gradient(145deg, rgba(255, 87, 87, 0.28), rgba(255, 79, 154, 0.2)); color: #ff8a8a; }
+    .pop-act-sq.violet { background: linear-gradient(145deg, rgba(108, 92, 231, 0.34), rgba(168, 85, 247, 0.22)); color: #c4b5fd; }
+    .pop-act-sq.mint { background: linear-gradient(145deg, rgba(196, 255, 77, 0.28), rgba(31, 226, 144, 0.22)); color: #c4ff4d; }
+    .pop-act-sq.sky { background: linear-gradient(145deg, rgba(56, 189, 248, 0.3), rgba(59, 130, 246, 0.22)); color: #7dd3fc; }
+    .pop-act-btn span { font-size: 11px; font-weight: 700; line-height: 1.2; color: rgba(248, 250, 252, 0.9); }
+
+    .pop-gemini-strip {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 0.5px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #c4ff4d;
+      cursor: pointer;
+    }
+
+    /* Twin POP Highlight Cards */
+    .pop-twin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pop-twin-card {
+      border-radius: 20px;
+      padding: 14px 15px;
+      text-align: left;
+      border: 0.5px solid var(--specular);
+      position: relative;
+      overflow: hidden;
+    }
+    .pop-twin-card.coral {
+      background: linear-gradient(155deg, rgba(255, 87, 87, 0.17), var(--surface-1) 70%);
+    }
+    .pop-twin-card.mint {
+      background: linear-gradient(155deg, rgba(31, 226, 144, 0.17), var(--surface-1) 70%);
+    }
+
+    /* Navi Super-App 4x2 Financial Tools Grid */
+    .navi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px 8px;
+    }
+    .navi-tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      padding: 6px 2px;
+    }
+    .navi-tool-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+    .navi-tool span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
 
     /* =====================================================================
        LUXURY HERO RESERVE CARD (INSPIRED BY SCREEN 1 HERO + OBSIDIAN GOLD)
@@ -1291,6 +1474,17 @@
     }
     .dock-item.active { color: var(--gold); }
     .dock-item.active svg { transform: translateY(-1px) scale(1.06); }
+    #dockAi {
+      position: relative;
+      flex: 0 0 56px;
+      height: 48px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c4ff4d, #1fe290);
+      color: #07090f !important;
+      box-shadow: 0 8px 22px -4px rgba(196, 255, 77, 0.55);
+      margin: 0 4px;
+    }
+    #dockAi span { font-size: 9.5px; font-weight: 850; }
 
     .dock-add {
       width: 48px;
@@ -1489,7 +1683,7 @@
           <div class="brand-sub" id="dayLabel">SPENT · DAY 1 OF 30</div>
         </div>
         <div class="nav-actions">
-          <button class="icon-circle tap" onclick="openSheet('importModal')" title="Import SMS/CSV">↧</button>
+          <button class="pop-reward-pill tap" id="homeGeminiPill" onclick="openSheet('geminiModal')">✦ Setup AI</button>
           <button class="icon-circle tap" onclick="toggleTheme()" title="Theme">◐</button>
           <button class="avatar-pill tap" id="navAvatar" onclick="openSheet('accountModal')" title="Account">VK</button>
         </div>
@@ -1498,91 +1692,141 @@
 
     <main class="shell">
 
-      <!-- ==================== TAB 1: HOME (SCREEN 1 + KPI GRID) ==================== -->
+      <!-- ==================== TAB 1: HOME (POP UPI + NAVI SUPER-APP) ==================== -->
       <section id="viewHome" class="view active">
 
-        <!-- Personal Greeting + Live Gemini Status -->
-        <div class="greeting-bar">
+        <!-- Hidden/Compact Greeting & Account Context -->
+        <div class="greeting-bar" style="margin-bottom:10px;">
           <div>
-            <div class="greeting-title" id="greetingText">Hi, Viraj</div>
-            <div class="greeting-sub" id="greetingSub">Your wealth &amp; Gemini intelligence</div>
+            <div class="greeting-title" id="greetingText" style="font-size:18px;">Hi, Viraj</div>
+            <div class="greeting-sub" id="greetingSub">POP Ledger · Instant Expense &amp; Gemini Brain</div>
           </div>
-          <button class="gemini-chip tap" id="homeGeminiPill" onclick="openSheet('geminiModal')">✦ Setup AI</button>
+          <span class="retained-pill" id="retainedPill" onclick="openDrilldown('budgets')" style="cursor:pointer;">🪙 78% saved</span>
         </div>
 
-        <!-- Royal Indigo-Obsidian Hero Card (Screen 1 Inspired) -->
-        <section class="luxury-hero">
-          <div class="luxury-hero-top">
-            <div class="luxury-badge">
-              <span class="metal-chip"></span>
-              <span id="cardBankName">HDFC BANK · RESERVE</span>
+        <!-- POP UPI / NAVI CORE ACTION & BALANCE HUB -->
+        <section class="pop-hub">
+          <div class="pop-hub-top">
+            <div class="pop-upi-id">
+              <span class="metal-chip" style="width:18px;height:13px;"></span>
+              <span id="cardBankName">HDFC BANK · UPI HUB</span>
             </div>
-            <span class="retained-pill" id="retainedPill">✦ 78% retained</span>
+            <button type="button" class="pop-eye-btn tap" id="balMaskBtn" onclick="toggleBalanceMask()">👁 Hide</button>
           </div>
-          <div class="luxury-mid">
+          <div class="pop-bal-row">
             <div style="min-width:0; cursor:pointer;" onclick="openSheet('accountModal')">
-              <div class="metal-balance-lbl">Available Balance</div>
-              <div class="metal-balance" id="balanceDisplay">₹0</div>
+              <div style="font-size:10px;font-weight:750;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.58);margin-bottom:3px;">Available Balance</div>
+              <div class="pop-bal-num" id="balanceDisplay">₹0</div>
             </div>
-            <button type="button" class="hero-play-btn tap" onclick="switchTab('ai')" title="Ask Gemini">✦</button>
+            <button type="button" class="pop-add-pill tap" onclick="openSheet('addModal')">＋ Log</button>
           </div>
-          <div class="hero-progress-wrap" onclick="openDrilldown('budgets')" style="cursor:pointer;">
-            <div class="hero-progress-meta">
-              <span id="heroPaceLabel">Monthly Spend Pace</span>
-              <span id="heroPaceVal">0% of budget</span>
-            </div>
-            <div class="hero-progress-track">
-              <div class="hero-progress-fill" id="heroPaceFill" style="width:0%;"></div>
-            </div>
+
+          <div class="pop-actions-4">
+            <button type="button" class="pop-act-btn tap" onclick="openSheet('addModal')">
+              <div class="pop-act-sq coral">↗</div>
+              <span>Pay / Log</span>
+            </button>
+            <button type="button" class="pop-act-btn tap" onclick="openSheet('importModal')">
+              <div class="pop-act-sq violet">📄</div>
+              <span>PDF / SMS</span>
+            </button>
+            <button type="button" class="pop-act-btn tap" onclick="switchTab('ai')">
+              <div class="pop-act-sq mint">✦</div>
+              <span>Gemini AI</span>
+            </button>
+            <button type="button" class="pop-act-btn tap" onclick="switchTab('planner')">
+              <div class="pop-act-sq sky">📅</div>
+              <span>Calendar</span>
+            </button>
           </div>
-          <div class="metal-footer" style="margin-top:14px; padding-top:12px;">
-            <div class="mf-col inc"><small>Inflow</small><span id="inflowDisplay">+₹0</span></div>
-            <div class="mf-col exp"><small>Outflow</small><span id="outflowDisplay">−₹0</span></div>
-            <div class="mf-col pace"><small>Safe / Day</small><span id="safePaceDisplay">₹0</span></div>
+
+          <div class="pop-gemini-strip tap" onclick="switchTab('ai')">
+            <span id="popHubAiLine">✦ Ask Gemini where, when &amp; how you spend →</span>
+            <span>🎤</span>
           </div>
         </section>
 
-        <!-- 2x2 Luxury KPI Bento -->
-        <div class="bento-grid">
-          <button class="bento-tile tap" onclick="openDrilldown('today')">
-            <div class="bento-head"><span>Spent Today</span><span class="bento-ico ico-gold">🔥</span></div>
+        <!-- Twin POP Stat Highlights -->
+        <div class="pop-twin-grid">
+          <button class="pop-twin-card coral tap" onclick="openDrilldown('today')">
+            <div class="bento-head"><span>Today's Spend</span><span>🔥</span></div>
             <div class="bento-val" id="bentoToday">₹0</div>
             <div class="bento-sub" id="bentoTodaySub">Tap to inspect today</div>
           </button>
-          <button class="bento-tile tap" onclick="openDrilldown('week')">
-            <div class="bento-head"><span>7-Day Pace</span><span class="bento-ico ico-sky">⚡</span></div>
+          <button class="pop-twin-card mint tap" onclick="openDrilldown('week')">
+            <div class="bento-head"><span>7-Day Pace</span><span>⚡</span></div>
             <div class="bento-val" id="bentoWeek">₹0</div>
             <div class="bento-sub" id="bentoWeekSub">vs prev week</div>
           </button>
-          <button class="bento-tile gold-accent tap" onclick="openDrilldown('topCat')">
-            <div class="bento-head"><span>Top Category</span><span class="bento-ico ico-violet">✦</span></div>
-            <div class="bento-val" id="bentoTopCat">—</div>
-            <div class="bento-sub" id="bentoTopCatSub">Tap for full dossier</div>
-          </button>
-          <button class="bento-tile tap" onclick="openDrilldown('budgets')">
-            <div class="bento-head"><span>Budgets</span><span class="bento-ico ico-mint">◎</span></div>
-            <div class="bento-val" id="bentoBudget">Healthy</div>
-            <div class="bento-sub" id="bentoBudgetSub">Tap to manage limits</div>
-          </button>
         </div>
 
-        <!-- Category Vaults List (Screen 1 My Courses Style) -->
+        <!-- Navi Super-App 4x2 Financial Services Hub -->
+        <section class="obsidian-card" style="padding:16px 14px;">
+          <div class="card-head" style="margin-bottom:10px; padding:0 4px;">
+            <span class="card-title">Money &amp; Intelligence Hub</span>
+            <button class="card-action tap" onclick="switchTab('radar')">Explore ›</button>
+          </div>
+          <div class="navi-grid">
+            <button class="navi-tool tap" onclick="openDrilldown('topCat')">
+              <div class="navi-tool-ico" style="color:var(--violet);">✦</div>
+              <span id="bentoTopCat">Top Cat</span>
+            </button>
+            <button class="navi-tool tap" onclick="openDrilldown('budgets')">
+              <div class="navi-tool-ico" style="color:var(--emerald);">◎</div>
+              <span id="bentoBudget">Budgets</span>
+            </button>
+            <button class="navi-tool tap" onclick="openDrilldown('modes')">
+              <div class="navi-tool-ico" style="color:var(--sapphire);">⚡</div>
+              <span>UPI vs Card</span>
+            </button>
+            <button class="navi-tool tap" onclick="openDrilldown('time')">
+              <div class="navi-tool-ico" style="color:var(--gold);">🌙</div>
+              <span>Time Split</span>
+            </button>
+            <button class="navi-tool tap" onclick="openDrilldown('merchants')">
+              <div class="navi-tool-ico" style="color:#ff9f0a;">🏪</div>
+              <span>Merchants</span>
+            </button>
+            <button class="navi-tool tap" onclick="openTrendsPane()">
+              <div class="navi-tool-ico" style="color:var(--indigo);">📈</div>
+              <span>Trends</span>
+            </button>
+            <button class="navi-tool tap" onclick="autoTidy()">
+              <div class="navi-tool-ico" style="color:var(--gold);">✨</div>
+              <span>Auto-Sort</span>
+            </button>
+            <button class="navi-tool tap" onclick="openSheet('importModal')">
+              <div class="navi-tool-ico" style="color:var(--coral);">🔓</div>
+              <span>Unlock PDF</span>
+            </button>
+          </div>
+          <div style="display:none;"><span id="bentoTopCatSub"></span><span id="bentoBudgetSub"></span></div>
+        </section>
+
+        <!-- Monthly Cashflow & Safe Daily Pace Strip -->
+        <section class="obsidian-card" style="padding:14px 16px;" onclick="openDrilldown('budgets')">
+          <div class="hero-progress-meta" style="color:var(--ink-2); margin-bottom:8px;">
+            <span id="heroPaceLabel">Monthly Budget Burn</span>
+            <span id="heroPaceVal" style="color:var(--gold); font-weight:800;">0%</span>
+          </div>
+          <div class="progress-track" style="height:8px; margin-bottom:12px;">
+            <div class="progress-fill" id="heroPaceFill" style="width:0%; background:linear-gradient(90deg, var(--gold), var(--emerald));"></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center;">
+            <div><small style="font-size:10px;color:var(--ink-2);text-transform:uppercase;display:block;">Inflow</small><strong id="inflowDisplay" style="color:var(--emerald);font-size:13.5px;">+₹0</strong></div>
+            <div><small style="font-size:10px;color:var(--ink-2);text-transform:uppercase;display:block;">Outflow</small><strong id="outflowDisplay" style="color:var(--coral);font-size:13.5px;">−₹0</strong></div>
+            <div><small style="font-size:10px;color:var(--ink-2);text-transform:uppercase;display:block;">Safe / Day</small><strong id="safePaceDisplay" style="color:var(--gold);font-size:13.5px;">₹0</strong></div>
+          </div>
+        </section>
+
+        <!-- Category Vaults List -->
         <section class="obsidian-card">
           <div class="card-head">
-            <span class="card-title">Category Vaults</span>
-            <button class="card-action tap" onclick="switchTab('radar')">View All ›</button>
+            <span class="card-title">Category Spend Meters</span>
+            <button class="card-action tap" onclick="switchTab('radar')">All Insights ›</button>
           </div>
           <div class="cat-vault-list" id="homeCatVaults"></div>
         </section>
-
-        <!-- Quick Intelligence Strip -->
-        <div class="intel-strip">
-          <button class="intel-pill tap" onclick="openSheet('importModal')"><span class="dot"></span>📄 Statement PDF/CSV</button>
-          <button class="intel-pill tap" onclick="switchTab('planner')"><span class="dot"></span>📅 Spend Calendar</button>
-          <button class="intel-pill tap" onclick="openDrilldown('modes')"><span class="dot"></span>⚡ UPI vs Card</button>
-          <button class="intel-pill tap" onclick="openDrilldown('merchants')"><span class="dot"></span>🏪 Merchants</button>
-          <button class="intel-pill tap" onclick="autoTidy()"><span class="dot"></span>✦ Auto-Sort AI</button>
-        </div>
 
         <!-- Category Filter Chips -->
         <div class="chips-scroll" id="homeCatChips">
@@ -1904,7 +2148,7 @@
         </div>
 
         <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:8px;" id="buildFooter">
-          PULSE Obsidian Royal v3.0 · Gemini 3.5 Brain
+          PULSE POP Edition v3.1 · Gemini 3.5 AI
         </p>
       </section>
     </main>
@@ -2260,7 +2504,14 @@
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let radarPane = 'overview';
+    let balanceMasked = false;
     let txType = 'expense';
+
+    function toggleBalanceMask() {
+      haptic('tick');
+      balanceMasked = !balanceMasked;
+      renderAll();
+    }
     let editingId = null;
     let alertResolver = null;
     let openSheetStack = [];
@@ -2549,6 +2800,11 @@
       renderCalendarGrid();
       renderPlannerFeed();
       renderChart();
+    }
+
+    function openTrendsPane() {
+      switchTab('radar');
+      setTimeout(() => setRadarPane('trends', document.querySelectorAll('#radarSeg button')[1]), 80);
     }
 
     function setRadarPane(pane, btn) {
@@ -4221,9 +4477,10 @@ ${sample}`;
       if ($('profileAvatarLg')) $('profileAvatarLg').textContent = initials(db.profile.name || 'VK');
       if ($('profileNameLg')) $('profileNameLg').textContent = db.profile.name || 'Viraj Kumar';
 
-      $('cardBankName').textContent = `${(db.profile.bank || 'HDFC BANK').toUpperCase()} · RESERVE`;
-      $('balanceDisplay').textContent = money(deep.left);
-      $('retainedPill').textContent = `✦ ${deep.savingsRate}% retained`;
+      $('cardBankName').textContent = `${(db.profile.bank || 'HDFC BANK').toUpperCase()} · UPI HUB`;
+      $('balanceDisplay').textContent = balanceMasked ? '₹•••••' : money(deep.left);
+      if ($('balMaskBtn')) $('balMaskBtn').textContent = balanceMasked ? '👁 Show' : '👁 Hide';
+      $('retainedPill').textContent = `🪙 ${deep.savingsRate}% saved`;
       $('inflowDisplay').textContent = `+${money(deep.inflow)}`;
       $('outflowDisplay').textContent = `−${money(deep.outflow)}`;
       $('safePaceDisplay').textContent = `${money(Math.max(0, deep.left / 30))}`;
@@ -4255,6 +4512,9 @@ ${sample}`;
       if ($('geminiMemorySub')) $('geminiMemorySub').textContent = `${habitCount} habits tracked · ${noteCount} saved memories`;
       if ($('aiModelBadge')) $('aiModelBadge').textContent = gActive ? '✦ Gemini Live' : 'Offline AI';
       if ($('homeGeminiPill')) $('homeGeminiPill').textContent = gActive ? '✦ Gemini Live' : '✦ Setup AI';
+      if ($('popHubAiLine')) $('popHubAiLine').textContent = gActive
+        ? `✦ Gemini (${geminiCfg.model.replace('gemini-', '')}) active · ${habitCount + noteCount} habits tracked →`
+        : '✦ Ask Gemini where, when & how you spend →';
       if ($('profStatTx')) $('profStatTx').textContent = `${db.txs.length} Entries`;
       if ($('profStatRules')) $('profStatRules').textContent = `${(db.learned || []).length} Rules`;
       if ($('profStatGemini')) $('profStatGemini').textContent = gActive ? '✦ Gemini Live' : 'Offline AI';
