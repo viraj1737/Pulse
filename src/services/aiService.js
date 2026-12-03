@@ -65,16 +65,16 @@ class AIService {
   }
 
   /** Call Google Gemini API with structured JSON response. */
-  static async geminiGenerate(promptText, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-2.5-flash') {
+  static async geminiGenerate(promptText, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-3.5-flash-lite') {
     if (!apiKey || typeof fetch !== 'function') return null;
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const res = await fetch(url, {
         method: 'POST',
         signal: controller.signal,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(apiKey).trim() },
         body: JSON.stringify({
           contents: [{ role: 'user', parts: [{ text: promptText }] }],
           generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
@@ -268,7 +268,7 @@ class AIService {
   }
 
   /** Gemini-powered command & full-ledger assistant with deterministic fallback. */
-  static async commandWithGemini(rawInput, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-2.5-flash') {
+  static async commandWithGemini(rawInput, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-3.5-flash-lite') {
     const key = apiKey || process.env.GEMINI_API_KEY;
     this.refreshHabitMemory();
     if (!key) return this.command(rawInput);

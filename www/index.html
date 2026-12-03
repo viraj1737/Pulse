@@ -1521,18 +1521,20 @@
       <div class="field">
         <label>Your Gemini API Key (Saved Privately on Device)</label>
         <div style="display:flex; gap:8px;">
-          <input id="geminiKeyInput" type="password" placeholder="AIza..." autocomplete="off" style="flex:1;">
+          <input id="geminiKeyInput" type="password" placeholder="Paste AIza... or AQ... key" autocomplete="off" style="flex:1;">
           <button type="button" class="mini-btn tap" onclick="toggleGeminiKeyVis()">Show</button>
         </div>
       </div>
       <div class="field">
         <label>Gemini Model</label>
         <select id="geminiModelSelect">
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fastest · Recommended)</option>
-          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
-          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash Lite (Latest · Recommended)</option>
+          <option value="gemini-3.5-flash">Gemini 3.5 Flash (Smart · Balanced)</option>
+          <option value="gemini-3.5-pro">Gemini 3.5 Pro (Deep Reasoning)</option>
+          <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
         </select>
       </div>
+      <div id="geminiErrBox" style="display:none; font-size:12px; color:var(--coral); background:rgba(255,95,86,0.1); border:1px solid rgba(255,95,86,0.28); border-radius:12px; padding:10px 12px; margin-bottom:12px; word-break:break-word; line-height:1.45;"></div>
       <button type="button" class="btn-gold tap" id="saveGeminiBtn" onclick="saveAndTestGemini()">Save &amp; Test Gemini</button>
       <button type="button" class="btn-ghost tap" id="clearGeminiBtn" style="display:none; color:var(--coral);" onclick="clearGeminiKey()">Remove API Key (Use Offline AI)</button>
 
@@ -1750,10 +1752,11 @@
         const r = localStorage.getItem(GEMINI_KEY);
         if (r) {
           const p = JSON.parse(r);
-          return { apiKey: (p.apiKey || '').trim(), model: p.model || 'gemini-2.5-flash' };
+          const m = !p.model || p.model === 'gemini-2.5-flash' || p.model === 'gemini-2.0-flash' ? 'gemini-3.5-flash-lite' : p.model;
+          return { apiKey: (p.apiKey || '').trim(), model: m, endpoint: p.endpoint || 'generativelanguage' };
         }
       } catch {}
-      return { apiKey: '', model: 'gemini-2.5-flash' };
+      return { apiKey: '', model: 'gemini-3.5-flash-lite', endpoint: 'generativelanguage' };
     }
     function saveGeminiCfg() { try { localStorage.setItem(GEMINI_KEY, JSON.stringify(geminiCfg)); } catch {} }
 
@@ -2076,9 +2079,11 @@
       const inp = $('geminiKeyInput');
       if (inp) inp.value = geminiCfg.apiKey || '';
       const sel = $('geminiModelSelect');
-      if (sel) sel.value = geminiCfg.model || 'gemini-2.5-flash';
+      if (sel) sel.value = geminiCfg.model || 'gemini-3.5-flash-lite';
       const clr = $('clearGeminiBtn');
       if (clr) clr.style.display = geminiCfg.apiKey ? 'block' : 'none';
+      const errBox = $('geminiErrBox');
+      if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
 
       const box = $('geminiLearnedList');
       if (!box) return;
@@ -2100,63 +2105,118 @@
       inp.type = inp.type === 'password' ? 'text' : 'password';
     }
 
-    async function callGeminiJson(promptText, keyOverride, modelOverride) {
-      const apiKey = (keyOverride !== undefined ? keyOverride : geminiCfg.apiKey || '').trim();
-      const model = (modelOverride || geminiCfg.model || 'gemini-2.5-flash').trim();
-      if (!apiKey) throw new Error('NO_KEY');
+    function extractJsonFromGeminiText(raw) {
+      const cleaned = String(raw || '').replace(/```json/gi, '').replace(/```/g, '').trim();
+      try { return JSON.parse(cleaned); } catch {}
+      const match = cleaned.match(/\{[\s\S]*\}/);
+      if (match) return JSON.parse(match[0]);
+      throw new Error('Non-JSON response from Gemini');
+    }
 
+    async function postGeminiEndpoint(endpoint, apiKey, model, promptText) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 22000);
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: ctrl.signal,
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }],
-              generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
-            })
-          }
-        );
-        clearTimeout(timer);
-        const data = await res.json();
+        const isVertex = endpoint === 'aiplatform';
+        const url = isVertex
+          ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`
+          : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const headers = { 'Content-Type': 'application/json' };
+        if (!isVertex) headers['x-goog-api-key'] = apiKey;
+
+        const payload = {
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+        };
+        const res = await fetch(url, { method: 'POST', headers, signal: ctrl.signal, body: JSON.stringify(payload) });
+        const data = await res.json().catch(() => ({}));
         if (!res.ok || data.error) {
           throw new Error((data.error && data.error.message) || `Gemini HTTP ${res.status}`);
         }
         const raw = data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
-        const cleaned = raw.replace(/^```(?:json)?/i, '').replace(/```$/i, '').trim();
-        return JSON.parse(cleaned);
+        return extractJsonFromGeminiText(raw);
       } finally {
         clearTimeout(timer);
       }
     }
 
+    async function callGeminiJson(promptText, keyOverride, modelOverride, endpointOverride) {
+      const apiKey = (keyOverride !== undefined ? keyOverride : geminiCfg.apiKey || '').trim().replace(/\s+/g, '');
+      const selectedModel = (modelOverride || geminiCfg.model || 'gemini-3.5-flash-lite').trim();
+      if (!apiKey) throw new Error('NO_KEY');
+
+      const preferred = endpointOverride || geminiCfg.endpoint || 'generativelanguage';
+      const endpoints = preferred === 'aiplatform' ? ['aiplatform', 'generativelanguage'] : ['generativelanguage', 'aiplatform'];
+      const models = [...new Set([selectedModel, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash-preview'])];
+
+      let lastErr = null;
+      for (const m of models) {
+        for (const ep of endpoints) {
+          try {
+            const parsed = await postGeminiEndpoint(ep, apiKey, m, promptText);
+            if (keyOverride === undefined && (geminiCfg.endpoint !== ep || geminiCfg.model !== m)) {
+              geminiCfg.endpoint = ep;
+              geminiCfg.model = m;
+              saveGeminiCfg();
+            }
+            return parsed;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+      }
+      throw lastErr || new Error('Gemini connection failed');
+    }
+
     async function saveAndTestGemini() {
-      const key = ($('geminiKeyInput').value || '').trim();
-      const model = $('geminiModelSelect').value || 'gemini-2.5-flash';
+      const key = ($('geminiKeyInput').value || '').trim().replace(/\s+/g, '');
+      let model = $('geminiModelSelect').value || 'gemini-3.5-flash-lite';
+      const errBox = $('geminiErrBox');
+      if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
       if (!key) return toast('Enter your Gemini API key first');
+
       const btn = $('saveGeminiBtn');
       const prevTxt = btn.textContent;
       btn.textContent = 'Testing Gemini…';
       btn.disabled = true;
+
+      const testPrompt = 'Reply strictly with JSON: {"ok":true,"hello":"PULSE Gemini ready"}';
+      const endpoints = ['generativelanguage', 'aiplatform'];
+      const modelsToTry = [...new Set([model, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash-preview'])];
+      let connected = null;
+      let lastErr = null;
+
       try {
-        const res = await callGeminiJson(
-          'Reply strictly with JSON: {"ok":true,"hello":"PULSE Gemini ready"}',
-          key,
-          model
-        );
-        if (!res || res.ok !== true) throw new Error('Unexpected response');
-        geminiCfg = { apiKey: key, model };
+        for (const m of modelsToTry) {
+          for (const ep of endpoints) {
+            try {
+              const res = await postGeminiEndpoint(ep, key, m, testPrompt);
+              if (res && (res.ok === true || res.hello)) {
+                connected = { endpoint: ep, model: m };
+                break;
+              }
+            } catch (err) {
+              lastErr = err;
+            }
+          }
+          if (connected) break;
+        }
+
+        if (!connected) throw lastErr || new Error('Connection failed');
+        geminiCfg = { apiKey: key, model: connected.model, endpoint: connected.endpoint };
         saveGeminiCfg();
         haptic('success');
         renderAll();
         renderGeminiModal();
         closeSheet('geminiModal');
-        toast(`✦ Gemini connected (${model})`);
+        toast(`✦ Gemini connected (${connected.model})`);
       } catch (err) {
-        toast('Gemini error: ' + (err && err.message ? err.message : 'Connection failed'));
+        const msg = err && err.message ? err.message : 'Connection failed';
+        if (errBox) {
+          errBox.textContent = `Error: ${msg}`;
+          errBox.style.display = 'block';
+        }
+        toast('Gemini error — check details above');
       } finally {
         btn.textContent = prevTxt;
         btn.disabled = false;
@@ -2164,7 +2224,7 @@
     }
 
     function clearGeminiKey() {
-      geminiCfg = { apiKey: '', model: geminiCfg.model || 'gemini-2.5-flash' };
+      geminiCfg = { apiKey: '', model: geminiCfg.model || 'gemini-3.5-flash-lite', endpoint: 'generativelanguage' };
       saveGeminiCfg();
       renderAll();
       renderGeminiModal();
