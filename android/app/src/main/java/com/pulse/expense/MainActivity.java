@@ -32,11 +32,11 @@ public class MainActivity extends BridgeActivity {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
-        applySystemBarAppearance(true);
+        applySystemBarAppearance(false);
 
         View content = findViewById(android.R.id.content);
         if (content != null) {
-            content.setBackgroundColor(Color.parseColor("#f5f7fb"));
+            content.setBackgroundColor(Color.parseColor("#050608"));
             ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
                 Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
                 v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
@@ -67,7 +67,7 @@ public class MainActivity extends BridgeActivity {
             }
             View content = findViewById(android.R.id.content);
             if (content != null) {
-                content.setBackgroundColor(Color.parseColor(isLight ? "#f5f7fb" : "#06070a"));
+                content.setBackgroundColor(Color.parseColor(isLight ? "#f5f7fb" : "#050608"));
             }
         });
     }

@@ -10,6 +10,9 @@ const transactionController = require('../controllers/transactionController');
 const bankConnectController = require('../controllers/bankConnectController');
 const sqlController = require('../controllers/sqlController');
 const aiController = require('../controllers/aiController');
+const AnalyticsService = require('../services/analyticsService');
+const BankingService = require('../services/bankingService');
+const { store } = require('../config/db');
 
 // Live OTA app version & MacBook LAN info for instant Android sync
 router.get('/app-version', (req, res) => {
@@ -47,8 +50,23 @@ router.post('/setup-real-account', accountController.setupRealAccount);
 // Transactions Feed & Bulk Statement Import
 router.get('/transactions', transactionController.getAll);
 router.post('/transactions', transactionController.create);
+router.delete('/transactions/:id', transactionController.remove);
 router.post('/transactions/import-statement', transactionController.importStatement);
 router.patch('/transactions/:id/category', transactionController.updateCategory);
+
+// Deep Analytics & Budgets
+router.get('/analytics/deep', (req, res) => {
+  res.json({ success: true, analytics: AnalyticsService.computeDeep(store.transactions, store.budgets), budgets: store.budgets || {} });
+});
+router.post('/budgets', (req, res) => {
+  try {
+    const { category, limit } = req.body || {};
+    const budgets = BankingService.setBudget(category, limit);
+    res.json({ success: true, budgets });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+});
 
 // Backward Compatibility Aliases
 router.get('/stats', accountController.getMetrics);
@@ -66,5 +84,6 @@ router.get('/ai/insights', aiController.insights);
 router.post('/ai/classify', aiController.classify);
 router.post('/ai/learn', aiController.learn);
 router.post('/ai/autocategorize', aiController.autoCategorize);
+router.post('/ai/command', aiController.command);
 
 module.exports = router;

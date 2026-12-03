@@ -41,6 +41,15 @@ exports.create = (req, res) => {
   }
 };
 
+exports.remove = (req, res) => {
+  try {
+    const result = BankingService.deleteTransaction(req.params.id);
+    res.json({ success: true, message: 'Transaction deleted.', ...result });
+  } catch (err) {
+    res.status(404).json({ success: false, message: err.message });
+  }
+};
+
 exports.importStatement = (req, res) => {
   try {
     const { items, rawText } = req.body;

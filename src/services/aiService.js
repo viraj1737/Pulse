@@ -6,7 +6,8 @@
  * and produces plain-language insights. No key is required for local mode.
  */
 
-const { store } = require('../config/db');
+const { store, persistStore, nextTxId } = require('../config/db');
+const AnalyticsService = require('./analyticsService');
 
 const CATEGORIES = ['Food', 'Grocery', 'Salary', 'Travel', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Transfer'];
 
@@ -59,6 +60,7 @@ class AIService {
       rule = { key, merchant: String(merchant).trim(), category, count: 1, lastSeen: new Date().toISOString() };
       store.learnings.push(rule);
     }
+    persistStore();
     return rule;
   }
 
@@ -169,7 +171,306 @@ class AIService {
         changed++;
       }
     }
+    if (changed > 0) persistStore();
     return { updated: changed, total: store.transactions.length };
+  }
+
+  /**
+   * Natural-language Command & Intelligence Engine.
+   * Executes mutations (add tx, set budget, learn category, undo) or
+   * answers deep analytical questions with structured cards.
+   */
+  static command(rawInput) {
+    const text = String(rawInput || '').trim();
+    if (!text) throw new Error('Say or type a command or question.');
+    const lower = text.toLowerCase();
+    const sym = (store.accounts[0] && store.accounts[0].currency) || '₹';
+    const fmt = n => `${sym}${Math.round(Math.abs(Number(n) || 0)).toLocaleString('en-IN')}`;
+
+    // 1. Set Budget intent
+    const budgetMatch = lower.match(/(?:set|make|update|karo|rakh)\s+([a-z]+)\s+budget\s+(?:to|at|as)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i)
+      || lower.match(/([a-z]+)\s+(?:ka\s+)?budget\s+(?:set\s+)?(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
+    if (budgetMatch) {
+      const cat = CATEGORIES.find(c => c.toLowerCase() === budgetMatch[1].toLowerCase());
+      const limit = Math.round(Number(budgetMatch[2]));
+      if (cat && limit >= 0) {
+        if (!store.budgets) store.budgets = {};
+        store.budgets[cat] = limit;
+        persistStore();
+        return {
+          action: 'SET_BUDGET',
+          mutated: true,
+          reply: `Monthly budget for ${cat} set to ${fmt(limit)}.`,
+          card: { title: `${cat} Budget Updated`, rows: [{ label: 'Monthly Limit', value: fmt(limit) }] }
+        };
+      }
+    }
+
+    // 2. Undo / Delete Last intent
+    if (/^(undo|delete last|remove last|last delete|cancel last)/i.test(lower)) {
+      if (!store.transactions.length) return { action: 'NONE', mutated: false, reply: 'Ledger is already empty.' };
+      const [removed] = store.transactions.splice(0, 1);
+      const acc = store.accounts.find(a => a.account_no === removed.account_no) || store.accounts[0];
+      if (acc) acc.balance = Math.round((acc.balance - (Number(removed.amount) || 0)) * 100) / 100;
+      persistStore();
+      return {
+        action: 'DELETE_TX',
+        mutated: true,
+        reply: `Removed "${removed.merchant || removed.title}" (${fmt(removed.amount)}) and updated balance.`,
+        card: { title: 'Transaction Undone', rows: [{ label: removed.merchant || removed.title, value: fmt(removed.amount) }] }
+      };
+    }
+
+    // 3. Auto-sort intent
+    if (/(auto[- ]?sort|auto[- ]?categor|tidy|clean up)/i.test(lower)) {
+      let changed = 0;
+      store.transactions.forEach(tx => {
+        if (tx.manual) return;
+        const pred = this.classifySync(tx.merchant || tx.title || '', tx.amount);
+        if (pred.category !== tx.category || !tx.aiSuggested) {
+          tx.category = pred.category;
+          tx.aiSuggested = true;
+          tx.aiSource = pred.source;
+          changed++;
+        }
+      });
+      if (changed > 0) persistStore();
+      return {
+        action: 'AUTO_TIDY',
+        mutated: changed > 0,
+        reply: changed ? `Auto-sorted ${changed} transactions cleanly.` : 'Every transaction is already categorised properly.'
+      };
+    }
+
+    // 4. Learn / Recategorize intent: "put starbucks in food" / "uber ko travel me daal do"
+    const learnMatch = lower.match(/(?:put|move|set|mark|change)\s+(.+?)\s+(?:in|to|as|under)\s+([a-z]+)/i)
+      || lower.match(/(.+?)\s+ko\s+([a-z]+)\s+(?:me|mein)/i);
+    if (learnMatch) {
+      const targetCat = CATEGORIES.find(c => c.toLowerCase() === learnMatch[2].toLowerCase());
+      const merchQuery = learnMatch[1].trim();
+      if (targetCat && merchQuery) {
+        const rule = this.learn(merchQuery, targetCat);
+        let updated = 0;
+        store.transactions.forEach(tx => {
+          if (normalize(tx.merchant || tx.title).includes(normalize(merchQuery))) {
+            tx.category = targetCat;
+            tx.manual = true;
+            updated++;
+          }
+        });
+        persistStore();
+        return {
+          action: 'LEARN_RULE',
+          mutated: true,
+          reply: `Learned! "${merchQuery}" is now ${targetCat}${updated ? ` (${updated} existing entries updated)` : ''}.`,
+          rule
+        };
+      }
+    }
+
+    // 5. Add Transaction intent (English & Hinglish)
+    const isAddVerb = /\b(add|spent|spend|paid|pay|bought|log|record|received|earned|got|kharch|diya|diye|mila|aaya)\b/i.test(lower);
+    const amtMatch = text.match(/(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
+    if (isAddVerb && amtMatch && !/\b(above|over|under|more than|less than|exceed)\b/i.test(lower)) {
+      const amount = Number(amtMatch[1]);
+      if (amount > 0) {
+        const isIncome = /\b(salary|received|earned|got|income|credit|refund|bonus|mila|aaya)\b/i.test(lower);
+        const modeMatch = lower.match(/\b(upi|card|cash|bank)\b/i);
+        const payment_type = modeMatch
+          ? (modeMatch[1].toLowerCase() === 'upi' ? 'UPI' : modeMatch[1].toLowerCase() === 'bank' ? 'Bank transfer' : modeMatch[1][0].toUpperCase() + modeMatch[1].slice(1))
+          : 'UPI';
+
+        let merchant = text
+          .replace(amtMatch[0], ' ')
+          .replace(/\b(add|spent|spend|paid|pay|bought|log|record|received|earned|got|kharch|kiya|kiye|diya|diye|mila|aaya|maine|mein|on|at|for|to|via|from|by|pe|par|se|rs|inr|₹|upi|card|cash|bank|yesterday|today|aaj|kal)\b/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!merchant) merchant = isIncome ? 'Income Credit' : 'Quick Expense';
+
+        const pred = this.classifySync(merchant, amount);
+        const explicitCat = CATEGORIES.find(c => new RegExp(`\\b${c}\\b`, 'i').test(lower));
+        const category = isIncome ? 'Salary' : (explicitCat || pred.category);
+        const acc = store.accounts.find(a => a.is_primary) || store.accounts[0];
+        const signed = category === 'Salary' || isIncome ? Math.abs(amount) : -Math.abs(amount);
+        if (acc) acc.balance = Math.round((acc.balance + signed) * 100) / 100;
+
+        const d = new Date();
+        if (/\b(yesterday|kal)\b/i.test(lower)) d.setDate(d.getDate() - 1);
+        const date = d.toISOString();
+
+        const entry = {
+          tx_id: nextTxId(),
+          tx_ref: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
+          account_no: acc ? acc.account_no : '501002948192',
+          title: category === 'Salary' ? 'Income received' : category,
+          category,
+          amount: signed,
+          payment_type,
+          merchant,
+          location: 'Voice / AI Entry',
+          date,
+          created_at: date,
+          balance_after: acc ? acc.balance : null,
+          manual: Boolean(explicitCat),
+          aiSuggested: !explicitCat,
+          aiConfidence: pred.confidence,
+          aiSource: pred.source
+        };
+        store.transactions.unshift(entry);
+        persistStore();
+
+        return {
+          action: 'ADD_TX',
+          mutated: true,
+          reply: `Recorded ${fmt(amount)} for ${merchant} under ${category} (${payment_type}).`,
+          transaction: entry,
+          card: {
+            title: `${CATEGORY_ICONS[category] || '💳'} ${merchant}`,
+            rows: [
+              { label: 'Amount', value: `${signed > 0 ? '+' : '−'}${fmt(amount)}` },
+              { label: 'Category', value: category },
+              { label: 'Mode', value: payment_type }
+            ]
+          }
+        };
+      }
+    }
+
+    // 6. Analytical Query Engine (read-only intelligence)
+    const deep = AnalyticsService.computeDeep(store.transactions, store.budgets);
+    const bal = store.accounts.reduce((s, a) => s + (Number(a.balance) || 0), 0);
+
+    // Query by specific category
+    const matchedCat = CATEGORIES.find(c => lower.includes(c.toLowerCase()));
+    if (matchedCat) {
+      const info = deep.categories.find(c => c.category === matchedCat);
+      if (!info) return { action: 'QUERY', mutated: false, reply: `You haven't recorded any ${matchedCat} transactions yet.` };
+      return {
+        action: 'QUERY_CATEGORY',
+        mutated: false,
+        reply: `${matchedCat} spend is ${fmt(info.amount)} across ${info.count} transactions (${info.sharePercent}% of total spend). Average ticket is ${fmt(info.avgTicket)}.`,
+        card: {
+          title: `${CATEGORY_ICONS[matchedCat] || ''} ${matchedCat} Breakdown`,
+          rows: [
+            { label: 'Total Spent', value: fmt(info.amount) },
+            { label: 'Transactions', value: `${info.count} entries` },
+            { label: 'Avg Ticket', value: fmt(info.avgTicket) },
+            ...(info.budget > 0 ? [{ label: 'Budget Used', value: `${info.budgetUsedPercent}% of ${fmt(info.budget)}` }] : [])
+          ]
+        }
+      };
+    }
+
+    // Query by payment mode
+    const matchedMode = ['upi', 'card', 'bank', 'cash'].find(m => lower.includes(m));
+    if (matchedMode) {
+      const mInfo = deep.paymentModes.find(m => m.mode.toLowerCase().includes(matchedMode));
+      if (!mInfo) return { action: 'QUERY', mutated: false, reply: `No ${matchedMode.toUpperCase()} expenses recorded yet.` };
+      return {
+        action: 'QUERY_MODE',
+        mutated: false,
+        reply: `You spent ${fmt(mInfo.amount)} via ${mInfo.mode} across ${mInfo.count} transactions (${mInfo.percent}% of total spend).`,
+        card: {
+          title: `${mInfo.mode} Channel`,
+          rows: [
+            { label: 'Total', value: fmt(mInfo.amount) },
+            { label: 'Share', value: `${mInfo.percent}%` },
+            { label: 'Transactions', value: `${mInfo.count}` }
+          ]
+        }
+      };
+    }
+
+    // Query by merchant
+    const matchedMerch = deep.merchants.find(m => lower.includes(m.merchant.toLowerCase()) || m.merchant.toLowerCase().split(/\s+/).some(w => w.length > 2 && lower.includes(w)));
+    if (matchedMerch) {
+      return {
+        action: 'QUERY_MERCHANT',
+        mutated: false,
+        reply: `You paid ${matchedMerch.merchant} ${fmt(matchedMerch.total)} across ${matchedMerch.count} visit${matchedMerch.count === 1 ? '' : 's'} (avg ${fmt(matchedMerch.avgTicket)}, mostly ${matchedMerch.primaryMode}).`,
+        card: {
+          title: `${matchedMerch.merchant} Dossier`,
+          rows: [
+            { label: 'Lifetime Spend', value: fmt(matchedMerch.total) },
+            { label: 'Visits', value: `${matchedMerch.count}` },
+            { label: 'Avg Spend', value: fmt(matchedMerch.avgTicket) },
+            { label: 'Primary Mode', value: matchedMerch.primaryMode }
+          ]
+        }
+      };
+    }
+
+    // Time-of-day query
+    if (/\b(morning|afternoon|evening|night|time|kab)\b/i.test(lower)) {
+      const rows = Object.entries(deep.timeOfDay).map(([slot, v]) => ({ label: `${slot} (${v.count})`, value: fmt(v.amount) }));
+      const peak = Object.entries(deep.timeOfDay).sort((a, b) => b[1].amount - a[1].amount)[0];
+      return {
+        action: 'QUERY_TIME',
+        mutated: false,
+        reply: `Your peak spending window is ${peak[0]} (${fmt(peak[1].amount)} across ${peak[1].count} transactions).`,
+        card: { title: 'Time-of-Day Spend', rows }
+      };
+    }
+
+    // Budget query
+    if (/\b(budget|limit|over)\b/i.test(lower)) {
+      const rows = deep.categories.filter(c => c.budget > 0).map(c => ({
+        label: `${c.category} (${c.budgetUsedPercent}%)`,
+        value: `${fmt(c.amount)} / ${fmt(c.budget)}`
+      }));
+      return {
+        action: 'QUERY_BUDGET',
+        mutated: false,
+        reply: rows.length ? `Here is your live category budget status:` : 'No category budgets set yet. Say "set food budget 5000" to create one.',
+        card: { title: 'Budget Health', rows }
+      };
+    }
+
+    // Today / Week query
+    if (/\b(today|aaj)\b/i.test(lower)) {
+      return {
+        action: 'QUERY_TODAY',
+        mutated: false,
+        reply: `Today you've spent ${fmt(deep.totals.todaySpend)}. Balance left is ${fmt(bal)}.`,
+        card: { title: 'Today Snapshot', rows: [{ label: 'Spent Today', value: fmt(deep.totals.todaySpend) }, { label: 'Balance Left', value: fmt(bal) }] }
+      };
+    }
+
+    if (/\b(week|hafta|compare)\b/i.test(lower)) {
+      const dir = deep.totals.weekDeltaPct >= 0 ? 'up' : 'down';
+      return {
+        action: 'QUERY_WEEK',
+        mutated: false,
+        reply: `This week's spend is ${fmt(deep.totals.weekSpend)} vs ${fmt(deep.totals.prevWeekSpend)} last week (${dir} ${Math.abs(deep.totals.weekDeltaPct)}%).`,
+        card: {
+          title: 'Weekly Pace',
+          rows: [
+            { label: 'Last 7 Days', value: fmt(deep.totals.weekSpend) },
+            { label: 'Previous 7 Days', value: fmt(deep.totals.prevWeekSpend) },
+            { label: 'Change', value: `${deep.totals.weekDeltaPct >= 0 ? '+' : ''}${deep.totals.weekDeltaPct}%` }
+          ]
+        }
+      };
+    }
+
+    // Default full executive summary
+    const top = deep.categories[0];
+    const topMerch = deep.merchants[0];
+    return {
+      action: 'SUMMARY',
+      mutated: false,
+      reply: `You have ${fmt(bal)} available (${deep.totals.savingsRate}% retained).${top ? ` Top category: ${top.category} (${fmt(top.amount)}).` : ''}${topMerch ? ` Top merchant: ${topMerch.merchant} (${fmt(topMerch.total)}).` : ''}`,
+      card: {
+        title: 'Executive Snapshot',
+        rows: [
+          { label: 'Available Balance', value: fmt(bal) },
+          { label: 'Total Outflow', value: fmt(deep.totals.outflow) },
+          { label: 'Savings Rate', value: `${deep.totals.savingsRate}%` },
+          ...(top ? [{ label: 'Top Category', value: `${top.category} · ${fmt(top.amount)}` }] : []),
+          ...(topMerch ? [{ label: 'Top Merchant', value: `${topMerch.merchant} · ${fmt(topMerch.total)}` }] : [])
+        ]
+      }
+    };
   }
 
   /** Human-readable findings derived from the ledger. */

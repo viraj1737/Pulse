@@ -3,7 +3,7 @@
  * All mutations go through here so balances and ledger entries stay in sync.
  */
 
-const { store, daysAgo, nextTxId } = require('../config/db');
+const { store, persistStore, daysAgo, nextTxId } = require('../config/db');
 const AIService = require('./aiService');
 
 const CATEGORIES = AIService.CATEGORIES;
@@ -135,7 +135,7 @@ class BankingService {
   }
 
   /** Record a signed transaction and update the affected account balance. */
-  static addTransaction({ amount, category = 'Food', merchant, payment_type = 'UPI', account_no } = {}) {
+  static addTransaction({ amount, category = 'Food', merchant, payment_type = 'UPI', account_no, location = '' } = {}) {
     const amt = Number(amount);
     if (!Number.isFinite(amt) || amt <= 0) {
       throw new Error('Enter an amount greater than zero.');
@@ -149,7 +149,7 @@ class BankingService {
     const signed = cat === 'Salary' ? amt : -amt;
     acc.balance = Math.round((acc.balance + signed) * 100) / 100;
 
-    const date = daysAgo(0);
+    const date = new Date().toISOString();
     const entry = {
       tx_id: nextTxId(),
       tx_ref: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -159,6 +159,7 @@ class BankingService {
       amount: signed,
       payment_type: payment_type || 'UPI',
       merchant: merchantName,
+      location: location || 'On-Device',
       date,
       created_at: date,
       balance_after: acc.balance,
@@ -169,7 +170,31 @@ class BankingService {
     };
 
     store.transactions.unshift(entry);
+    persistStore();
     return entry;
+  }
+
+  /** Delete a transaction and reverse its effect on account balance. */
+  static deleteTransaction(txId) {
+    const id = Number(txId);
+    const idx = store.transactions.findIndex(t => t.tx_id === id);
+    if (idx === -1) throw new Error('Transaction not found.');
+    const [removed] = store.transactions.splice(idx, 1);
+    const acc = store.accounts.find(a => a.account_no === removed.account_no) || this.getPrimaryAccount();
+    acc.balance = Math.round((acc.balance - (Number(removed.amount) || 0)) * 100) / 100;
+    persistStore();
+    return { removed, newBalance: acc.balance };
+  }
+
+  /** Set monthly budget cap for a category. */
+  static setBudget(category, limit) {
+    if (!CATEGORIES.includes(category)) throw new Error('Unknown category.');
+    const val = Number(limit);
+    if (!Number.isFinite(val) || val < 0) throw new Error('Invalid budget limit.');
+    if (!store.budgets) store.budgets = {};
+    store.budgets[category] = Math.round(val);
+    persistStore();
+    return store.budgets;
   }
 
   /** Auto-categorise a merchant name from statement text. */
@@ -271,6 +296,7 @@ class BankingService {
     });
 
     if (!imported) throw new Error('No valid amounts found in that statement.');
+    persistStore();
     return { importedCount: imported, newBalance: acc.balance };
   }
 

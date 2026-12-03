@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>PULSE — Money, in rhythm.</title>
+  <title>PULSE — Wealth &amp; AI Intelligence</title>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="PULSE">
-  <meta name="theme-color" content="#f7f9fc" id="metaThemeColor">
+  <meta name="theme-color" content="#050608" id="metaThemeColor">
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,36 +16,43 @@
 
   <style>
     /* =====================================================================
-       PULSE — MUSEUM-GRADE APPLE iOS HIG INTERFACE
-       Porcelain paper canvas, editorial centered ledger, deep navy pulse
-       chart with champagne-gold peak pill, frosted sheets & native haptics.
+       PULSE — OLED OBSIDIAN & CHAMPAGNE METAL (APPLE iOS HIG)
+       Layered tonal elevation, specular 1px glass edges, Revolut-inspired
+       brushed obsidian metal card, spring physics & conversational AI.
        ===================================================================== */
     :root {
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
       --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
-      --paper: #f7f9fc;
-      --surface: #ffffff;
-      --surface-2: #eef2f7;
-      --surface-glass: rgba(247, 249, 252, 0.82);
-      --alert-glass: rgba(255, 255, 255, 0.9);
-      --ink: #0b0b0d;
-      --ink-2: #6d737d;
-      --ink-3: #9ba2ae;
-      --line: rgba(11, 11, 13, 0.085);
+      --obsidian: #050608;
+      --surface-1: #0e1118;
+      --surface-2: #161a24;
+      --surface-3: #1f2533;
+      --glass: rgba(14, 17, 24, 0.8);
+      --alert-glass: rgba(26, 30, 40, 0.92);
 
-      --navy: #0b1220;
-      --navy-2: #121b30;
-      --gold: #d9b26a;
-      --gold-deep: #a9813e;
-      --gold-soft: rgba(217, 178, 106, 0.14);
-      --emerald: #00a870;
-      --coral: #ff3b30;
-      --blue: #17409b;
-      --ios-blue: #007aff;
+      --ink: #f5f5f7;
+      --ink-2: #8e95a3;
+      --ink-3: #575e6b;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --specular: rgba(255, 255, 255, 0.14);
 
-      --r-card: 24px;
-      --r-stat: 16px;
+      --gold: #e5c17b;
+      --gold-deep: #c49545;
+      --gold-soft: rgba(229, 193, 123, 0.13);
+      --emerald: #30d158;
+      --emerald-soft: rgba(48, 209, 88, 0.13);
+      --sapphire: #64d2ff;
+      --sapphire-soft: rgba(100, 210, 255, 0.12);
+      --coral: #ff453a;
+      --coral-soft: rgba(255, 69, 58, 0.14);
+      --violet: #bf5af2;
+      --ios-blue: #0a84ff;
+
+      --r-xl: 28px;
+      --r-lg: 22px;
+      --r-md: 16px;
+      --r-sm: 12px;
       --r-pill: 999px;
 
       --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
@@ -55,26 +62,26 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    html[data-theme="dark"] {
-      --paper: #06070a;
-      --surface: #15171e;
-      --surface-2: #222530;
-      --surface-glass: rgba(18, 20, 26, 0.84);
-      --alert-glass: rgba(30, 32, 40, 0.92);
-      --ink: #f5f6fa;
-      --ink-2: #949ba8;
-      --ink-3: #5e6573;
-      --line: rgba(255, 255, 255, 0.09);
-      --navy: #0f1628;
-      --navy-2: #17213a;
-      --gold-deep: #e2be79;
-      --blue: #8cb8ff;
-      --ios-blue: #0a84ff;
-      --coral: #ff453a;
+    html[data-theme="light"] {
+      --obsidian: #f3f5f9;
+      --surface-1: #ffffff;
+      --surface-2: #eaedf4;
+      --surface-3: #dfe4ee;
+      --glass: rgba(246, 248, 252, 0.84);
+      --alert-glass: rgba(255, 255, 255, 0.92);
+      --ink: #0b0b0d;
+      --ink-2: #636b78;
+      --ink-3: #9aa2b0;
+      --hairline: rgba(11, 11, 13, 0.08);
+      --specular: rgba(255, 255, 255, 0.9);
+      --gold-deep: #9c742e;
+      --emerald: #00a870;
+      --coral: #ff3b30;
+      --ios-blue: #007aff;
     }
 
     @supports (corner-shape: squircle) {
-      .sq, .stat, .rhythm, .ai-banner, .sheet, .ios-alert, .card-box { corner-shape: squircle; }
+      .sq, .metal-card, .bento-tile, .obsidian-card, .sheet, .ios-alert { corner-shape: squircle; }
     }
 
     *, *::before, *::after {
@@ -97,282 +104,352 @@
     button, input, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; border: 0; background: none; }
 
-    /* Stacked iOS Sheet Presentation Viewport */
+    /* Ambient OLED top radiance */
+    .ambient-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 42% at 85% -5%, rgba(229, 193, 123, 0.09), transparent 65%),
+        radial-gradient(ellipse 65% 38% at 10% 18%, rgba(100, 210, 255, 0.06), transparent 65%);
+    }
+    html[data-theme="light"] .ambient-aura { opacity: 0.4; }
+
+    /* Stacked iOS Sheet Background Viewport */
     .app-viewport {
+      position: relative;
+      z-index: 1;
       min-height: 100vh;
       min-height: 100dvh;
-      background: var(--paper);
+      background: var(--obsidian);
       padding-top: var(--safe-top);
-      padding-bottom: calc(92px + var(--safe-bottom));
+      padding-bottom: calc(98px + var(--safe-bottom));
       transform-origin: center top;
-      transition: transform 0.42s var(--ios-ease), border-radius 0.42s var(--ios-ease), filter 0.42s var(--ios-ease), background 0.3s var(--ios-ease);
+      transition: transform 0.42s var(--ios-ease), border-radius 0.42s var(--ios-ease), filter 0.42s var(--ios-ease), background 0.3s ease;
       will-change: transform, border-radius;
     }
     body.sheet-open .app-viewport {
       transform: scale(0.935) translateY(8px);
-      border-radius: 26px;
+      border-radius: 28px;
       overflow: hidden;
-      filter: brightness(0.92);
+      filter: brightness(0.72);
     }
-    html[data-theme="dark"] body.sheet-open .app-viewport { filter: brightness(0.74); }
+    html[data-theme="light"] body.sheet-open .app-viewport { filter: brightness(0.9); }
 
-    /* Tactile iOS press */
     .tap {
       transition: transform 0.22s var(--ios-spring), opacity 0.18s ease, background 0.2s ease;
       will-change: transform;
     }
     .tap:active { transform: scale(0.96); opacity: 0.86; }
 
-    /* Sticky Collapsing Glass Header (Screenshot Faithful) */
-    .app-header {
+    /* Collapsing Frosted Header */
+    .nav-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      padding: calc(10px + var(--safe-top)) 20px 12px;
+      padding: calc(10px + var(--safe-top)) 18px 12px;
       margin-top: calc(-1 * var(--safe-top));
       border-bottom: 0.5px solid transparent;
       transition: background 0.28s var(--ios-ease), border-color 0.28s var(--ios-ease), backdrop-filter 0.28s var(--ios-ease);
     }
-    .app-header.scrolled {
-      background: var(--surface-glass);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border-bottom-color: var(--line);
+    .nav-bar.scrolled {
+      background: var(--glass);
+      backdrop-filter: saturate(180%) blur(26px);
+      -webkit-backdrop-filter: saturate(180%) blur(26px);
+      border-bottom-color: var(--hairline);
     }
-    .app-header-inner {
-      max-width: 520px;
+    .nav-inner {
+      max-width: 560px;
       margin: 0 auto;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
     }
-    .app-brand {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.055em;
-      line-height: 1;
-    }
-    .app-date {
-      margin-top: 6px;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-      display: flex;
+    .brand-left { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 26px; font-weight: 900; letter-spacing: -0.055em; line-height: 1; }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
+    .sync-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+      font-size: 10px;
+      font-weight: 750;
+      color: var(--ink-2);
     }
-    .live-indicator {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-      display: none;
-    }
-    .live-indicator.on { display: inline-block; }
+    .sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    .sync-dot.live { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
 
-    .head-btn {
-      position: relative;
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-circle {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
       display: grid;
       place-items: center;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    /* Main Content Container */
-    .shell {
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 4px 20px 16px;
-    }
+    /* Shell & Views */
+    .shell { max-width: 560px; margin: 0 auto; padding: 6px 18px 24px; }
+    .view { display: none; }
+    .view.active { display: block; animation: viewFade 0.34s var(--ios-ease) both; }
+    @keyframes viewFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-    /* AI Companion Banner */
-    .ai-banner {
+    /* =====================================================================
+       REVOLUT METAL + APPLE WALLET BRUSHED OBSIDIAN CARD
+       ===================================================================== */
+    .metal-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--r-xl);
+      padding: 22px 22px 18px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%),
+        linear-gradient(155deg, #1a1f2b 0%, #0b0d13 55%, #19150f 100%);
+      border: 1px solid var(--specular);
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #f5f5f7;
+      margin-bottom: 14px;
+    }
+    .metal-card::after {
+      content: "";
+      position: absolute;
+      inset: -40% -20%;
+      background: radial-gradient(circle at 80% 15%, rgba(229, 193, 123, 0.18), transparent 48%);
+      pointer-events: none;
+    }
+    .metal-top {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
-      gap: 11px;
-      width: 100%;
-      padding: 11px 14px;
+      justify-content: space-between;
       margin-bottom: 14px;
-      border-radius: 18px;
-      background: linear-gradient(110deg, rgba(36, 87, 232, 0.08), rgba(80, 190, 230, 0.12));
-      border: 1px solid rgba(36, 87, 232, 0.15);
-      text-align: left;
     }
-    html[data-theme="dark"] .ai-banner {
-      background: linear-gradient(110deg, rgba(36, 87, 232, 0.2), rgba(80, 190, 230, 0.12));
-      border-color: rgba(100, 165, 255, 0.26);
+    .metal-bank {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
     }
-    .mini-orb {
+    .metal-chip {
+      width: 24px;
+      height: 17px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #f3d799, #b9893a);
+      opacity: 0.9;
+    }
+    .retained-pill {
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: rgba(229, 193, 123, 0.14);
+      border: 0.5px solid rgba(229, 193, 123, 0.32);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 750;
+    }
+    .metal-balance-lbl {
+      position: relative;
+      z-index: 1;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .metal-balance {
+      position: relative;
+      z-index: 1;
+      margin-top: 6px;
+      font-size: 40px;
+      font-weight: 850;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 30%, #d4d8e2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .metal-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+    }
+    .mf-col small {
+      display: block;
+      font-size: 9px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .mf-col span {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-col.inc span { color: var(--emerald); }
+    .mf-col.exp span { color: #ff7b72; }
+    .mf-col.pace span { color: var(--gold); }
+
+    /* =====================================================================
+       CLAUDE-STYLE CONVERSATIONAL AI BAR
+       ===================================================================== */
+    .ai-command-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px 8px 12px;
+      border-radius: var(--r-pill);
+      background: var(--surface-1);
+      border: 1px solid var(--specular);
+      box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.6);
+      margin-bottom: 14px;
+    }
+    .ai-orb {
       width: 34px;
       height: 34px;
       border-radius: 50%;
       flex: 0 0 auto;
-      background: radial-gradient(circle at 32% 28%, #bfefff, #2f8fd8 45%, #0a3b8f);
-      box-shadow: 0 5px 12px rgba(15, 80, 170, 0.32), inset 2px 2px 5px rgba(255, 255, 255, 0.45);
+      background: radial-gradient(circle at 32% 28%, #d2f6ff, #3da2ec 45%, #093585);
+      box-shadow: 0 0 18px rgba(100, 210, 255, 0.35), inset 2px 2px 5px rgba(255, 255, 255, 0.45);
       animation: orbBreath 4s ease-in-out infinite alternate;
     }
-    @keyframes orbBreath { to { transform: scale(1.06); } }
-    .ai-banner-text { flex: 1; min-width: 0; }
-    .ai-banner strong { display: block; font-size: 11.5px; font-weight: 800; color: var(--blue); }
-    .ai-banner small {
-      display: block;
-      font-size: 10.5px;
-      color: var(--ink-2);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ai-banner .chev { margin-left: auto; color: var(--blue); font-size: 16px; font-weight: 600; }
-
-    /* Tri-Stats Row (Centered Typography Matching Screenshot) */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--r-stat);
-      padding: 12px 10px;
-      min-width: 0;
-      text-align: center;
-      box-shadow: 0 4px 16px -10px rgba(20, 40, 80, 0.12);
-    }
-    .stat.gold {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #0b0b0d;
-      box-shadow: 0 10px 24px -12px rgba(217, 178, 106, 0.65);
-    }
-    .stat-label {
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .stat.gold .stat-label { color: rgba(0, 0, 0, 0.62); }
-    .stat-value {
-      font-size: 18px;
-      font-weight: 820;
-      letter-spacing: -0.05em;
-      margin-top: 7px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Filters + Sliding Period Segmented Control */
-    .filters {
-      display: flex;
-      gap: 8px;
-      margin: 14px 0 12px;
-      align-items: center;
-    }
-    .chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
+    @keyframes orbBreath { to { transform: scale(1.06); filter: brightness(1.1); } }
+    .ai-bar-prompt {
       flex: 1;
-      scrollbar-width: none;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
+    .ai-bar-prompt strong { color: var(--ink); font-weight: 700; }
+    .mic-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 0.5px solid rgba(229, 193, 123, 0.32);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
       flex: 0 0 auto;
-      padding: 7px 12px;
-      border-radius: var(--r-pill);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      font-size: 9px;
+    }
+    .mic-btn.listening {
+      background: var(--coral);
+      color: #ffffff;
+      animation: pulseRing 1.1s ease-in-out infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 69, 58, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 69, 58, 0); }
+    }
+
+    /* =====================================================================
+       2x2 1-CLICK BENTO DRILL-DOWN GRID
+       ===================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .bento-tile {
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      border-top-color: var(--specular);
+      border-radius: 20px;
+      padding: 14px 15px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .bento-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-2);
-      white-space: nowrap;
     }
-    .chip.active {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
-    }
-
-    .periods {
-      position: relative;
-      flex: 0 0 auto;
-      display: inline-flex;
-      gap: 2px;
-      padding: 3px;
-      background: var(--surface);
-      border-radius: var(--r-pill);
-      border: 1px solid var(--line);
-    }
-    .period-thumb {
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      border-radius: var(--r-pill);
-      background: var(--gold-soft);
-      transition: transform 0.32s var(--ios-spring), width 0.32s var(--ios-spring);
-      pointer-events: none;
-    }
-    .period {
-      position: relative;
-      z-index: 1;
-      padding: 5px 9px;
-      border-radius: var(--r-pill);
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--ink-2);
-      transition: color 0.2s;
-    }
-    .period.active { color: var(--gold-deep); }
-
-    /* Deep Navy Month Pulse Chart (Screenshot Faithful) */
-    .rhythm {
-      background: var(--navy);
-      border-radius: var(--r-card);
-      padding: 18px 18px 14px;
-      color: #ffffff;
-      box-shadow: 0 18px 36px -14px rgba(11, 18, 32, 0.28);
-    }
-    .rhythm-head { display: flex; align-items: center; justify-content: space-between; }
-    .rhythm-title {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.5);
-    }
-    .rhythm-total {
-      font-size: 13px;
-      font-weight: 750;
+    .bento-val {
+      margin-top: 8px;
+      font-size: 21px;
+      font-weight: 820;
+      letter-spacing: -0.045em;
       font-variant-numeric: tabular-nums;
     }
-    .chart {
-      height: 142px;
-      margin-top: 14px;
+    .bento-sub {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bento-tile.gold-accent .bento-val { color: var(--gold); }
+
+    /* =====================================================================
+       INTERACTIVE OBSIDIAN PULSE CHART
+       ===================================================================== */
+    .obsidian-card {
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      border-top-color: var(--specular);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .card-action { font-size: 11.5px; font-weight: 700; color: var(--gold); }
+
+    .chart-stage {
+      height: 132px;
       display: flex;
       align-items: flex-end;
       gap: 6px;
-      padding-bottom: 14px;
-      background-image: repeating-linear-gradient(to top, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 28px);
+      padding: 14px 2px 10px;
+      background-image: repeating-linear-gradient(to top, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 28px);
+    }
+    html[data-theme="light"] .chart-stage {
+      background-image: repeating-linear-gradient(to top, rgba(11, 11, 13, 0.06) 0 1px, transparent 1px 28px);
     }
     .bar-wrap {
       flex: 1;
@@ -380,179 +457,414 @@
       display: flex;
       align-items: flex-end;
       position: relative;
-      min-width: 0;
       cursor: pointer;
     }
     .bar {
       width: 100%;
       min-height: 5px;
       border-radius: 6px 6px 2px 2px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.24);
       transform-origin: bottom;
-      transition: height 0.65s var(--ios-spring), background 0.25s ease;
+      transition: height 0.6s var(--ios-spring), background 0.2s ease, transform 0.2s var(--ios-spring);
     }
-    .bar.hot { background: var(--gold); }
+    html[data-theme="light"] .bar { background: rgba(11, 18, 32, 0.2); }
+    .bar.has-spend { background: rgba(255, 255, 255, 0.78); }
+    html[data-theme="light"] .bar.has-spend { background: #1c2438; }
+    .bar.hot {
+      background: linear-gradient(180deg, #f1d08a, #c99742);
+      box-shadow: 0 0 16px rgba(229, 193, 123, 0.45);
+    }
     .bar-tip {
       position: absolute;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       background: var(--gold);
-      color: #0b0b0d;
+      color: #050608;
       font-size: 9px;
       font-weight: 850;
       padding: 3px 7px;
       border-radius: 6px;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
     .chart-dates {
       display: flex;
       justify-content: space-between;
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 750;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.36);
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
     }
 
-    /* Editorial Centered Transaction Groups (Matching Screenshot) */
-    .groups { margin-top: 18px; }
-    .group { margin-bottom: 14px; }
+    /* 1-Click Quick-Intelligence Strip */
+    .intel-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+      padding: 2px 0;
+    }
+    .intel-strip::-webkit-scrollbar { display: none; }
+    .intel-pill {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border-radius: var(--r-pill);
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .intel-pill span.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+    /* Category Filter Chips */
+    .chips-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: var(--r-pill);
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .chip.active {
+      background: var(--gold);
+      color: #050608;
+      border-color: var(--gold);
+    }
+
+    /* Grouped Ledger List */
     .group-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin: 14px 2px 6px;
-    }
-    .group-title {
+      align-items: center;
+      padding: 6px 4px 8px;
       font-size: 10px;
-      font-weight: 850;
+      font-weight: 800;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-    }
-    .group-total {
-      font-size: 10px;
-      font-weight: 750;
       color: var(--ink-2);
-      font-variant-numeric: tabular-nums;
     }
-    .tx {
+    .tx-card {
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .tx-row {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 11px 2px;
-      border-bottom: 1px solid var(--line);
-      transition: opacity 0.18s ease, transform 0.2s var(--ios-spring);
+      gap: 12px;
+      padding: 13px 16px;
       cursor: pointer;
     }
-    .tx:last-child { border-bottom: 0; }
-    .tx:active { transform: scale(0.985); opacity: 0.72; }
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .tx-row::after {
+      content: "";
+      position: absolute;
+      left: 64px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: var(--hairline);
+    }
+    .tx-row:last-child::after { display: none; }
+    .tx-row:active { background: var(--surface-2); }
+    .tx-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       flex: 0 0 auto;
       display: grid;
       place-items: center;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 850;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
     }
-    .avatar.Food { background: var(--gold-soft); border-color: rgba(217, 178, 106, 0.2); }
-    .avatar.Grocery, .avatar.Salary { background: rgba(0, 179, 120, 0.11); border-color: rgba(0, 179, 120, 0.2); }
-    .avatar.Travel { background: rgba(80, 150, 240, 0.12); border-color: rgba(80, 150, 240, 0.2); }
-    .avatar.Shopping { background: rgba(150, 110, 220, 0.12); border-color: rgba(150, 110, 220, 0.2); }
-    .avatar.Bills { background: rgba(230, 150, 60, 0.12); border-color: rgba(230, 150, 60, 0.2); }
-    .avatar.Health { background: rgba(220, 90, 110, 0.12); border-color: rgba(220, 90, 110, 0.2); }
-    .avatar.Entertainment { background: rgba(235, 75, 135, 0.12); border-color: rgba(235, 75, 135, 0.2); }
+    .tx-avatar.Food { background: var(--gold-soft); color: var(--gold); border-color: rgba(229, 193, 123, 0.28); }
+    .tx-avatar.Grocery, .tx-avatar.Salary { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(48, 209, 88, 0.28); }
+    .tx-avatar.Travel { background: var(--sapphire-soft); color: var(--sapphire); border-color: rgba(100, 210, 255, 0.28); }
+    .tx-avatar.Shopping { background: rgba(191, 90, 242, 0.14); color: var(--violet); border-color: rgba(191, 90, 242, 0.28); }
+    .tx-avatar.Bills { background: rgba(255, 159, 10, 0.14); color: #ff9f0a; border-color: rgba(255, 159, 10, 0.28); }
+    .tx-avatar.Health { background: var(--coral-soft); color: var(--coral); border-color: rgba(255, 69, 58, 0.28); }
+    .tx-avatar.Entertainment { background: rgba(255, 55, 95, 0.14); color: #ff375f; border-color: rgba(255, 55, 95, 0.28); }
 
-    .tx-main {
+    .tx-main { flex: 1; min-width: 0; }
+    .tx-name { font-size: 14.5px; font-weight: 680; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-sub { font-size: 11px; color: var(--ink-2); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-right { text-align: right; flex: 0 0 auto; }
+    .tx-amt { font-size: 15px; font-weight: 780; font-variant-numeric: tabular-nums; }
+    .tx-amt.in { color: var(--emerald); }
+    .tx-mode { font-size: 10px; font-weight: 650; color: var(--ink-3); margin-top: 2px; }
+
+    /* =====================================================================
+       AI TAB — CONVERSATIONAL & AGENTIC WORKSPACE
+       ===================================================================== */
+    .ai-hero-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: var(--r-lg);
+      background: linear-gradient(135deg, rgba(100, 210, 255, 0.11), rgba(229, 193, 123, 0.08));
+      border: 0.5px solid rgba(100, 210, 255, 0.24);
+      margin-bottom: 12px;
+    }
+    .ai-prompt-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 12px;
+    }
+    .ai-prompt-chips::-webkit-scrollbar { display: none; }
+    .prompt-chip {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: var(--r-pill);
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .ai-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 260px;
+      max-height: 46dvh;
+      overflow-y: auto;
+      padding: 4px 0 12px;
+    }
+    .msg { max-width: 88%; padding: 12px 15px; border-radius: 20px; font-size: 13.5px; line-height: 1.5; }
+    .msg.me { align-self: flex-end; background: var(--ios-blue); color: #ffffff; border-bottom-right-radius: 6px; }
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--surface-1);
+      border: 0.5px solid var(--specular);
+      border-bottom-left-radius: 6px;
+      width: 92%;
+    }
+    .msg-card {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+    }
+    .msg-card-title { font-size: 11px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .msg-card-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 4px 0;
+      border-bottom: 0.5px solid var(--hairline);
+    }
+    .msg-card-row:last-child { border-bottom: 0; }
+    .msg-card-row span { color: var(--ink-2); }
+    .msg-card-row strong { font-variant-numeric: tabular-nums; }
+
+    .ai-composer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: var(--r-pill);
+      background: var(--surface-1);
+      border: 1px solid var(--specular);
+    }
+    .ai-composer input {
       flex: 1;
       min-width: 0;
-      text-align: center;
+      padding: 10px 12px;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-size: 14px;
     }
-    .tx-title {
-      font-size: 11px;
-      font-weight: 820;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tx-sub {
-      font-size: 9px;
-      font-weight: 650;
-      color: var(--ink-2);
-      margin-top: 3px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .ai-dot { font-weight: 800; color: var(--gold-deep); }
-    .tx-amt {
-      flex: 0 0 auto;
-      min-width: 72px;
-      text-align: right;
+    .ai-send {
+      padding: 10px 16px;
+      border-radius: var(--r-pill);
+      background: var(--gold);
+      color: #050608;
       font-size: 12.5px;
-      font-weight: 820;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .tx-amt.in { color: var(--gold-deep); }
-    .empty {
-      text-align: center;
-      padding: 40px 12px;
-      color: var(--ink-2);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 850;
     }
 
-    /* Signature Floating Champagne-Gold Actions Pill */
-    .actions-wrap {
+    /* =====================================================================
+       RADAR TAB — DEEP ANALYTICS & BREAKDOWNS
+       ===================================================================== */
+    .search-box { position: relative; margin-bottom: 12px; }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 38px;
+      border-radius: 16px;
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      font-size: 14px;
+      outline: 0;
+    }
+    .search-box input:focus { border-color: var(--gold); }
+    .search-ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--ink-3); }
+
+    .progress-row { margin-bottom: 12px; cursor: pointer; }
+    .progress-row:last-child { margin-bottom: 0; }
+    .progress-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 680; margin-bottom: 6px; }
+    .progress-track { height: 7px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--gold-deep)); transition: width 0.55s var(--ios-ease); }
+    .progress-fill.warn { background: var(--coral); }
+
+    /* =====================================================================
+       SETTINGS / VAULT INSET GROUPED LIST
+       ===================================================================== */
+    .setting-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .setting-row::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: var(--hairline);
+    }
+    .setting-row:last-child::after { display: none; }
+    .setting-row h4 { font-size: 14.5px; font-weight: 650; }
+    .setting-row p { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+    .mini-btn { padding: 7px 14px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 12px; font-weight: 750; flex: 0 0 auto; }
+    .mini-btn.gold { background: var(--gold); color: #050608; }
+    .mini-btn.danger { background: var(--coral-soft); color: var(--coral); }
+
+    .ios-switch {
+      width: 50px;
+      height: 30px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+      position: relative;
+      flex: 0 0 auto;
+      transition: background 0.25s;
+    }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: transform 0.28s var(--ios-spring);
+    }
+    .ios-switch.on { background: var(--emerald); border-color: var(--emerald); }
+    .ios-switch.on::after { transform: translateX(20px); }
+
+    /* =====================================================================
+       FLOATING APPLE FROSTED TAB DOCK
+       ===================================================================== */
+    .dock-wrap {
       position: fixed;
-      z-index: 60;
-      bottom: calc(16px + var(--safe-bottom));
+      bottom: calc(12px + var(--safe-bottom));
       left: 0;
       right: 0;
-      padding: 0 20px;
+      z-index: 60;
+      padding: 0 16px;
       display: flex;
       justify-content: center;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.3s var(--ios-ease);
     }
-    body.sheet-open .actions-wrap { opacity: 0; transform: translateY(20px); }
-    .actions {
+    body.sheet-open .dock-wrap { opacity: 0; transform: translateY(20px); }
+    .dock {
       pointer-events: auto;
-      width: min(440px, 100%);
-      height: 50px;
+      width: min(460px, 100%);
+      height: 64px;
+      padding: 0 10px;
       border-radius: var(--r-pill);
-      background: var(--gold);
-      color: #0b0b0d;
+      background: var(--glass);
+      backdrop-filter: saturate(190%) blur(28px);
+      -webkit-backdrop-filter: saturate(190%) blur(28px);
+      border: 0.5px solid var(--specular);
+      box-shadow: 0 22px 50px -10px rgba(0, 0, 0, 0.75);
       display: flex;
       align-items: center;
+      justify-content: space-around;
+    }
+    .dock-item {
+      flex: 1;
+      height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 10.5px;
-      font-weight: 850;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      box-shadow: 0 14px 30px -6px rgba(217, 178, 106, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      gap: 3px;
+      color: var(--ink-2);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .dock-item svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.28s var(--ios-spring);
+    }
+    .dock-item.active { color: var(--gold); }
+    .dock-item.active svg { transform: translateY(-1px) scale(1.06); }
+
+    .dock-add {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f0cf8c, #c49341);
+      color: #050608;
+      font-size: 26px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px -4px rgba(229, 193, 123, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      margin: 0 4px;
     }
 
-    /* iOS Sheet Modal Presentation */
+    /* =====================================================================
+       IOS STACKED SHEETS & UIALERTCONTROLLER POP-UPS
+       ===================================================================== */
     .overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(11, 18, 32, 0.36);
+      background: rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -562,19 +874,20 @@
     }
     .overlay.open { opacity: 1; pointer-events: auto; }
     .sheet {
-      width: min(540px, 100%);
+      width: min(560px, 100%);
       max-height: 90dvh;
       overflow-y: auto;
-      background: var(--surface);
+      background: var(--surface-1);
+      border-top: 0.5px solid var(--specular);
       border-radius: 30px 30px 0 0;
       padding: 10px 20px calc(26px + var(--safe-bottom));
-      box-shadow: 0 -22px 55px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.5);
       transform: translateY(105%);
       transition: transform 0.42s var(--ios-ease);
       will-change: transform;
     }
     .overlay.open .sheet { transform: translateY(0); }
-    .grabber { width: 38px; height: 5px; border-radius: 99px; background: var(--line); margin: 0 auto 14px; }
+    .grabber { width: 38px; height: 5px; border-radius: 99px; background: var(--hairline); margin: 0 auto 14px; }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .sheet-head h3 { font-size: 20px; font-weight: 850; letter-spacing: -0.03em; }
     .sheet-close {
@@ -589,24 +902,6 @@
       color: var(--ink-2);
     }
 
-    /* Apple Action Sheet Items */
-    .action-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      margin-bottom: 8px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .action-item .meta { font-size: 11px; font-weight: 600; color: var(--ink-2); margin-top: 2px; text-align: left; }
-    .action-item .ico { font-size: 16px; color: var(--gold-deep); font-weight: 800; }
-
-    /* Form Controls */
     .ios-seg {
       position: relative;
       display: flex;
@@ -621,31 +916,15 @@
       bottom: 4px;
       left: 4px;
       border-radius: 11px;
-      background: var(--surface);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      background: var(--surface-3);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
       transition: transform 0.32s var(--ios-spring), width 0.32s var(--ios-spring);
     }
-    .ios-seg button {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      padding: 9px;
-      font-size: 13px;
-      font-weight: 750;
-      color: var(--ink-2);
-    }
+    .ios-seg button { position: relative; z-index: 1; flex: 1; padding: 9px; font-size: 13px; font-weight: 750; color: var(--ink-2); }
     .ios-seg button.active { color: var(--ink); }
 
     .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-2);
-      margin-bottom: 6px;
-    }
+    .field label { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 13px 15px;
@@ -655,81 +934,19 @@
       font-size: 15px;
       outline: 0;
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); background: var(--surface); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); background: var(--surface-1); }
 
     .btn-gold {
       width: 100%;
       height: 50px;
       border-radius: var(--r-pill);
-      background: var(--gold);
-      color: #0b0b0d;
-      font-size: 14px;
+      background: linear-gradient(145deg, #f0cf8c, #c49341);
+      color: #050608;
+      font-size: 14.5px;
       font-weight: 850;
-      letter-spacing: 0.03em;
-      box-shadow: 0 12px 24px -10px rgba(217, 178, 106, 0.6);
+      box-shadow: 0 12px 26px -8px rgba(229, 193, 123, 0.5);
     }
-    .btn-ghost {
-      width: 100%;
-      height: 46px;
-      border-radius: var(--r-pill);
-      background: var(--surface-2);
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 8px;
-    }
-
-    /* Insights & Settings Cards inside Sheets */
-    .card-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .cat-bar-row { margin-bottom: 11px; }
-    .cat-bar-row:last-child { margin-bottom: 0; }
-    .cat-bar-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
-    .cat-track { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-    .cat-fill { height: 100%; border-radius: 99px; background: var(--gold); }
-
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .setting-row:last-child { border-bottom: 0; }
-    .setting-row h4 { font-size: 14px; font-weight: 700; }
-    .setting-row p { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
-    .mini-btn { padding: 7px 13px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 11.5px; font-weight: 750; }
-    .mini-btn.danger { background: rgba(255, 59, 48, 0.12); color: var(--coral); }
-
-    .ios-switch {
-      width: 48px;
-      height: 28px;
-      border-radius: 99px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      position: relative;
-      flex: 0 0 auto;
-      transition: background 0.25s;
-    }
-    .ios-switch::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-      transition: transform 0.28s var(--ios-spring);
-    }
-    .ios-switch.on { background: var(--emerald); border-color: var(--emerald); }
-    .ios-switch.on::after { transform: translateX(20px); }
+    .btn-ghost { width: 100%; height: 46px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 13.5px; font-weight: 700; margin-top: 8px; }
 
     .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cat-option {
@@ -744,23 +961,14 @@
     .cat-option span { display: block; font-size: 20px; margin-bottom: 4px; }
     .cat-option.selected { border-color: var(--gold); background: var(--gold-soft); }
 
-    /* AI Chat */
-    .chat-box { display: flex; flex-direction: column; gap: 9px; max-height: 40dvh; overflow-y: auto; padding: 4px 0 12px; }
-    .bubble { max-width: 85%; padding: 11px 14px; border-radius: 18px; font-size: 13.5px; line-height: 1.5; }
-    .bubble.ai { align-self: flex-start; background: var(--gold-soft); border: 1px solid rgba(217, 178, 106, 0.28); }
-    .bubble.me { align-self: flex-end; background: var(--navy); color: #ffffff; }
-    .chat-ask { display: flex; gap: 8px; margin-top: 8px; }
-    .chat-ask input { flex: 1; padding: 12px 15px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; outline: 0; }
-    .chat-ask button { padding: 0 18px; border-radius: var(--r-pill); background: var(--gold); color: #0b0b0d; font-size: 12.5px; font-weight: 850; }
-
-    /* iOS UIAlertController Pop-up */
+    /* iOS Alert */
     .alert-overlay {
       position: fixed;
       inset: 0;
       z-index: 220;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: grid;
       place-items: center;
       padding: 24px;
@@ -773,10 +981,10 @@
       width: min(290px, 100%);
       border-radius: 18px;
       background: var(--alert-glass);
-      backdrop-filter: saturate(180%) blur(26px);
-      -webkit-backdrop-filter: saturate(180%) blur(26px);
-      border: 0.5px solid var(--line);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 0.5px solid var(--specular);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       text-align: center;
       overflow: hidden;
       transform: scale(1.12);
@@ -787,9 +995,9 @@
     .ios-alert-body { padding: 20px 18px 16px; }
     .ios-alert-body h4 { font-size: 17px; font-weight: 750; }
     .ios-alert-body p { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.4; }
-    .ios-alert-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--line); }
+    .ios-alert-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--hairline); }
     .ios-alert-actions button { height: 44px; font-size: 16px; font-weight: 600; color: var(--ios-blue); }
-    .ios-alert-actions button:first-child { border-right: 0.5px solid var(--line); }
+    .ios-alert-actions button:first-child { border-right: 0.5px solid var(--hairline); }
     .ios-alert-actions button.destructive { color: var(--coral); font-weight: 700; }
 
     /* Dynamic Island Toast */
@@ -799,146 +1007,305 @@
       left: 50%;
       transform: translateX(-50%) translateY(-90px) scale(0.9);
       z-index: 250;
-      background: var(--navy);
+      background: #141822;
       color: #ffffff;
       padding: 10px 18px;
       border-radius: var(--r-pill);
       font-size: 12px;
       font-weight: 750;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-      border: 0.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      border: 0.5px solid var(--specular);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.4s var(--ios-spring), opacity 0.24s ease;
+      transition: transform 0.42s var(--ios-spring), opacity 0.24s ease;
     }
     .toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
   </style>
 </head>
 <body>
+  <div class="ambient-aura"></div>
 
   <div class="app-viewport">
-    <!-- Clean Editorial Header (Exact Screenshot Match) -->
-    <header class="app-header" id="appHeader">
-      <div class="app-header-inner">
+    <!-- Collapsing Frosted Header -->
+    <header class="nav-bar" id="navBar">
+      <div class="nav-inner">
         <div>
-          <div class="app-brand">PULSE</div>
-          <div class="app-date">
-            <span id="dayLabel">SPENT · DAY 1 OF 30</span>
-            <span class="live-indicator" id="macLiveDot" title="MacBook Live Sync active"></span>
+          <div class="brand-left">
+            <div class="brand-title">PULSE</div>
+            <button class="sync-badge tap" onclick="switchTab('vault')">
+              <span class="sync-dot" id="macSyncDot"></span>
+              <span id="macSyncTxt">Device</span>
+            </button>
           </div>
+          <div class="brand-sub" id="dayLabel">SPENT · DAY 1 OF 30</div>
         </div>
-        <button class="head-btn tap" onclick="openSheet('actionSheetLayer')" aria-label="Menu">···</button>
+        <div class="nav-actions">
+          <button class="icon-circle tap" onclick="openSheet('importModal')" title="Import SMS/CSV">↧</button>
+          <button class="icon-circle tap" onclick="toggleTheme()" title="Theme">◐</button>
+        </div>
       </div>
     </header>
 
     <main class="shell">
-      <!-- AI Companion Banner -->
-      <button class="ai-banner tap" onclick="openCompanion()">
-        <span class="mini-orb"></span>
-        <span class="ai-banner-text">
-          <strong>PULSE AI companion</strong>
-          <small id="phoneAiLine">Analyzing your spending…</small>
-        </span>
-        <span class="chev">›</span>
-      </button>
 
-      <!-- Tri-Stats Row -->
-      <div class="stats">
-        <div class="stat tap" onclick="openSheet('insightsSheet')">
-          <div class="stat-label">Spent today</div>
-          <div class="stat-value" id="statToday">₹0</div>
-        </div>
-        <div class="stat tap" onclick="openSheet('insightsSheet')">
-          <div class="stat-label">Month</div>
-          <div class="stat-value" id="statMonth">₹0</div>
-        </div>
-        <div class="stat gold tap" onclick="openSheet('accountModal')">
-          <div class="stat-label">Left</div>
-          <div class="stat-value" id="statLeft">₹0</div>
-        </div>
-      </div>
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="viewHome" class="view active">
 
-      <!-- Category & Period Filters -->
-      <div class="filters">
-        <div class="chips" id="categoryChips">
-          <button class="chip active tap" onclick="setFilterCat('All', this)">All</button>
-          <button class="chip tap" onclick="setFilterCat('Food', this)">Food</button>
-          <button class="chip tap" onclick="setFilterCat('Grocery', this)">Grocery</button>
-          <button class="chip tap" onclick="setFilterCat('Salary', this)">Salary</button>
-          <button class="chip tap" onclick="setFilterCat('Travel', this)">Travel</button>
-          <button class="chip tap" onclick="setFilterCat('Shopping', this)">Shopping</button>
-          <button class="chip tap" onclick="setFilterCat('Bills', this)">Bills</button>
-        </div>
-        <div class="periods" id="rangeSeg">
-          <div class="period-thumb" id="rangeThumb"></div>
-          <button class="period active" onclick="setFilterRange('All', this)">All</button>
-          <button class="period" onclick="setFilterRange('Day', this)">Day</button>
-          <button class="period" onclick="setFilterRange('Week', this)">Week</button>
-          <button class="period" onclick="setFilterRange('Month', this)">Month</button>
-        </div>
-      </div>
+        <!-- Brushed Obsidian Metal Wealth Card -->
+        <section class="metal-card tap" onclick="openSheet('accountModal')">
+          <div class="metal-top">
+            <div class="metal-bank">
+              <span class="metal-chip"></span>
+              <span id="cardBankName">HDFC BANK · METAL</span>
+            </div>
+            <span class="retained-pill" id="retainedPill">✦ 78% retained</span>
+          </div>
+          <div class="metal-balance-lbl">Available Liquidity</div>
+          <div class="metal-balance" id="balanceDisplay">₹0</div>
+          <div class="metal-footer">
+            <div class="mf-col inc"><small>Inflow</small><span id="inflowDisplay">+₹0</span></div>
+            <div class="mf-col exp"><small>Outflow</small><span id="outflowDisplay">−₹0</span></div>
+            <div class="mf-col pace"><small>Safe / Day</small><span id="safePaceDisplay">₹0</span></div>
+          </div>
+        </section>
 
-      <!-- Deep Navy Month Pulse Chart -->
-      <section class="rhythm">
-        <div class="rhythm-head">
-          <span class="rhythm-title">Month pulse</span>
-          <span class="rhythm-total" id="pulseTotal">₹0</span>
+        <!-- Claude-Inspired Conversational AI Command Bar -->
+        <div class="ai-command-bar">
+          <span class="ai-orb tap" onclick="switchTab('ai')"></span>
+          <button class="ai-bar-prompt" onclick="switchTab('ai')">
+            <strong>Ask PULSE AI</strong> — "food pe kitna?" or "add 350 swiggy"
+          </button>
+          <button class="mic-btn tap" id="homeMicBtn" onclick="startVoiceCommand(this)" title="Speak command">🎤</button>
         </div>
-        <div class="chart" id="chart"></div>
-        <div class="chart-dates">
-          <span id="chartStart">—</span>
-          <span>TODAY</span>
+
+        <!-- 2x2 1-Click Drill-Down Bento -->
+        <div class="bento-grid">
+          <button class="bento-tile tap" onclick="openDrilldown('today')">
+            <div class="bento-head"><span>Spent Today</span><span>›</span></div>
+            <div class="bento-val" id="bentoToday">₹0</div>
+            <div class="bento-sub" id="bentoTodaySub">Tap to view entries</div>
+          </button>
+          <button class="bento-tile tap" onclick="openDrilldown('week')">
+            <div class="bento-head"><span>7-Day Pace</span><span>›</span></div>
+            <div class="bento-val" id="bentoWeek">₹0</div>
+            <div class="bento-sub" id="bentoWeekSub">vs last week</div>
+          </button>
+          <button class="bento-tile gold-accent tap" onclick="openDrilldown('topCat')">
+            <div class="bento-head"><span>Top Category</span><span>›</span></div>
+            <div class="bento-val" id="bentoTopCat">—</div>
+            <div class="bento-sub" id="bentoTopCatSub">Tap for full dossier</div>
+          </button>
+          <button class="bento-tile tap" onclick="openDrilldown('budgets')">
+            <div class="bento-head"><span>Budgets</span><span>›</span></div>
+            <div class="bento-val" id="bentoBudget">Healthy</div>
+            <div class="bento-sub" id="bentoBudgetSub">Tap to manage limits</div>
+          </button>
+        </div>
+
+        <!-- Interactive Obsidian Pulse Chart -->
+        <section class="obsidian-card">
+          <div class="card-head">
+            <span class="card-title">Spending Pulse · 14 Days</span>
+            <span class="card-action" id="pulseTotal">₹0</span>
+          </div>
+          <div class="chart-stage" id="chart"></div>
+          <div class="chart-dates">
+            <span id="chartStart">—</span>
+            <span id="chartHint">TAP ANY BAR TO INSPECT</span>
+            <span>TODAY</span>
+          </div>
+        </section>
+
+        <!-- 1-Click Where / When / How Intelligence Strip -->
+        <div class="intel-strip">
+          <button class="intel-pill tap" onclick="openDrilldown('modes')"><span class="dot"></span>⚡ UPI vs Card</button>
+          <button class="intel-pill tap" onclick="openDrilldown('time')"><span class="dot"></span>🕒 Time of Day</button>
+          <button class="intel-pill tap" onclick="openDrilldown('merchants')"><span class="dot"></span>🏪 Top Merchants</button>
+          <button class="intel-pill tap" onclick="autoTidy()"><span class="dot"></span>✦ Auto-Sort AI</button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="chips-scroll" id="homeCatChips">
+          <button class="chip active tap" onclick="setHomeCat('All', this)">All</button>
+          <button class="chip tap" onclick="setHomeCat('Food', this)">Food</button>
+          <button class="chip tap" onclick="setHomeCat('Grocery', this)">Grocery</button>
+          <button class="chip tap" onclick="setHomeCat('Travel', this)">Travel</button>
+          <button class="chip tap" onclick="setHomeCat('Shopping', this)">Shopping</button>
+          <button class="chip tap" onclick="setHomeCat('Bills', this)">Bills</button>
+          <button class="chip tap" onclick="setHomeCat('Entertainment', this)">Entertainment</button>
+          <button class="chip tap" onclick="setHomeCat('Salary', this)">Salary</button>
+        </div>
+
+        <!-- Grouped Editorial Ledger -->
+        <div id="homeFeed"></div>
+      </section>
+
+      <!-- ==================== TAB 2: AI COMMAND CENTER ==================== -->
+      <section id="viewAi" class="view">
+        <div class="ai-hero-box">
+          <span class="ai-orb" style="width:44px;height:44px;"></span>
+          <div>
+            <div style="font-size:15px;font-weight:800;">PULSE AI Assistant</div>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:2px;" id="aiBriefLine">
+              Ask any detail or speak a command in English / Hinglish.
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-prompt-chips">
+          <button class="prompt-chip tap" onclick="runAiPrompt('Where is my money going?')">Where is my money going?</button>
+          <button class="prompt-chip tap" onclick="runAiPrompt('Food pe kitna kharch hua?')">Food pe kitna kharch?</button>
+          <button class="prompt-chip tap" onclick="runAiPrompt('Add 350 Swiggy UPI')">+ Add 350 Swiggy</button>
+          <button class="prompt-chip tap" onclick="runAiPrompt('UPI se kitna gaya?')">UPI spend?</button>
+          <button class="prompt-chip tap" onclick="runAiPrompt('Night vs morning spending')">When do I spend?</button>
+          <button class="prompt-chip tap" onclick="runAiPrompt('Budget status')">Budget health</button>
+        </div>
+
+        <div class="ai-stream" id="aiStream"></div>
+
+        <form class="ai-composer" onsubmit="handleAiSubmit(event)">
+          <button type="button" class="mic-btn tap" id="aiTabMicBtn" onclick="startVoiceCommand(this)">🎤</button>
+          <input id="aiInput" placeholder="e.g. 'Add 420 Uber UPI' or 'Amazon total?'">
+          <button type="submit" class="ai-send tap">Send</button>
+        </form>
+      </section>
+
+      <!-- ==================== TAB 3: RADAR (DEEP ANALYTICS) ==================== -->
+      <section id="viewRadar" class="view">
+        <div class="search-box">
+          <span class="search-ico">⌕</span>
+          <input type="text" id="radarSearch" placeholder="Search merchant, category, mode, location…" oninput="renderRadarSearch()">
+        </div>
+        <div id="radarSearchResults"></div>
+
+        <div class="obsidian-card">
+          <div class="card-head">
+            <span class="card-title">Category Breakdown &amp; Budgets</span>
+            <button class="card-action tap" onclick="openDrilldown('budgets')">Edit limits</button>
+          </div>
+          <div id="radarCategories"></div>
+        </div>
+
+        <div class="obsidian-card">
+          <div class="card-head">
+            <span class="card-title">Payment Channels</span>
+            <span class="card-action" id="radarModeTop">—</span>
+          </div>
+          <div id="radarModes"></div>
+        </div>
+
+        <div class="obsidian-card">
+          <div class="card-head">
+            <span class="card-title">When You Spend (Time of Day)</span>
+            <span class="card-action" id="radarTimeTop">—</span>
+          </div>
+          <div id="radarTimes"></div>
+        </div>
+
+        <div class="obsidian-card">
+          <div class="card-head">
+            <span class="card-title">Top Merchants</span>
+            <span class="card-action">Lifetime</span>
+          </div>
+          <div id="radarMerchants"></div>
         </div>
       </section>
 
-      <!-- Editorial Grouped Transactions -->
-      <div class="groups" id="transactionsListFeed"></div>
+      <!-- ==================== TAB 4: VAULT (SYNC & SETTINGS) ==================== -->
+      <section id="viewVault" class="view">
+        <div class="group-head"><span>MacBook Live Sync &amp; OTA</span></div>
+        <div class="tx-card">
+          <div class="setting-row">
+            <div><h4>MacBook Server URL</h4><p id="macUrlDisplay">http://172.31.230.20:4000</p></div>
+            <button class="mini-btn gold tap" onclick="openSheet('syncModal')">Setup</button>
+          </div>
+          <div class="setting-row">
+            <div><h4>Auto-Watch MacBook Edits</h4><p>Reflect code changes live in ~3s</p></div>
+            <button class="ios-switch on" id="autoSyncSwitch" onclick="toggleAutoSync()"></button>
+          </div>
+          <div class="setting-row">
+            <div><h4>Two-Way Ledger Sync</h4><p>Sync transactions &amp; AI rules with MacBook</p></div>
+            <button class="mini-btn tap" onclick="syncWithMacServer(false)">Sync Now</button>
+          </div>
+          <div class="setting-row">
+            <div><h4>Pull Latest from GitHub OTA</h4><p>Update app UI anywhere without APK</p></div>
+            <button class="mini-btn tap" onclick="syncFromGithub()">Pull OTA</button>
+          </div>
+        </div>
+
+        <div class="group-head"><span>Appearance &amp; Account</span></div>
+        <div class="tx-card">
+          <div class="setting-row">
+            <div><h4>OLED Obsidian Dark Mode</h4><p>Switch Obsidian Black / Porcelain Light</p></div>
+            <button class="ios-switch on" id="darkSwitch" onclick="toggleTheme()"></button>
+          </div>
+          <div class="setting-row">
+            <div><h4>Account &amp; Opening Balance</h4><p id="vaultAccountSub">HDFC Bank · ₹</p></div>
+            <button class="mini-btn tap" onclick="openSheet('accountModal')">Edit</button>
+          </div>
+          <div class="setting-row">
+            <div><h4>Import Bank SMS / CSV</h4><p>Parse UPI alerts or CSV statements</p></div>
+            <button class="mini-btn tap" onclick="openSheet('importModal')">Import</button>
+          </div>
+          <div class="setting-row">
+            <div><h4>Export Data</h4><p>Download JSON backup or CSV</p></div>
+            <div style="display:flex; gap:6px;">
+              <button class="mini-btn tap" onclick="exportJson()">JSON</button>
+              <button class="mini-btn tap" onclick="exportCsv()">CSV</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><h4>Restore Backup</h4><p>Import a saved .json file</p></div>
+            <label class="mini-btn tap" style="cursor:pointer;">Load<input type="file" accept=".json" style="display:none;" onchange="importJson(event)"></label>
+          </div>
+          <div class="setting-row">
+            <div><h4>Reset / Wipe</h4><p>Restore demo or erase storage</p></div>
+            <div style="display:flex; gap:6px;">
+              <button class="mini-btn tap" onclick="resetDemo()">Demo</button>
+              <button class="mini-btn danger tap" onclick="wipeData()">Wipe</button>
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:8px;" id="buildFooter">
+          PULSE Obsidian v2.0 · On-Device Intelligence
+        </p>
+      </section>
     </main>
   </div>
 
-  <!-- Signature Floating Champagne-Gold Actions Pill -->
-  <div class="actions-wrap">
-    <button class="actions tap" onclick="openSheet('actionSheetLayer')">
-      ⌄&nbsp; ACTIONS — ADD · IMPORT · AUTO-SORT
-    </button>
-  </div>
+  <!-- Floating Apple Frosted Tab Dock -->
+  <nav class="dock-wrap" aria-label="Primary navigation">
+    <div class="dock">
+      <button class="dock-item active tap" id="dockHome" onclick="switchTab('home')">
+        <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="dock-item tap" id="dockAi" onclick="switchTab('ai')">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.5L19.5 10l-5.6 1.5L12 17l-1.9-5.5L4.5 10l5.6-1.5z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+        <span>AI</span>
+      </button>
+      <button class="dock-add tap" onclick="openSheet('addModal')" aria-label="Add transaction">＋</button>
+      <button class="dock-item tap" id="dockRadar" onclick="switchTab('radar')">
+        <svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        <span>Radar</span>
+      </button>
+      <button class="dock-item tap" id="dockVault" onclick="switchTab('vault')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Vault</span>
+      </button>
+    </div>
+  </nav>
 
-  <!-- ==================== SHEET: MAIN ACTIONS MENU ==================== -->
-  <div class="overlay" id="actionSheetLayer" onclick="closeOnBackdrop(event, 'actionSheetLayer')">
+  <!-- ==================== SHEET: 1-CLICK DRILLDOWN ==================== -->
+  <div class="overlay" id="drillModal" onclick="closeOnBackdrop(event, 'drillModal')">
     <div class="sheet">
       <div class="grabber"></div>
       <div class="sheet-head">
-        <h3>Actions</h3>
-        <button class="sheet-close tap" onclick="closeSheet('actionSheetLayer')">✕</button>
+        <h3 id="drillTitle">Details</h3>
+        <button class="sheet-close tap" onclick="closeSheet('drillModal')">✕</button>
       </div>
-      <button class="action-item tap" onclick="swapSheet('actionSheetLayer','addModal')">
-        <div><div>Add transaction</div><div class="meta">Record expense or income</div></div>
-        <span class="ico">＋</span>
-      </button>
-      <button class="action-item tap" onclick="swapSheet('actionSheetLayer','importModal')">
-        <div><div>Import statement</div><div class="meta">Paste UPI text or CSV lines</div></div>
-        <span class="ico">↧</span>
-      </button>
-      <button class="action-item tap" onclick="closeSheet('actionSheetLayer'); openCompanion()">
-        <div><div>AI companion</div><div class="meta">Ask about your spending &amp; budget</div></div>
-        <span class="ico">✦</span>
-      </button>
-      <button class="action-item tap" onclick="closeSheet('actionSheetLayer'); autoTidy()">
-        <div><div>Auto-sort with AI</div><div class="meta">Re-categorise untidy entries</div></div>
-        <span class="ico">✦</span>
-      </button>
-      <button class="action-item tap" onclick="swapSheet('actionSheetLayer','insightsSheet')">
-        <div><div>Insights &amp; search</div><div class="meta">Category breakdown, search &amp; learned rules</div></div>
-        <span class="ico">◔</span>
-      </button>
-      <button class="action-item tap" onclick="swapSheet('actionSheetLayer','accountModal')">
-        <div><div>My bank account</div><div class="meta" id="menuAccMeta">HDFC Bank · ₹</div></div>
-        <span class="ico">⌂</span>
-      </button>
-      <button class="action-item tap" onclick="swapSheet('actionSheetLayer','syncModal')">
-        <div><div>MacBook Live Sync &amp; Settings</div><div class="meta" id="menuSyncMeta">Auto-sync edits, dark mode &amp; backup</div></div>
-        <span class="ico">↻</span>
-      </button>
+      <div id="drillBody"></div>
     </div>
   </div>
 
@@ -956,14 +1323,11 @@
         <button type="button" onclick="setTxType('income', this)">Income</button>
       </div>
       <form onsubmit="saveNewTx(event)">
-        <div class="field">
-          <label>Amount (<span class="cur-sym">₹</span>)</label>
-          <input id="txAmt" type="number" step="0.01" min="1" placeholder="350" required>
-        </div>
+        <div class="field"><label>Amount (<span class="cur-sym">₹</span>)</label><input id="txAmt" type="number" step="0.01" min="1" placeholder="350" required></div>
         <div class="field">
           <label>Merchant / Purpose</label>
-          <input id="txMerch" type="text" placeholder="e.g. Swiggy, Blinkit, Metro" required oninput="previewAiCat(this.value)">
-          <div id="aiPreviewHint" style="font-size:11.5px; color:var(--gold-deep); font-weight:750; margin-top:6px; display:none;"></div>
+          <input id="txMerch" type="text" placeholder="e.g. Swiggy, Blinkit, Uber" required oninput="previewAiCat(this.value)">
+          <div id="aiPreviewHint" style="font-size:11.5px; color:var(--gold); font-weight:750; margin-top:6px; display:none;"></div>
         </div>
         <div class="field">
           <label>Category</label>
@@ -986,59 +1350,31 @@
             <option value="UPI">UPI</option>
             <option value="Card">Card</option>
             <option value="Cash">Cash</option>
-            <option value="Bank">Bank Transfer</option>
+            <option value="Bank transfer">Bank transfer</option>
           </select>
         </div>
-        <button type="submit" class="btn-gold tap">Save</button>
+        <div class="field"><label>Note / Location (optional)</label><input id="txLoc" type="text" placeholder="e.g. Indiranagar, Online, Office"></div>
+        <button type="submit" class="btn-gold tap">Save Transaction</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== SHEET: EDIT TX / TEACH AI ==================== -->
+  <!-- ==================== SHEET: MERCHANT & TX DOSSIER ==================== -->
   <div class="overlay" id="editTxModal" onclick="closeOnBackdrop(event, 'editTxModal')">
     <div class="sheet">
       <div class="grabber"></div>
       <div class="sheet-head">
-        <h3 id="editTxTitle">Edit category</h3>
+        <h3 id="editTxTitle">Merchant</h3>
         <button class="sheet-close tap" onclick="closeSheet('editTxModal')">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:14px;">
-        Choose the right category — PULSE learns this merchant forever.
-      </p>
+      <div id="dossierStats" style="margin-bottom:14px;"></div>
+      <p style="font-size:12px; color:var(--ink-2); margin-bottom:10px;">Tap a category to teach PULSE AI forever:</p>
       <div class="cat-grid" id="editCatGrid"></div>
       <button type="button" class="btn-ghost tap" style="color:var(--coral); margin-top:14px;" onclick="deleteEditingTx()">Delete transaction</button>
     </div>
   </div>
 
-  <!-- ==================== SHEET: INSIGHTS & SEARCH ==================== -->
-  <div class="overlay" id="insightsSheet" onclick="closeOnBackdrop(event, 'insightsSheet')">
-    <div class="sheet">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <h3>Insights &amp; Search</h3>
-        <button class="sheet-close tap" onclick="closeSheet('insightsSheet')">✕</button>
-      </div>
-      <div class="field">
-        <input type="text" id="searchInput" placeholder="Search merchant, category, mode…" oninput="renderSearch()">
-      </div>
-      <div id="searchResultsBox" style="margin-bottom:14px;"></div>
-      <div class="card-box">
-        <div style="display:flex; justify-content:space-between; font-size:10px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-2); margin-bottom:12px;">
-          <span>Category Breakdown</span>
-          <span id="retainedBadge" style="color:var(--gold-deep);">78% retained</span>
-        </div>
-        <div id="categoryBars"></div>
-      </div>
-      <div class="card-box">
-        <div style="font-size:10px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-2); margin-bottom:8px;">
-          Learned Rules (<span id="rulesCount">0</span>)
-        </div>
-        <div id="learnedRulesBox" style="font-size:12px; color:var(--ink-2);"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SHEET: IMPORT UPI / CSV ==================== -->
+  <!-- ==================== SHEET: IMPORT SMS / CSV ==================== -->
   <div class="overlay" id="importModal" onclick="closeOnBackdrop(event, 'importModal')">
     <div class="sheet">
       <div class="grabber"></div>
@@ -1046,9 +1382,7 @@
         <h3>Import statement</h3>
         <button class="sheet-close tap" onclick="closeSheet('importModal')">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px;">
-        Paste bank SMS alerts, UPI text, or CSV lines (`Merchant, Amount`).
-      </p>
+      <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px;">Paste UPI SMS alerts or CSV lines (`Merchant, Amount`).</p>
       <div class="field">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <label style="margin:0;">Statement text</label>
@@ -1086,73 +1420,19 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET: AI COMPANION CHAT ==================== -->
-  <div class="overlay" id="companionModal" onclick="closeOnBackdrop(event, 'companionModal')">
-    <div class="sheet">
-      <div class="grabber"></div>
-      <div class="sheet-head">
-        <h3>✦ PULSE AI companion</h3>
-        <button class="sheet-close tap" onclick="closeSheet('companionModal')">✕</button>
-      </div>
-      <div class="chat-box" id="chatBox"></div>
-      <div class="chat-ask">
-        <input id="chatInput" placeholder="Ask about food spend, savings, budget…">
-        <button class="tap" onclick="sendChat()">Ask</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SHEET: MACBOOK SYNC & SETTINGS ==================== -->
+  <!-- ==================== SHEET: MACBOOK SYNC SETUP ==================== -->
   <div class="overlay" id="syncModal" onclick="closeOnBackdrop(event, 'syncModal')">
     <div class="sheet">
       <div class="grabber"></div>
       <div class="sheet-head">
-        <h3>Sync &amp; Preferences</h3>
+        <h3>MacBook Live Sync</h3>
         <button class="sheet-close tap" onclick="closeSheet('syncModal')">✕</button>
       </div>
-
-      <div class="field">
-        <label>MacBook Server URL (same Wi-Fi)</label>
-        <input id="macUrlInput" type="url" placeholder="http://172.31.230.20:4000">
-      </div>
-
-      <div class="card-box">
-        <div class="setting-row">
-          <div><h4>Auto-Watch MacBook</h4><p>Apply live MacBook edits automatically</p></div>
-          <button class="ios-switch on" id="autoSyncSwitch" onclick="toggleAutoSync()"></button>
-        </div>
-        <div class="setting-row">
-          <div><h4>Obsidian Dark Mode</h4><p>Switch Porcelain Light / Obsidian Dark</p></div>
-          <button class="ios-switch" id="darkSwitch" onclick="toggleTheme()"></button>
-        </div>
-        <div class="setting-row">
-          <div><h4>Sync Ledger Data</h4><p>Pull transactions from MacBook server</p></div>
-          <button class="mini-btn tap" onclick="syncLedgerWithMac()">Sync</button>
-        </div>
-        <div class="setting-row">
-          <div><h4>Backup Data</h4><p>Export JSON or CSV file</p></div>
-          <div style="display:flex; gap:6px;">
-            <button class="mini-btn tap" onclick="exportJson()">JSON</button>
-            <button class="mini-btn tap" onclick="exportCsv()">CSV</button>
-          </div>
-        </div>
-        <div class="setting-row">
-          <div><h4>Restore Backup</h4><p>Import a saved .json file</p></div>
-          <label class="mini-btn tap" style="cursor:pointer;">
-            Load <input type="file" accept=".json" style="display:none;" onchange="importJson(event)">
-          </label>
-        </div>
-        <div class="setting-row">
-          <div><h4>Reset / Wipe</h4><p>Restore demo or clear phone storage</p></div>
-          <div style="display:flex; gap:6px;">
-            <button class="mini-btn tap" onclick="resetDemo()">Demo</button>
-            <button class="mini-btn danger tap" onclick="wipeData()">Wipe</button>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="btn-gold tap" onclick="saveAndSyncMac()">Save &amp; Check MacBook Now</button>
-      <button type="button" class="btn-ghost tap" onclick="syncFromGithub()">Pull Latest from GitHub OTA</button>
+      <p style="font-size:12.5px; color:var(--ink-2); line-height:1.5; margin-bottom:14px;">
+        Keep your MacBook running <code>npm start</code> on the same Wi-Fi. Edits reflect automatically inside this Android app!
+      </p>
+      <div class="field"><label>MacBook Server URL</label><input id="macUrlInput" type="url" placeholder="http://172.31.230.20:4000"></div>
+      <button type="button" class="btn-gold tap" onclick="saveAndSyncMac()">Save &amp; Connect</button>
       <button type="button" class="btn-ghost tap" id="revertOtaBtn" style="display:none; color:var(--coral);" onclick="revertOta()">Revert to Built-in APK</button>
     </div>
   </div>
@@ -1175,19 +1455,16 @@
 
   <script>
     /* =====================================================================
-       PULSE ENGINE — ON-DEVICE STORAGE + MACBOOK LIVE SYNC + HAPTICS
+       PULSE ENGINE v2 — PERSISTENT VAULT + DEEP ANALYTICS + AGENTIC AI
        ===================================================================== */
-    const DB_KEY = 'pulse_apple_vault_v1';
-    const THEME_KEY = 'pulse_theme_v1';
+    const DB_KEY = 'pulse_obsidian_v2';
+    const THEME_KEY = 'pulse_theme_v2';
     const SYNC_KEY = 'pulse_mac_sync_v1';
     const DEFAULT_MAC_URL = 'http://172.31.230.20:4000';
     const GITHUB_RAW_APP = 'https://raw.githubusercontent.com/viraj1737/Pulse/main/public/app.html';
 
-    const ICONS = {
-      Food: '☕', Grocery: '🧺', Salary: '💵', Travel: '✈️',
-      Shopping: '🛍️', Entertainment: '🎟️', Bills: '🧾', Health: '💊', Transfer: '⇄'
-    };
-
+    const CATEGORIES = ['Food', 'Grocery', 'Salary', 'Travel', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Transfer'];
+    const ICONS = { Food: '☕', Grocery: '🧺', Salary: '💵', Travel: '✈️', Shopping: '🛍️', Entertainment: '🎟️', Bills: '🧾', Health: '💊', Transfer: '⇄' };
     const RULES = {
       Grocery: ['blinkit', 'zepto', 'bigbasket', 'dmart', 'grocer', 'supermarket', 'kirana', 'instamart', 'milk'],
       Food: ['swiggy', 'zomato', 'starbucks', 'cafe', 'coffee', 'pizza', 'burger', 'restaurant', 'dining', 'chai', 'kfc', 'mcdonalds'],
@@ -1199,17 +1476,15 @@
       Salary: ['salary', 'payroll', 'income', 'credit', 'stipend', 'refund', 'dividend', 'bonus']
     };
 
+    const $ = id => document.getElementById(id);
+
     function haptic(style = 'light') {
-      try {
-        if (window.PulseNative && typeof window.PulseNative.haptic === 'function') {
-          window.PulseNative.haptic(style);
-        }
-      } catch {}
+      try { if (window.PulseNative && window.PulseNative.haptic) window.PulseNative.haptic(style); } catch {}
     }
 
-    function daysAgo(n) {
+    function daysAgo(n, hr = 13) {
       const d = new Date();
-      d.setHours(12, 0, 0, 0);
+      d.setHours(hr, 0, 0, 0);
       d.setDate(d.getDate() - n);
       return d.toISOString();
     }
@@ -1217,17 +1492,19 @@
     function starterData() {
       return {
         profile: { name: 'Viraj Kumar', bank: 'HDFC Bank', currency: '₹', openingBalance: 0 },
+        budgets: { Food: 5000, Grocery: 4000, Travel: 4500, Shopping: 6000, Bills: 15000, Entertainment: 2000, Health: 3000 },
         learned: [],
         txs: [
-          { id: 101, merchant: 'Monthly Salary', category: 'Salary', amount: 85000, mode: 'Bank', date: daysAgo(18), manual: true },
-          { id: 102, merchant: 'Rent Transfer', category: 'Bills', amount: -12000, mode: 'Bank', date: daysAgo(15), manual: true },
-          { id: 103, merchant: 'HP Petrol', category: 'Travel', amount: -2417, mode: 'UPI', date: daysAgo(12), manual: true },
-          { id: 104, merchant: 'Zomato', category: 'Food', amount: -360, mode: 'UPI', date: daysAgo(9), manual: true },
-          { id: 105, merchant: 'Starbucks', category: 'Food', amount: -385, mode: 'Card', date: daysAgo(7), manual: true },
-          { id: 106, merchant: 'Netflix', category: 'Entertainment', amount: -649, mode: 'Card', date: daysAgo(6), manual: true },
-          { id: 107, merchant: 'Uber', category: 'Travel', amount: -290, mode: 'UPI', date: daysAgo(3), manual: true },
-          { id: 108, merchant: 'Amazon India', category: 'Shopping', amount: -1899, mode: 'Card', date: daysAgo(2), manual: true },
-          { id: 109, merchant: 'Swiggy', category: 'Food', amount: -420, mode: 'UPI', date: daysAgo(0), manual: true }
+          { id: 101, merchant: 'Monthly Salary', category: 'Salary', amount: 85000, mode: 'Bank transfer', location: 'Direct Deposit', date: daysAgo(18, 10), manual: true },
+          { id: 102, merchant: 'Rent & Utilities', category: 'Bills', amount: -12000, mode: 'UPI', location: 'Home', date: daysAgo(15, 11), manual: true },
+          { id: 103, merchant: 'HP Petrol Pump', category: 'Travel', amount: -2417, mode: 'Card', location: 'Highway Fuel', date: daysAgo(12, 18), manual: true },
+          { id: 104, merchant: 'Zomato', category: 'Food', amount: -360, mode: 'UPI', location: 'Dinner', date: daysAgo(9, 21), manual: true },
+          { id: 105, merchant: 'Starbucks', category: 'Food', amount: -385, mode: 'Card', location: 'Cyber Hub', date: daysAgo(7, 16), manual: true },
+          { id: 106, merchant: 'Netflix', category: 'Entertainment', amount: -649, mode: 'Card', location: 'Auto-Pay', date: daysAgo(6, 9), manual: true },
+          { id: 107, merchant: 'Uber', category: 'Travel', amount: -290, mode: 'UPI', location: 'City Commute', date: daysAgo(3, 19), manual: true },
+          { id: 108, merchant: 'Amazon India', category: 'Shopping', amount: -1899, mode: 'Card', location: 'Online', date: daysAgo(2, 14), manual: true },
+          { id: 109, merchant: 'Blinkit', category: 'Grocery', amount: -680, mode: 'UPI', location: '10-min Delivery', date: daysAgo(1, 10), manual: true },
+          { id: 110, merchant: 'Swiggy', category: 'Food', amount: -420, mode: 'UPI', location: 'Lunch', date: daysAgo(0, 13), manual: true }
         ]
       };
     }
@@ -1235,7 +1512,6 @@
     let db = loadDb();
     let syncCfg = loadSyncCfg();
     let homeCat = 'All';
-    let homeRange = 'All';
     let selectedBarDay = null;
     let txType = 'expense';
     let editingId = null;
@@ -1244,31 +1520,25 @@
 
     function loadDb() {
       try {
-        const raw = localStorage.getItem(DB_KEY);
-        if (raw) return JSON.parse(raw);
+        const raw = localStorage.getItem(DB_KEY) || localStorage.getItem('pulse_apple_vault_v1');
+        if (raw) {
+          const p = JSON.parse(raw);
+          const fresh = starterData();
+          return { ...fresh, ...p, budgets: { ...fresh.budgets, ...(p.budgets || {}) } };
+        }
       } catch {}
       const init = starterData();
       localStorage.setItem(DB_KEY, JSON.stringify(init));
       return init;
     }
 
-    function saveDb() {
-      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch {}
-    }
+    function saveDb() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch {} }
 
     function loadSyncCfg() {
-      try {
-        const raw = localStorage.getItem(SYNC_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch {}
+      try { const r = localStorage.getItem(SYNC_KEY); if (r) return JSON.parse(r); } catch {}
       return { macUrl: DEFAULT_MAC_URL, autoSync: true, lastHash: '' };
     }
-
-    function saveSyncCfg() {
-      try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch {}
-    }
-
-    const $ = id => document.getElementById(id);
+    function saveSyncCfg() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch {} }
 
     function money(v) {
       const sym = (db.profile && db.profile.currency) || '₹';
@@ -1283,8 +1553,14 @@
       return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    function groupLabel(value) {
-      const d = new Date(value);
+    function dayKey(val) {
+      const d = new Date(val);
+      if (Number.isNaN(d.getTime())) return '';
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function groupLabel(val) {
+      const d = new Date(val);
       if (Number.isNaN(d.getTime())) return 'EARLIER';
       const t = new Date(); t.setHours(0, 0, 0, 0);
       const y = new Date(t); y.setDate(y.getDate() - 1);
@@ -1293,34 +1569,38 @@
       return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
     }
 
+    function timeBucket(val) {
+      const h = new Date(val).getHours();
+      if (h >= 5 && h < 12) return 'Morning';
+      if (h >= 12 && h < 17) return 'Afternoon';
+      if (h >= 17 && h < 22) return 'Evening';
+      return 'Night';
+    }
+
     function toast(msg) {
       const t = $('toast');
       t.textContent = msg;
       t.classList.add('show');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => t.classList.remove('show'), 2300);
+      clearTimeout(toast._tm);
+      toast._tm = setTimeout(() => t.classList.remove('show'), 2300);
     }
 
-    /* Native iOS UIAlertController */
-    function iosConfirm(title, message, okLabel = 'Confirm', destructive = true) {
+    function iosConfirm(title, msg, okLbl = 'Confirm', destructive = true) {
       haptic('medium');
       $('iosAlertTitle').textContent = title;
-      $('iosAlertMsg').textContent = message;
-      const okBtn = $('iosAlertOk');
-      okBtn.textContent = okLabel;
-      okBtn.className = destructive ? 'destructive' : '';
+      $('iosAlertMsg').textContent = msg;
+      const btn = $('iosAlertOk');
+      btn.textContent = okLbl;
+      btn.className = destructive ? 'destructive' : '';
       $('iosAlert').classList.add('open');
-      return new Promise(resolve => { alertResolver = resolve; });
+      return new Promise(r => { alertResolver = r; });
     }
-
-    function resolveIosAlert(result) {
+    function resolveIosAlert(val) {
       $('iosAlert').classList.remove('open');
-      if (alertResolver) { alertResolver(result); alertResolver = null; }
+      if (alertResolver) { alertResolver(val); alertResolver = null; }
     }
 
-    function norm(s) {
-      return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    }
+    function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
 
     function classify(merchant) {
       const k = norm(merchant);
@@ -1342,38 +1622,38 @@
       const sw = $('darkSwitch');
       if (sw) sw.classList.toggle('on', theme === 'dark');
       const meta = $('metaThemeColor');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#06070a' : '#f7f9fc');
-      try {
-        if (window.PulseNative && typeof window.PulseNative.setThemeLight === 'function') {
-          window.PulseNative.setThemeLight(theme !== 'dark');
-        }
-      } catch {}
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#050608' : '#f3f5f9');
+      try { if (window.PulseNative && window.PulseNative.setThemeLight) window.PulseNative.setThemeLight(theme !== 'dark'); } catch {}
     }
-
     function toggleTheme() {
       haptic('tick');
-      const cur = document.documentElement.getAttribute('data-theme') || 'light';
-      applyTheme(cur === 'light' ? 'dark' : 'light');
+      applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
     }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
 
-    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+    window.addEventListener('scroll', () => $('navBar').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
-    /* Sliding iOS Segmented Thumb */
-    function moveSegThumb(segId, thumbId, pad = 3) {
-      const seg = $(segId);
-      const thumb = $(thumbId);
+    function moveSegThumb(segId, thumbId) {
+      const seg = $(segId), thumb = $(thumbId);
       if (!seg || !thumb) return;
-      const active = seg.querySelector('button.active');
-      if (!active) return;
-      thumb.style.width = `${active.offsetWidth}px`;
-      thumb.style.transform = `translateX(${active.offsetLeft - pad}px)`;
+      const act = seg.querySelector('button.active');
+      if (!act) return;
+      thumb.style.width = `${act.offsetWidth}px`;
+      thumb.style.transform = `translateX(${act.offsetLeft - 4}px)`;
     }
 
-    window.addEventListener('scroll', () => {
-      $('appHeader').classList.toggle('scrolled', window.scrollY > 12);
-    }, { passive: true });
+    function switchTab(name) {
+      haptic('tick');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+      const map = { home: ['viewHome', 'dockHome'], ai: ['viewAi', 'dockAi'], radar: ['viewRadar', 'dockRadar'], vault: ['viewVault', 'dockVault'] };
+      const [vId, dId] = map[name] || map.home;
+      $(vId).classList.add('active');
+      $(dId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (name === 'ai' && !$('aiStream').innerHTML.trim()) initAiWelcome();
+    }
 
-    /* Stacked iOS Sheet Modals */
     function openSheet(id) {
       haptic('light');
       if (id === 'accountModal') {
@@ -1384,67 +1664,382 @@
       }
       if (id === 'syncModal') {
         $('macUrlInput').value = syncCfg.macUrl || DEFAULT_MAC_URL;
-        $('autoSyncSwitch').classList.toggle('on', !!syncCfg.autoSync);
         const usingOta = window.PulseNative && window.PulseNative.isUsingOta && window.PulseNative.isUsingOta();
         $('revertOtaBtn').style.display = usingOta ? 'block' : 'none';
       }
-      if (id === 'insightsSheet') renderSearch();
       $(id).classList.add('open');
       document.body.classList.add('sheet-open');
       if (!openSheetStack.includes(id)) openSheetStack.push(id);
       if (id === 'addModal') {
-        requestAnimationFrame(() => moveSegThumb('txTypeSeg', 'txTypeThumb', 4));
+        requestAnimationFrame(() => moveSegThumb('txTypeSeg', 'txTypeThumb'));
         setTimeout(() => $('txAmt').focus(), 250);
       }
     }
-
-    function swapSheet(fromId, toId) {
-      closeSheet(fromId);
-      setTimeout(() => openSheet(toId), 160);
-    }
-
     function closeSheet(id) {
       $(id).classList.remove('open');
       openSheetStack = openSheetStack.filter(s => s !== id);
-      if (openSheetStack.length === 0) document.body.classList.remove('sheet-open');
+      if (!openSheetStack.length) document.body.classList.remove('sheet-open');
     }
-
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeSheet(id); }
-
     document.addEventListener('backbutton', e => {
       if ($('iosAlert').classList.contains('open')) { resolveIosAlert(false); e.preventDefault(); return; }
       if (openSheetStack.length) { closeSheet(openSheetStack[openSheetStack.length - 1]); e.preventDefault(); }
     });
 
-    /* Filters */
-    function setFilterCat(cat, btn) {
+    /* Deep Analytics Computation (On-Device Mirror of AnalyticsService) */
+    function computeDeep() {
+      const now = new Date();
+      const todayK = dayKey(now);
+      const weekAgo = now.getTime() - 7 * 86400000;
+      const twoWeeksAgo = now.getTime() - 14 * 86400000;
+      const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+      let inflow = 0, outflow = 0, todaySpend = 0, weekSpend = 0, prevWeekSpend = 0, monthSpend = 0;
+      const categories = {}, merchants = {}, modes = {};
+      const timeOfDay = { Morning: { count: 0, amount: 0 }, Afternoon: { count: 0, amount: 0 }, Evening: { count: 0, amount: 0 }, Night: { count: 0, amount: 0 } };
+
+      db.txs.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        const d = new Date(t.date);
+        const ts = d.getTime();
+        const cat = t.category || 'Transfer';
+        const merch = (t.merchant || 'Entry').trim();
+        const mode = t.mode || 'UPI';
+
+        if (amt > 0) { inflow += amt; return; }
+        const abs = Math.abs(amt);
+        outflow += abs;
+        if (dayKey(d) === todayK) todaySpend += abs;
+        if (ts >= monthStart) monthSpend += abs;
+        if (ts >= weekAgo) weekSpend += abs;
+        else if (ts >= twoWeeksAgo) prevWeekSpend += abs;
+
+        if (!categories[cat]) categories[cat] = { category: cat, amount: 0, count: 0, budget: (db.budgets && db.budgets[cat]) || 0 };
+        categories[cat].amount += abs;
+        categories[cat].count += 1;
+
+        const mk = merch.toLowerCase();
+        if (!merchants[mk]) merchants[mk] = { merchant: merch, category: cat, total: 0, count: 0, primaryMode: mode };
+        merchants[mk].total += abs;
+        merchants[mk].count += 1;
+
+        if (!modes[mode]) modes[mode] = { mode, amount: 0, count: 0 };
+        modes[mode].amount += abs;
+        modes[mode].count += 1;
+
+        const tb = timeBucket(d);
+        timeOfDay[tb].amount += abs;
+        timeOfDay[tb].count += 1;
+      });
+
+      const opening = Number(db.profile && db.profile.openingBalance) || 0;
+      const left = opening + inflow - outflow;
+      const savingsRate = inflow > 0 ? Math.max(0, Math.round(((inflow - outflow) / inflow) * 100)) : 0;
+      const weekDeltaPct = prevWeekSpend > 0 ? Math.round(((weekSpend - prevWeekSpend) / prevWeekSpend) * 100) : 0;
+
+      const catList = Object.values(categories).map(c => ({
+        ...c,
+        avgTicket: Math.round(c.amount / Math.max(1, c.count)),
+        sharePercent: outflow > 0 ? Math.round((c.amount / outflow) * 100) : 0,
+        budgetUsedPercent: c.budget > 0 ? Math.round((c.amount / c.budget) * 100) : 0
+      })).sort((a, b) => b.amount - a.amount);
+
+      const merchList = Object.values(merchants).map(m => ({ ...m, avgTicket: Math.round(m.total / Math.max(1, m.count)) })).sort((a, b) => b.total - a.total);
+      const modeList = Object.values(modes).map(m => ({ ...m, percent: outflow > 0 ? Math.round((m.amount / outflow) * 100) : 0 })).sort((a, b) => b.amount - a.amount);
+
+      return { inflow, outflow, left, todaySpend, weekSpend, prevWeekSpend, weekDeltaPct, monthSpend, savingsRate, catList, merchList, modeList, timeOfDay };
+    }
+
+    /* 1-Click Drilldowns */
+    function openDrilldown(kind, param = null) {
+      const deep = computeDeep();
+      let title = 'Details';
+      let html = '';
+
+      if (kind === 'today') {
+        title = 'Spent Today';
+        const list = db.txs.filter(t => dayKey(t.date) === dayKey(new Date()) && t.amount < 0);
+        html = `<div class="obsidian-card"><div style="font-size:28px;font-weight:850;">${money(deep.todaySpend)}</div><div style="font-size:12px;color:var(--ink-2);margin-top:4px;">${list.length} expense${list.length === 1 ? '' : 's'} today</div></div>${buildTxCards(list)}`;
+      } else if (kind === 'week') {
+        title = '7-Day Spending Pace';
+        const list = db.txs.filter(t => new Date(t.date).getTime() >= Date.now() - 7 * 86400000 && t.amount < 0);
+        const dir = deep.weekDeltaPct >= 0 ? `+${deep.weekDeltaPct}% vs prev week` : `${deep.weekDeltaPct}% lower than prev week`;
+        html = `<div class="obsidian-card"><div style="font-size:28px;font-weight:850;">${money(deep.weekSpend)}</div><div style="font-size:12px;color:var(--gold);margin-top:4px;">${dir}</div></div>${buildTxCards(list)}`;
+      } else if (kind === 'topCat' || kind === 'category') {
+        const target = param || (deep.catList[0] && deep.catList[0].category) || 'Food';
+        const info = deep.catList.find(c => c.category === target) || { category: target, amount: 0, count: 0, avgTicket: 0, sharePercent: 0, budget: 0, budgetUsedPercent: 0 };
+        const list = db.txs.filter(t => t.category === target);
+        title = `${ICONS[target] || '💳'} ${target}`;
+        html = `
+          <div class="obsidian-card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <div style="font-size:30px;font-weight:850;">${money(info.amount)}</div>
+              <span style="font-size:12px;color:var(--gold);font-weight:750;">${info.sharePercent}% of spend</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink-2);margin-top:6px;">${info.count} transactions · Avg ${money(info.avgTicket)}</div>
+            ${info.budget > 0 ? `<div class="progress-track" style="margin-top:12px;"><div class="progress-fill ${info.budgetUsedPercent > 90 ? 'warn' : ''}" style="width:${Math.min(100, info.budgetUsedPercent)}%"></div></div><div style="font-size:11px;color:var(--ink-2);margin-top:6px;">${info.budgetUsedPercent}% of ${money(info.budget)} monthly budget</div>` : ''}
+          </div>
+          ${buildTxCards(list)}
+        `;
+      } else if (kind === 'budgets') {
+        title = 'Monthly Category Budgets';
+        html = `<div class="tx-card">${CATEGORIES.filter(c => c !== 'Salary' && c !== 'Transfer').map(c => {
+          const spent = (deep.catList.find(x => x.category === c) || { amount: 0 }).amount;
+          const lim = (db.budgets && db.budgets[c]) || 0;
+          const pct = lim > 0 ? Math.round((spent / lim) * 100) : 0;
+          return `<div class="setting-row"><div><h4>${ICONS[c]} ${c}</h4><p>${money(spent)} spent ${lim > 0 ? `/ ${money(lim)} (${pct}%)` : '(no limit)'}</p></div><button class="mini-btn tap" onclick="editBudgetPrompt('${c}', ${lim})">Set</button></div>`;
+        }).join('')}</div>`;
+      } else if (kind === 'modes') {
+        title = 'Payment Channels';
+        html = `<div class="obsidian-card">${deep.modeList.map(m => `<div class="progress-row" onclick="openDrilldown('modeFilter','${escapeHtml(m.mode)}')"><div class="progress-top"><span>${escapeHtml(m.mode)} (${m.count})</span><span>${money(m.amount)} · ${m.percent}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${m.percent}%"></div></div></div>`).join('') || '<p style="color:var(--ink-2);font-size:13px;">No expenses yet.</p>'}</div>`;
+      } else if (kind === 'modeFilter') {
+        title = `${param} Transactions`;
+        const list = db.txs.filter(t => (t.mode || 'UPI') === param);
+        html = buildTxCards(list);
+      } else if (kind === 'time') {
+        title = 'When You Spend';
+        const totalOut = Math.max(1, deep.outflow);
+        html = `<div class="obsidian-card">${Object.entries(deep.timeOfDay).map(([slot, v]) => {
+          const pct = Math.round((v.amount / totalOut) * 100);
+          return `<div class="progress-row"><div class="progress-top"><span>${slot} (${v.count})</span><span>${money(v.amount)} · ${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+        }).join('')}</div>`;
+      } else if (kind === 'merchants') {
+        title = 'Top Merchants';
+        html = `<div class="tx-card">${deep.merchList.map(m => `<div class="tx-row" onclick="openDrilldown('merchantFilter','${escapeHtml(m.merchant)}')"><div class="tx-avatar ${escapeHtml(m.category)}">${initials(m.merchant)}</div><div class="tx-main"><div class="tx-name">${escapeHtml(m.merchant)}</div><div class="tx-sub">${m.count} visits · Avg ${money(m.avgTicket)} · ${escapeHtml(m.primaryMode)}</div></div><div class="tx-right"><div class="tx-amt">${money(m.total)}</div></div></div>`).join('')}</div>`;
+      } else if (kind === 'merchantFilter') {
+        title = param;
+        const list = db.txs.filter(t => t.merchant === param);
+        html = buildTxCards(list);
+      } else if (kind === 'day') {
+        const list = db.txs.filter(t => dayKey(t.date) === param);
+        const label = new Date(param + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        title = label;
+        html = buildTxCards(list);
+      }
+
+      $('drillTitle').textContent = title;
+      $('drillBody').innerHTML = html;
+      openSheet('drillModal');
+    }
+
+    function editBudgetPrompt(cat, cur) {
+      const val = prompt(`Monthly budget for ${cat} (${db.profile.currency}):`, String(cur || 5000));
+      if (val === null) return;
+      const num = Math.round(Number(val));
+      if (!Number.isFinite(num) || num < 0) return toast('Enter a valid number');
+      if (!db.budgets) db.budgets = {};
+      db.budgets[cat] = num;
+      saveDb();
+      renderAll();
+      openDrilldown('budgets');
+      toast(`${cat} budget set to ${money(num)}`);
+    }
+
+    /* =====================================================================
+       CLAUDE-STYLE AI COMMAND & VOICE ENGINE (OFFLINE + MAC SYNC)
+       ===================================================================== */
+    function initAiWelcome() {
+      const deep = computeDeep();
+      const top = deep.catList[0];
+      const msg = `Hi ${db.profile.name.split(' ')[0]} — you have ${money(deep.left)} left (${deep.savingsRate}% retained).${top ? ` Top spend is ${top.category} at ${money(top.amount)}.` : ''} Speak or type any command or question below.`;
+      $('aiStream').innerHTML = `<div class="msg ai">${msg}</div>`;
+    }
+
+    function handleAiSubmit(e) {
+      e.preventDefault();
+      const q = $('aiInput').value.trim();
+      if (!q) return;
+      $('aiInput').value = '';
+      runAiPrompt(q);
+    }
+
+    async function runAiPrompt(text) {
+      haptic('light');
+      const stream = $('aiStream');
+      if (!stream.innerHTML.trim()) initAiWelcome();
+      stream.innerHTML += `<div class="msg me">${escapeHtml(text)}</div>`;
+      stream.scrollTop = stream.scrollHeight;
+
+      const res = executeLocalAiCommand(text);
+      if (res.mutated) {
+        saveDb();
+        renderAll();
+        haptic('success');
+      }
+
+      const cardHtml = res.card ? `
+        <div class="msg-card">
+          <div class="msg-card-title">${escapeHtml(res.card.title)}</div>
+          ${res.card.rows.map(r => `<div class="msg-card-row"><span>${escapeHtml(r.label)}</span><strong>${escapeHtml(r.value)}</strong></div>`).join('')}
+        </div>
+      ` : '';
+
+      setTimeout(() => {
+        stream.innerHTML += `<div class="msg ai">${escapeHtml(res.reply)}${cardHtml}</div>`;
+        stream.scrollTop = stream.scrollHeight;
+      }, 160);
+    }
+
+    function executeLocalAiCommand(raw) {
+      const text = String(raw || '').trim();
+      const lower = text.toLowerCase();
+      const deep = computeDeep();
+
+      // 1. Set Budget
+      const bMatch = lower.match(/(?:set|make|update|karo|rakh)\s+([a-z]+)\s+budget\s+(?:to|at|as)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i)
+        || lower.match(/([a-z]+)\s+(?:ka\s+)?budget\s+(?:set\s+)?(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
+      if (bMatch) {
+        const cat = CATEGORIES.find(c => c.toLowerCase() === bMatch[1].toLowerCase());
+        const lim = Math.round(Number(bMatch[2]));
+        if (cat && lim >= 0) {
+          db.budgets[cat] = lim;
+          return { mutated: true, reply: `Monthly budget for ${cat} updated to ${money(lim)}.`, card: { title: `${cat} Budget`, rows: [{ label: 'New Limit', value: money(lim) }] } };
+        }
+      }
+
+      // 2. Undo / Delete Last
+      if (/^(undo|delete last|remove last|last delete|cancel last)/i.test(lower)) {
+        if (!db.txs.length) return { mutated: false, reply: 'Your ledger is empty.' };
+        const [rem] = db.txs.splice(0, 1);
+        return { mutated: true, reply: `Removed "${rem.merchant}" (${money(rem.amount)}).`, card: { title: 'Undone', rows: [{ label: rem.merchant, value: money(rem.amount) }] } };
+      }
+
+      // 3. Auto-sort
+      if (/(auto[- ]?sort|auto[- ]?categor|tidy|clean)/i.test(lower)) {
+        let ch = 0;
+        db.txs.forEach(t => { if (!t.manual) { const p = classify(t.merchant).category; if (p !== t.category) { t.category = p; ch++; } } });
+        return { mutated: ch > 0, reply: ch ? `Auto-sorted ${ch} entries.` : 'All transactions are already sorted cleanly.' };
+      }
+
+      // 4. Learn rule
+      const lMatch = lower.match(/(?:put|move|set|mark)\s+(.+?)\s+(?:in|to|as|under)\s+([a-z]+)/i)
+        || lower.match(/(.+?)\s+ko\s+([a-z]+)\s+(?:me|mein)/i);
+      if (lMatch) {
+        const cat = CATEGORIES.find(c => c.toLowerCase() === lMatch[2].toLowerCase());
+        const m = lMatch[1].trim();
+        if (cat && m) {
+          const k = norm(m);
+          const ex = db.learned.find(r => r.key === k);
+          if (ex) ex.category = cat; else db.learned.push({ key: k, category: cat });
+          let up = 0;
+          db.txs.forEach(t => { if (norm(t.merchant).includes(k)) { t.category = cat; t.manual = true; up++; } });
+          return { mutated: true, reply: `Learned! "${m}" → ${cat}${up ? ` (${up} updated)` : ''}.` };
+        }
+      }
+
+      // 5. Add Transaction (English + Hinglish)
+      const isAdd = /\b(add|spent|spend|paid|pay|bought|log|record|received|earned|got|kharch|diya|diye|mila|aaya)\b/i.test(lower);
+      const amtM = text.match(/(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
+      if (isAdd && amtM && !/\b(above|over|under|more than|less than)\b/i.test(lower)) {
+        const amt = Number(amtM[1]);
+        if (amt > 0) {
+          const isInc = /\b(salary|received|earned|got|income|credit|refund|bonus|mila|aaya)\b/i.test(lower);
+          const modeM = lower.match(/\b(upi|card|cash|bank)\b/i);
+          const mode = modeM ? (modeM[1].toLowerCase() === 'upi' ? 'UPI' : modeM[1].toLowerCase() === 'bank' ? 'Bank transfer' : modeM[1][0].toUpperCase() + modeM[1].slice(1)) : 'UPI';
+          let merchant = text.replace(amtM[0], ' ').replace(/\b(add|spent|spend|paid|pay|bought|log|record|received|earned|got|kharch|kiya|kiye|diya|diye|mila|aaya|maine|mein|on|at|for|to|via|from|by|pe|par|se|rs|inr|₹|upi|card|cash|bank|yesterday|today|aaj|kal)\b/gi, ' ').replace(/\s+/g, ' ').trim() || (isInc ? 'Income' : 'Quick Entry');
+          const pred = classify(merchant);
+          const explicit = CATEGORIES.find(c => new RegExp(`\\b${c}\\b`, 'i').test(lower));
+          const cat = isInc ? 'Salary' : (explicit || pred.category);
+          const signed = cat === 'Salary' || isInc ? Math.abs(amt) : -Math.abs(amt);
+          const d = new Date(); if (/\b(yesterday|kal)\b/i.test(lower)) d.setDate(d.getDate() - 1);
+          db.txs.unshift({ id: Date.now(), merchant, category: cat, amount: signed, mode, location: 'AI Command', date: d.toISOString(), manual: Boolean(explicit) });
+          return {
+            mutated: true,
+            reply: `Recorded ${money(amt)} for ${merchant} under ${cat} (${mode}).`,
+            card: { title: `${ICONS[cat] || '💳'} ${merchant}`, rows: [{ label: 'Amount', value: `${signed > 0 ? '+' : '−'}${money(amt)}` }, { label: 'Category', value: cat }, { label: 'Mode', value: mode }] }
+          };
+        }
+      }
+
+      // 6. Queries
+      const qCat = CATEGORIES.find(c => lower.includes(c.toLowerCase()));
+      if (qCat) {
+        const info = deep.catList.find(c => c.category === qCat);
+        if (!info) return { mutated: false, reply: `No ${qCat} transactions recorded yet.` };
+        return {
+          mutated: false,
+          reply: `${qCat} total is ${money(info.amount)} across ${info.count} transactions (${info.sharePercent}% of spend).`,
+          card: { title: `${ICONS[qCat]} ${qCat} Dossier`, rows: [{ label: 'Total', value: money(info.amount) }, { label: 'Count', value: `${info.count}` }, { label: 'Avg Ticket', value: money(info.avgTicket) }, ...(info.budget > 0 ? [{ label: 'Budget', value: `${info.budgetUsedPercent}% of ${money(info.budget)}` }] : [])] }
+        };
+      }
+
+      const qMode = ['upi', 'card', 'bank', 'cash'].find(m => lower.includes(m));
+      if (qMode) {
+        const mInfo = deep.modeList.find(m => m.mode.toLowerCase().includes(qMode));
+        if (!mInfo) return { mutated: false, reply: `No ${qMode.toUpperCase()} expenses recorded.` };
+        return { mutated: false, reply: `Spent ${money(mInfo.amount)} via ${mInfo.mode} (${mInfo.percent}% of spend).`, card: { title: `${mInfo.mode} Channel`, rows: [{ label: 'Total', value: money(mInfo.amount) }, { label: 'Share', value: `${mInfo.percent}%` }, { label: 'Count', value: `${mInfo.count}` }] } };
+      }
+
+      const qMerch = deep.merchList.find(m => lower.includes(m.merchant.toLowerCase()) || m.merchant.toLowerCase().split(/\s+/).some(w => w.length > 2 && lower.includes(w)));
+      if (qMerch) {
+        return { mutated: false, reply: `Paid ${qMerch.merchant} ${money(qMerch.total)} across ${qMerch.count} visits (avg ${money(qMerch.avgTicket)}).`, card: { title: qMerch.merchant, rows: [{ label: 'Lifetime', value: money(qMerch.total) }, { label: 'Visits', value: `${qMerch.count}` }, { label: 'Avg Ticket', value: money(qMerch.avgTicket) }, { label: 'Mode', value: qMerch.primaryMode }] } };
+      }
+
+      if (/\b(morning|afternoon|evening|night|time|kab|when)\b/i.test(lower)) {
+        const peak = Object.entries(deep.timeOfDay).sort((a, b) => b[1].amount - a[1].amount)[0];
+        return { mutated: false, reply: `Peak spending window is ${peak[0]} (${money(peak[1].amount)}).`, card: { title: 'Time of Day', rows: Object.entries(deep.timeOfDay).map(([s, v]) => ({ label: `${s} (${v.count})`, value: money(v.amount) })) } };
+      }
+
+      if (/\b(budget|limit|over)\b/i.test(lower)) {
+        const rows = deep.catList.filter(c => c.budget > 0).map(c => ({ label: `${c.category} (${c.budgetUsedPercent}%)`, value: `${money(c.amount)} / ${money(c.budget)}` }));
+        return { mutated: false, reply: rows.length ? 'Here is your live budget status:' : 'No budgets set yet.', card: { title: 'Budget Health', rows } };
+      }
+
+      if (/\b(today|aaj)\b/i.test(lower)) {
+        return { mutated: false, reply: `Spent today: ${money(deep.todaySpend)}. Left: ${money(deep.left)}.`, card: { title: 'Today', rows: [{ label: 'Today', value: money(deep.todaySpend) }, { label: 'Balance Left', value: money(deep.left) }] } };
+      }
+
+      const top = deep.catList[0];
+      const topM = deep.merchList[0];
+      return {
+        mutated: false,
+        reply: `Balance is ${money(deep.left)} (${deep.savingsRate}% retained).${top ? ` Top category: ${top.category} (${money(top.amount)}).` : ''}`,
+        card: {
+          title: 'Executive Snapshot',
+          rows: [
+            { label: 'Available Balance', value: money(deep.left) },
+            { label: 'Total Outflow', value: money(deep.outflow) },
+            { label: '7-Day Spend', value: money(deep.weekSpend) },
+            ...(top ? [{ label: 'Top Category', value: `${top.category} · ${money(top.amount)}` }] : []),
+            ...(topM ? [{ label: 'Top Merchant', value: `${topM.merchant} · ${money(topM.total)}` }] : [])
+          ]
+        }
+      };
+    }
+
+    function startVoiceCommand(btn) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        switchTab('ai');
+        setTimeout(() => $('aiInput').focus(), 200);
+        toast('Type your command below');
+        return;
+      }
+      haptic('medium');
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      btn.classList.add('listening');
+      toast('Listening… speak now');
+      rec.onresult = ev => {
+        btn.classList.remove('listening');
+        const transcript = ev.results[0][0].transcript;
+        switchTab('ai');
+        runAiPrompt(transcript);
+      };
+      rec.onerror = () => { btn.classList.remove('listening'); toast('Could not capture voice'); };
+      rec.onend = () => btn.classList.remove('listening');
+      rec.start();
+    }
+
+    /* Transaction CRUD & Dossier */
+    function setHomeCat(cat, btn) {
       haptic('tick');
       homeCat = cat;
-      document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#homeCatChips .chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
-      renderFeed();
+      renderHomeFeed();
     }
 
-    function setFilterRange(range, btn) {
-      haptic('tick');
-      homeRange = range;
-      document.querySelectorAll('#rangeSeg button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      moveSegThumb('rangeSeg', 'rangeThumb', 3);
-      renderFeed();
-    }
-
-    function inRange(dateIso, range) {
-      if (range === 'All') return true;
-      const t = new Date(dateIso).getTime();
-      const now = new Date();
-      if (range === 'Day') return t >= new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      if (range === 'Week') return t >= (Date.now() - 7 * 86400000);
-      if (range === 'Month') return t >= new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-      return true;
-    }
-
-    /* Add Transaction */
     function setTxType(type, btn) {
       haptic('tick');
       txType = type;
@@ -1452,7 +2047,7 @@
       seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       else seg.querySelectorAll('button')[type === 'expense' ? 0 : 1].classList.add('active');
-      moveSegThumb('txTypeSeg', 'txTypeThumb', 4);
+      moveSegThumb('txTypeSeg', 'txTypeThumb');
       if (type === 'income') $('txCat').value = 'Salary';
       else if ($('txCat').value === 'Salary') $('txCat').value = 'auto';
     }
@@ -1460,8 +2055,8 @@
     function previewAiCat(val) {
       const hint = $('aiPreviewHint');
       if (!val || val.trim().length < 2) { hint.style.display = 'none'; return; }
-      const res = classify(val);
-      hint.textContent = `✦ AI predicts: ${res.category} (${res.source})`;
+      const p = classify(val);
+      hint.textContent = `✦ AI predicts: ${ICONS[p.category] || '💳'} ${p.category} (${p.source})`;
       hint.style.display = 'block';
     }
 
@@ -1471,22 +2066,15 @@
       const merchant = $('txMerch').value.trim();
       const chosen = $('txCat').value;
       const mode = $('txMode').value;
+      const location = $('txLoc').value.trim() || 'On-Device';
       if (!merchant || !Number.isFinite(amt) || amt <= 0) return;
 
       const ai = classify(merchant);
       const category = chosen === 'auto' ? ai.category : chosen;
-      const isIncome = txType === 'income' || category === 'Salary';
-      const signed = isIncome ? Math.abs(amt) : -Math.abs(amt);
+      const isInc = txType === 'income' || category === 'Salary';
+      const signed = isInc ? Math.abs(amt) : -Math.abs(amt);
 
-      db.txs.unshift({
-        id: Date.now(),
-        merchant,
-        category,
-        amount: signed,
-        mode,
-        date: new Date().toISOString(),
-        manual: chosen !== 'auto'
-      });
+      db.txs.unshift({ id: Date.now(), merchant, category, amount: signed, mode, location, date: new Date().toISOString(), manual: chosen !== 'auto' });
       saveDb();
       haptic('success');
       e.target.reset();
@@ -1497,17 +2085,34 @@
       renderAll();
     }
 
-    /* Edit Category & Teach AI */
     function openEditTx(id) {
       haptic('light');
       const tx = db.txs.find(t => t.id === id);
       if (!tx) return;
       editingId = id;
       $('editTxTitle').textContent = tx.merchant;
+
+      const deep = computeDeep();
+      const mInfo = deep.merchList.find(m => m.merchant.toLowerCase() === tx.merchant.toLowerCase());
+      const d = new Date(tx.date);
+      const timeStr = d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+      $('dossierStats').innerHTML = `
+        <div class="obsidian-card" style="margin-bottom:0; padding:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+            <span style="color:var(--ink-2);">Amount &amp; Mode</span>
+            <strong>${tx.amount > 0 ? '+' : '−'}${money(tx.amount)} · ${escapeHtml(tx.mode || 'UPI')}</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+            <span style="color:var(--ink-2);">When &amp; Where</span>
+            <strong>${timeStr} · ${escapeHtml(tx.location || 'India')}</strong>
+          </div>
+          ${mInfo ? `<div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:var(--ink-2);">Lifetime at ${escapeHtml(tx.merchant)}</span><strong style="color:var(--gold);">${money(mInfo.total)} (${mInfo.count}x)</strong></div>` : ''}
+        </div>
+      `;
+
       $('editCatGrid').innerHTML = Object.entries(ICONS).map(([cat, ico]) => `
-        <button class="cat-option tap ${tx.category === cat ? 'selected' : ''}" onclick="applyTxCategory('${cat}')">
-          <span>${ico}</span>${cat}
-        </button>
+        <button class="cat-option tap ${tx.category === cat ? 'selected' : ''}" onclick="applyTxCategory('${cat}')"><span>${ico}</span>${cat}</button>
       `).join('');
       openSheet('editTxModal');
     }
@@ -1519,12 +2124,9 @@
       tx.manual = true;
       if (cat === 'Salary' && tx.amount < 0) tx.amount = Math.abs(tx.amount);
       if (cat !== 'Salary' && tx.amount > 0) tx.amount = -Math.abs(tx.amount);
-
       const k = norm(tx.merchant);
-      const existing = db.learned.find(r => r.key === k);
-      if (existing) existing.category = cat;
-      else db.learned.push({ key: k, category: cat });
-
+      const ex = db.learned.find(r => r.key === k);
+      if (ex) ex.category = cat; else db.learned.push({ key: k, category: cat });
       saveDb();
       haptic('success');
       closeSheet('editTxModal');
@@ -1533,66 +2135,57 @@
     }
 
     async function deleteEditingTx() {
-      const ok = await iosConfirm('Delete Transaction?', 'This entry will be permanently removed from your device.', 'Delete', true);
+      const ok = await iosConfirm('Delete Transaction?', 'Remove this transaction permanently?', 'Delete', true);
       if (!ok) return;
       db.txs = db.txs.filter(t => t.id !== editingId);
       saveDb();
       closeSheet('editTxModal');
-      toast('Transaction deleted');
+      toast('Deleted');
       renderAll();
+    }
+
+    function autoTidy() {
+      let ch = 0;
+      db.txs.forEach(t => { if (!t.manual) { const p = classify(t.merchant).category; if (p !== t.category) { t.category = p; ch++; } } });
+      saveDb();
+      haptic('success');
+      renderAll();
+      toast(ch ? `Auto-sorted ${ch} entries` : 'Already tidy');
     }
 
     /* Statement Import */
     function fillSampleImport() {
       $('importTextArea').value = 'Blinkit Grocery, 540\nUber Auto, 180\nPaid Rs 420 to Swiggy via UPI\nApollo Pharmacy, 620';
     }
-
     function runStatementImport() {
       const text = $('importTextArea').value.trim();
       if (!text) return;
-      const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
       let count = 0;
-
-      lines.forEach((line, idx) => {
-        let merchant = '';
-        let amt = 0;
-        const csvMatch = line.split(',');
-        if (csvMatch.length >= 2 && !isNaN(parseFloat(csvMatch[csvMatch.length - 1]))) {
-          amt = Math.abs(parseFloat(csvMatch[csvMatch.length - 1]));
-          merchant = csvMatch[0].trim();
+      text.split(/\n+/).map(l => l.trim()).filter(Boolean).forEach((line, idx) => {
+        let merchant = '', amt = 0;
+        const parts = line.split(',');
+        if (parts.length >= 2 && !isNaN(parseFloat(parts[parts.length - 1]))) {
+          amt = Math.abs(parseFloat(parts[parts.length - 1]));
+          merchant = parts[0].trim();
         } else {
-          const numMatch = line.match(/(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
-          if (numMatch) {
-            amt = Math.abs(parseFloat(numMatch[1]));
-            merchant = line.replace(numMatch[0], '').replace(/paid|to|via|upi|debited|for/gi, ' ').replace(/\s+/g, ' ').trim() || 'Imported Entry';
-          }
+          const m = line.match(/(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
+          if (m) { amt = Math.abs(parseFloat(m[1])); merchant = line.replace(m[0], '').replace(/paid|to|via|upi|debited|for/gi, ' ').replace(/\s+/g, ' ').trim() || 'Imported'; }
         }
         if (amt > 0 && merchant) {
           const cat = classify(merchant).category;
-          const signed = cat === 'Salary' ? amt : -amt;
-          db.txs.unshift({
-            id: Date.now() + idx,
-            merchant,
-            category: cat,
-            amount: signed,
-            mode: 'UPI',
-            date: new Date().toISOString(),
-            manual: false
-          });
+          db.txs.unshift({ id: Date.now() + idx, merchant, category: cat, amount: cat === 'Salary' ? amt : -amt, mode: 'UPI', location: 'Statement Import', date: new Date().toISOString(), manual: false });
           count++;
         }
       });
-
-      if (!count) { toast('No valid amounts found'); return; }
+      if (!count) return toast('No valid amounts found');
       saveDb();
       haptic('success');
       $('importTextArea').value = '';
       closeSheet('importModal');
-      toast(`Imported & sorted ${count} entries`);
+      toast(`Imported ${count} transactions`);
       renderAll();
     }
 
-    /* Account Setup */
     function saveAccountInfo(e) {
       e.preventDefault();
       db.profile = {
@@ -1608,79 +2201,23 @@
       renderAll();
     }
 
-    /* AI Companion */
-    function openCompanion() {
-      const m = computeMetrics();
-      const top = m.sortedCats[0];
-      const box = $('chatBox');
-      if (!box.innerHTML.trim()) {
-        const intro = top
-          ? `You have ${money(m.left)} available. Your top category is ${top[0]} (${money(top[1])}), and ${m.retained}% of income is retained.`
-          : `Record a few transactions and I'll track your spending rhythm automatically.`;
-        box.innerHTML = `<div class="bubble ai">${intro}</div>`;
-      }
-      openSheet('companionModal');
-    }
-
-    function sendChat() {
-      const q = $('chatInput').value.trim();
-      if (!q) return;
-      haptic('light');
-      const box = $('chatBox');
-      box.innerHTML += `<div class="bubble me">${escapeHtml(q)}</div>`;
-      $('chatInput').value = '';
-
-      const m = computeMetrics();
-      const ql = q.toLowerCase();
-      let reply = `You've spent ${money(m.monthSpent)} this month with ${money(m.left)} remaining. ${m.sortedCats[0] ? `Top spend: ${m.sortedCats[0][0]} (${money(m.sortedCats[0][1])}).` : ''}`;
-
-      const matchedCat = Object.keys(ICONS).find(c => ql.includes(c.toLowerCase()));
-      if (matchedCat) reply = `${matchedCat} spending is currently ${money(m.catTotals[matchedCat] || 0)}.`;
-      else if (ql.includes('save') || ql.includes('retain')) reply = `You are retaining ${m.retained}% of inflow (${money(m.inflow)} in vs ${money(m.outflow)} out).`;
-      else if (ql.includes('today')) reply = `Today's spending is ${money(m.todaySpent)}.`;
-
-      setTimeout(() => {
-        box.innerHTML += `<div class="bubble ai">${reply}</div>`;
-        box.scrollTop = box.scrollHeight;
-      }, 180);
-    }
-
-    function autoTidy() {
-      let changed = 0;
-      db.txs.forEach(t => {
-        if (!t.manual) {
-          const pred = classify(t.merchant).category;
-          if (pred !== t.category) { t.category = pred; changed++; }
-        }
-      });
-      saveDb();
-      haptic('success');
-      renderAll();
-      toast(changed ? `Auto-sorted ${changed} transactions` : 'Everything is already tidy');
-    }
-
-    /* =====================================================================
-       MACBOOK LIVE SYNC & GITHUB OTA ENGINE
-       ===================================================================== */
+    /* MacBook Live Sync & GitHub OTA */
     function toggleAutoSync() {
       haptic('tick');
       syncCfg.autoSync = !syncCfg.autoSync;
       $('autoSyncSwitch').classList.toggle('on', !!syncCfg.autoSync);
       saveSyncCfg();
-      toast(syncCfg.autoSync ? 'Auto-watch enabled' : 'Auto-watch paused');
+      toast(syncCfg.autoSync ? 'Auto-watch on' : 'Auto-watch paused');
     }
 
-    function setSyncIndicator(isLive) {
-      const dot = $('macLiveDot');
-      const meta = $('menuSyncMeta');
-      if (dot) dot.classList.toggle('on', isLive);
-      if (meta) meta.textContent = isLive ? `Live connected (${syncCfg.macUrl})` : 'Auto-sync edits, dark mode & backup';
+    function setSyncState(isLive) {
+      $('macSyncDot').classList.toggle('live', isLive);
+      $('macSyncTxt').textContent = isLive ? 'Mac Live' : 'Device';
     }
 
     async function checkMacBookUpdate(silent = true) {
       const base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
       if (!base) return false;
-
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 1400);
       try {
@@ -1688,171 +2225,109 @@
         clearTimeout(timer);
         if (!res.ok) throw new Error('Offline');
         const info = await res.json();
-        setSyncIndicator(true);
-
-        if (!syncCfg.lastHash) {
-          syncCfg.lastHash = info.hash;
-          saveSyncCfg();
-          if (!silent) toast('Connected to MacBook · Up to date');
-          return true;
-        }
-
+        setSyncState(true);
+        if (!syncCfg.lastHash) { syncCfg.lastHash = info.hash; saveSyncCfg(); if (!silent) toast('MacBook connected'); return true; }
         if (info.hash && info.hash !== syncCfg.lastHash) {
           const htmlRes = await fetch(`${base}/app.html?t=${Date.now()}`, { cache: 'no-store' });
           const html = await htmlRes.text();
           if (html && html.includes('PULSE') && html.length > 5000) {
             syncCfg.lastHash = info.hash;
             saveSyncCfg();
-            applyLiveBundle(html, 'Updated from MacBook!');
+            applyLiveBundle(html, 'Updated live from MacBook!');
           }
-        } else if (!silent) {
-          toast('MacBook connected · Already up to date');
-        }
+        } else if (!silent) toast('MacBook connected · Up to date');
         return true;
       } catch {
         clearTimeout(timer);
-        setSyncIndicator(false);
-        if (!silent) toast('MacBook server not reachable on Wi-Fi');
+        setSyncState(false);
+        if (!silent) toast('MacBook not reachable on Wi-Fi');
         return false;
       }
     }
 
     async function syncFromGithub() {
       haptic('light');
-      toast('Checking GitHub for updates…');
+      toast('Pulling latest from GitHub…');
       try {
         const res = await fetch(`${GITHUB_RAW_APP}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Failed');
         const html = await res.text();
-        if (html && html.includes('PULSE') && html.length > 5000) {
-          applyLiveBundle(html, 'Updated from GitHub!');
-        } else toast('Invalid remote bundle');
-      } catch {
-        toast('Could not reach GitHub');
-      }
+        if (res.ok && html.includes('PULSE') && html.length > 5000) applyLiveBundle(html, 'Updated from GitHub!');
+        else toast('Invalid bundle');
+      } catch { toast('GitHub unreachable'); }
     }
 
     function applyLiveBundle(html, msg) {
       haptic('success');
       toast(msg);
-      if (window.PulseNative && typeof window.PulseNative.applyOtaHtml === 'function') {
-        setTimeout(() => window.PulseNative.applyOtaHtml(html), 420);
-      } else {
-        setTimeout(() => location.reload(), 420);
-      }
+      if (window.PulseNative && window.PulseNative.applyOtaHtml) setTimeout(() => window.PulseNative.applyOtaHtml(html), 420);
+      else setTimeout(() => location.reload(), 420);
     }
 
     function revertOta() {
-      if (window.PulseNative && typeof window.PulseNative.resetOta === 'function') {
-        syncCfg.lastHash = '';
-        saveSyncCfg();
-        window.PulseNative.resetOta();
-      }
+      if (window.PulseNative && window.PulseNative.resetOta) { syncCfg.lastHash = ''; saveSyncCfg(); window.PulseNative.resetOta(); }
     }
 
     function saveAndSyncMac() {
-      haptic('light');
-      const val = ($('macUrlInput').value || '').trim().replace(/\/+$/, '');
-      syncCfg.macUrl = val || DEFAULT_MAC_URL;
+      syncCfg.macUrl = ($('macUrlInput').value || '').trim().replace(/\/+$/, '') || DEFAULT_MAC_URL;
       syncCfg.lastHash = '';
       saveSyncCfg();
       closeSheet('syncModal');
       checkMacBookUpdate(false);
     }
 
-    async function syncLedgerWithMac() {
+    async function syncWithMacServer(silent = false) {
       const base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
       try {
         const res = await fetch(`${base}/api/transactions`);
         const data = await res.json();
-        if (data && data.success && Array.isArray(data.data)) {
-          const existingKeys = new Set(db.txs.map(t => `${t.merchant}|${Math.abs(t.amount)}`));
+        if (data && data.success && Array.isArray(data.transactions || data.data)) {
+          const rows = data.transactions || data.data;
+          const keys = new Set(db.txs.map(t => `${t.merchant}|${Math.abs(t.amount)}`));
           let added = 0;
-          data.data.forEach(row => {
-            const amt = row.type === 'income' ? Math.abs(row.amount) : -Math.abs(row.amount);
-            const k = `${row.merchant}|${Math.abs(amt)}`;
-            if (!existingKeys.has(k)) {
-              db.txs.unshift({
-                id: Date.now() + added,
-                merchant: row.merchant,
-                category: row.category || 'Transfer',
-                amount: amt,
-                mode: row.payment_mode || 'UPI',
-                date: row.tx_date || new Date().toISOString(),
-                manual: true
-              });
+          rows.forEach(r => {
+            const amt = Number(r.amount) || 0;
+            const m = r.merchant || r.title || 'Entry';
+            if (!keys.has(`${m}|${Math.abs(amt)}`)) {
+              db.txs.unshift({ id: Date.now() + added, merchant: m, category: r.category || 'Transfer', amount: amt, mode: r.payment_type || 'UPI', location: r.location || 'Mac Sync', date: r.date || new Date().toISOString(), manual: true });
               added++;
             }
           });
           saveDb();
           renderAll();
-          haptic('success');
-          toast(added ? `Synced ${added} transactions` : 'Ledger already in sync');
+          if (!silent) { haptic('success'); toast(added ? `Synced ${added} entries from MacBook` : 'Already in sync'); }
         }
-      } catch {
-        toast('MacBook server not reachable');
-      }
+      } catch { if (!silent) toast('MacBook server not reachable'); }
     }
 
-    /* Metrics & Rendering */
-    function computeMetrics() {
-      const now = new Date();
-      const startDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const monthAgo = Date.now() - 30 * 86400000;
-
-      let inflow = 0, outflow = 0, todaySpent = 0, monthSpent = 0;
-      const catTotals = {};
-
-      db.txs.forEach(t => {
-        const amt = Number(t.amount) || 0;
-        const time = new Date(t.date).getTime();
-        if (amt > 0) inflow += amt;
-        else {
-          const abs = Math.abs(amt);
-          outflow += abs;
-          catTotals[t.category] = (catTotals[t.category] || 0) + abs;
-          if (time >= startDay) todaySpent += abs;
-          if (time >= monthAgo) monthSpent += abs;
-        }
-      });
-
-      const opening = Number(db.profile && db.profile.openingBalance) || 0;
-      const left = opening + inflow - outflow;
-      const retained = inflow > 0 ? Math.max(0, Math.round(((inflow - outflow) / inflow) * 100)) : 0;
-      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-      return { inflow, outflow, todaySpent, monthSpent, left, retained, catTotals, sortedCats };
-    }
-
-    function buildTxRowsHtml(list) {
-      if (!list.length) return '<div class="empty">No charges in this view</div>';
+    /* Rendering */
+    function buildTxCards(list) {
+      if (!list.length) return '<div class="obsidian-card" style="text-align:center;color:var(--ink-2);font-size:12.5px;">No transactions in this view</div>';
       const groups = new Map();
       list.forEach(t => {
-        const lbl = groupLabel(t.date);
-        if (!groups.has(lbl)) groups.set(lbl, []);
-        groups.get(lbl).push(t);
+        const l = groupLabel(t.date);
+        if (!groups.has(l)) groups.set(l, []);
+        groups.get(l).push(t);
       });
       return [...groups.entries()].map(([lbl, items]) => {
-        const total = items.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const net = items.reduce((s, t) => s + Number(t.amount), 0);
         return `
-          <div class="group">
-            <div class="group-head">
-              <span class="group-title">${escapeHtml(lbl)}</span>
-              <span class="group-total">${total < 0 ? '−' : '+'}${money(total)}</span>
-            </div>
+          <div class="group-head"><span>${escapeHtml(lbl)}</span><span>${net < 0 ? '−' : '+'}${money(net)}</span></div>
+          <div class="tx-card">
             ${items.map(t => {
-              const credit = Number(t.amount) > 0;
+              const inc = Number(t.amount) > 0;
               const cat = t.category || 'Transfer';
-              const d = new Date(t.date);
-              const time = Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-              const tag = !t.manual ? `<span class="ai-dot">✦ AI</span>` : '';
+              const time = new Date(t.date).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
               return `
-                <div class="tx" onclick="openEditTx(${t.id})">
-                  <div class="avatar ${escapeHtml(cat)}">${initials(t.merchant || cat)}</div>
+                <div class="tx-row" onclick="openEditTx(${t.id})">
+                  <div class="tx-avatar ${escapeHtml(cat)}">${initials(t.merchant)}</div>
                   <div class="tx-main">
-                    <div class="tx-title">${escapeHtml(t.merchant || cat)}</div>
-                    <div class="tx-sub">${time ? escapeHtml(time) + ' · ' : ''}${escapeHtml(cat)} ${tag}</div>
+                    <div class="tx-name">${escapeHtml(t.merchant)}</div>
+                    <div class="tx-sub">${time} · ${escapeHtml(cat)}${t.location ? ' · ' + escapeHtml(t.location) : ''}</div>
                   </div>
-                  <div class="tx-amt ${credit ? 'in' : ''}">${credit ? '+' : '−'}${money(t.amount)}</div>
+                  <div class="tx-right">
+                    <div class="tx-amt ${inc ? 'in' : ''}">${inc ? '+' : '−'}${money(t.amount)}</div>
+                    <div class="tx-mode">${escapeHtml(t.mode || 'UPI')}</div>
+                  </div>
                 </div>
               `;
             }).join('')}
@@ -1861,173 +2336,134 @@
       }).join('');
     }
 
-    function renderFeed() {
-      const list = db.txs.filter(t => (homeCat === 'All' || t.category === homeCat) && inRange(t.date, homeRange));
-      $('transactionsListFeed').innerHTML = buildTxRowsHtml(list);
-    }
-
-    function renderSearch() {
-      const q = ($('searchInput').value || '').toLowerCase().trim();
-      const box = $('searchResultsBox');
-      if (!q) { box.innerHTML = ''; return; }
-      const list = db.txs.filter(t => t.merchant.toLowerCase().includes(q) || t.category.toLowerCase().includes(q));
-      box.innerHTML = buildTxRowsHtml(list);
-    }
-
-    function selectChartBar(dateKey) {
-      haptic('tick');
-      selectedBarDay = selectedBarDay === dateKey ? null : dateKey;
-      renderChart();
+    function renderHomeFeed() {
+      const list = db.txs.filter(t => homeCat === 'All' || t.category === homeCat);
+      $('homeFeed').innerHTML = buildTxCards(list);
     }
 
     function renderChart() {
       const buckets = [];
       for (let i = 13; i >= 0; i--) {
-        const d = new Date();
-        d.setHours(0, 0, 0, 0);
-        d.setDate(d.getDate() - i);
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+        const k = dayKey(d);
         let total = 0;
-        db.txs.forEach(t => {
-          if (Number(t.amount) < 0) {
-            const td = new Date(t.date);
-            const tKey = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
-            if (tKey === key) total += Math.abs(t.amount);
-          }
-        });
-        buckets.push({ key, date: d, total });
+        db.txs.forEach(t => { if (Number(t.amount) < 0 && dayKey(t.date) === k) total += Math.abs(t.amount); });
+        buckets.push({ key: k, date: d, total });
       }
-
       const max = Math.max(1, ...buckets.map(b => b.total));
       const activeKey = selectedBarDay || buckets[buckets.length - 1].key;
       $('chartStart').textContent = buckets[0].date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }).toUpperCase();
-
       $('chart').innerHTML = buckets.map(b => {
         const hot = b.key === activeKey;
-        const h = b.total > 0 ? Math.max(10, Math.round((b.total / max) * 100)) : 4;
-        return `
-          <div class="bar-wrap" onclick="selectChartBar('${b.key}')">
-            <div class="bar ${hot ? 'hot' : ''}" style="height:${h}%"></div>
-            ${hot && b.total > 0 ? `<span class="bar-tip" style="bottom:${h}%">${money(b.total)}</span>` : ''}
-          </div>
-        `;
+        const h = b.total > 0 ? Math.max(10, Math.round((b.total / max) * 100)) : 5;
+        return `<div class="bar-wrap" onclick="haptic('tick'); selectedBarDay='${b.key}'; renderChart(); openDrilldown('day','${b.key}')"><div class="bar ${b.total > 0 ? 'has-spend' : ''} ${hot ? 'hot' : ''}" style="height:${h}%"></div>${hot && b.total > 0 ? `<span class="bar-tip" style="bottom:${h}%">${money(b.total)}</span>` : ''}</div>`;
       }).join('');
+    }
+
+    function renderRadarSearch() {
+      const q = ($('radarSearch').value || '').toLowerCase().trim();
+      if (!q) { $('radarSearchResults').innerHTML = ''; return; }
+      const list = db.txs.filter(t => t.merchant.toLowerCase().includes(q) || t.category.toLowerCase().includes(q) || (t.mode || '').toLowerCase().includes(q) || (t.location || '').toLowerCase().includes(q));
+      $('radarSearchResults').innerHTML = buildTxCards(list);
     }
 
     function renderAll() {
       const now = new Date();
-      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-      $('dayLabel').textContent = `SPENT · DAY ${now.getDate()} OF ${daysInMonth}`;
+      $('dayLabel').textContent = `SPENT · DAY ${now.getDate()} OF ${new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()}`;
+      const deep = computeDeep();
 
-      const m = computeMetrics();
-      $('statToday').textContent = money(m.todaySpent);
-      $('statMonth').textContent = money(m.monthSpent);
-      $('statLeft').textContent = money(m.left);
-      $('pulseTotal').textContent = money(m.monthSpent);
-      $('retainedBadge').textContent = `${m.retained}% retained`;
-      $('menuAccMeta').textContent = `${db.profile.bank} · ${db.profile.currency}`;
+      $('cardBankName').textContent = `${(db.profile.bank || 'HDFC BANK').toUpperCase()} · METAL`;
+      $('balanceDisplay').textContent = money(deep.left);
+      $('retainedPill').textContent = `✦ ${deep.savingsRate}% retained`;
+      $('inflowDisplay').textContent = `+${money(deep.inflow)}`;
+      $('outflowDisplay').textContent = `−${money(deep.outflow)}`;
+      $('safePaceDisplay').textContent = `${money(Math.max(0, deep.left / 30))}`;
 
-      $('phoneAiLine').textContent = m.sortedCats[0]
-        ? `${m.sortedCats[0][0]} is your largest category at ${Math.round((m.sortedCats[0][1] / Math.max(1, m.outflow)) * 100)}% of spend…`
-        : 'Tap to ask about your spending & budget';
+      $('bentoToday').textContent = money(deep.todaySpend);
+      $('bentoWeek').textContent = money(deep.weekSpend);
+      $('bentoWeekSub').textContent = `${deep.weekDeltaPct >= 0 ? '+' : ''}${deep.weekDeltaPct}% vs prev week`;
+      const top = deep.catList[0];
+      $('bentoTopCat').textContent = top ? `${ICONS[top.category] || ''} ${top.category}` : '—';
+      $('bentoTopCatSub').textContent = top ? `${money(top.amount)} · ${top.sharePercent}%` : 'No spend yet';
+      const over = deep.catList.filter(c => c.budget > 0 && c.amount > c.budget);
+      $('bentoBudget').textContent = over.length ? `${over.length} Over` : 'On Track';
+      $('bentoBudgetSub').textContent = over.length ? `${over[0].category} exceeded limit` : 'All categories healthy';
 
+      $('pulseTotal').textContent = money(deep.monthSpend);
+      $('vaultAccountSub').textContent = `${db.profile.bank} · ${db.profile.currency}`;
+      $('macUrlDisplay').textContent = syncCfg.macUrl || DEFAULT_MAC_URL;
       document.querySelectorAll('.cur-sym').forEach(el => el.textContent = db.profile.currency || '₹');
 
       renderChart();
-      renderFeed();
+      renderHomeFeed();
 
-      $('categoryBars').innerHTML = m.sortedCats.length
-        ? m.sortedCats.map(([cat, amt]) => {
-            const pct = m.outflow > 0 ? Math.round((amt / m.outflow) * 100) : 0;
-            return `
-              <div class="cat-bar-row">
-                <div class="cat-bar-top">
-                  <span>${ICONS[cat] || '💳'} ${cat}</span>
-                  <span>${money(amt)} (${pct}%)</span>
-                </div>
-                <div class="cat-track"><div class="cat-fill" style="width:${pct}%"></div></div>
-              </div>
-            `;
-          }).join('')
-        : `<p style="font-size:12px; color:var(--ink-2);">No expenses recorded yet.</p>`;
+      // Radar Sections
+      $('radarCategories').innerHTML = deep.catList.map(c => `
+        <div class="progress-row" onclick="openDrilldown('category','${c.category}')">
+          <div class="progress-top"><span>${ICONS[c.category] || '💳'} ${c.category} (${c.count})</span><span>${money(c.amount)} · ${c.sharePercent}%</span></div>
+          <div class="progress-track"><div class="progress-fill ${c.budgetUsedPercent > 95 ? 'warn' : ''}" style="width:${c.sharePercent}%"></div></div>
+        </div>
+      `).join('') || '<p style="color:var(--ink-2);font-size:12px;">No expenses yet.</p>';
 
-      $('rulesCount').textContent = db.learned.length;
-      $('learnedRulesBox').innerHTML = db.learned.length
-        ? db.learned.map(r => `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:0.5px solid var(--line);"><span>${escapeHtml(r.key)}</span><strong style="color:var(--gold-deep)">→ ${escapeHtml(r.category)}</strong></div>`).join('')
-        : 'Tap any transaction to change its category — PULSE learns automatically.';
+      $('radarModeTop').textContent = deep.modeList[0] ? deep.modeList[0].mode : '—';
+      $('radarModes').innerHTML = deep.modeList.map(m => `
+        <div class="progress-row" onclick="openDrilldown('modeFilter','${escapeHtml(m.mode)}')">
+          <div class="progress-top"><span>${escapeHtml(m.mode)} (${m.count})</span><span>${money(m.amount)} · ${m.percent}%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${m.percent}%"></div></div>
+        </div>
+      `).join('');
+
+      const peakTime = Object.entries(deep.timeOfDay).sort((a, b) => b[1].amount - a[1].amount)[0];
+      $('radarTimeTop').textContent = peakTime ? peakTime[0] : '—';
+      $('radarTimes').innerHTML = Object.entries(deep.timeOfDay).map(([slot, v]) => {
+        const pct = deep.outflow > 0 ? Math.round((v.amount / deep.outflow) * 100) : 0;
+        return `<div class="progress-row"><div class="progress-top"><span>${slot} (${v.count})</span><span>${money(v.amount)} · ${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+
+      $('radarMerchants').innerHTML = deep.merchList.slice(0, 6).map(m => `
+        <div class="tx-row" style="padding:10px 0;" onclick="openDrilldown('merchantFilter','${escapeHtml(m.merchant)}')">
+          <div class="tx-avatar ${escapeHtml(m.category)}">${initials(m.merchant)}</div>
+          <div class="tx-main"><div class="tx-name">${escapeHtml(m.merchant)}</div><div class="tx-sub">${m.count}x · Avg ${money(m.avgTicket)}</div></div>
+          <div class="tx-right"><div class="tx-amt">${money(m.total)}</div></div>
+        </div>
+      `).join('');
     }
 
-    /* Export / Import / Reset */
     function exportJson() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
       a.download = `pulse-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       toast('Backup exported');
     }
-
     function exportCsv() {
-      let csv = 'Date,Merchant,Category,Mode,Amount\n';
-      db.txs.forEach(t => {
-        csv += `"${t.date.slice(0, 10)}","${t.merchant.replace(/"/g, '""')}","${t.category}","${t.mode || 'UPI'}",${t.amount}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv' });
+      let csv = 'Date,Merchant,Category,Mode,Location,Amount\n';
+      db.txs.forEach(t => { csv += `"${t.date.slice(0, 10)}","${t.merchant.replace(/"/g, '""')}","${t.category}","${t.mode || 'UPI'}","${(t.location || '').replace(/"/g, '""')}",${t.amount}\n`; });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
       a.download = `pulse-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       toast('CSV exported');
     }
-
     function importJson(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.txs)) {
-            db = parsed;
-            saveDb();
-            renderAll();
-            haptic('success');
-            toast('Backup restored');
-          } else toast('Invalid backup file');
-        } catch { toast('Could not parse file'); }
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try { const p = JSON.parse(ev.target.result); if (p && Array.isArray(p.txs)) { db = p; saveDb(); renderAll(); toast('Restored'); } } catch { toast('Invalid file'); }
       };
-      reader.readAsText(f);
+      r.readAsText(f);
     }
-
     async function resetDemo() {
-      const ok = await iosConfirm('Reset Demo Data?', 'Your transactions will revert to starter demo entries.', 'Reset', false);
-      if (!ok) return;
-      db = starterData();
-      saveDb();
-      renderAll();
-      toast('Demo ledger restored');
+      if (await iosConfirm('Reset Demo Data?', 'Replace current transactions with starter entries?', 'Reset', false)) { db = starterData(); saveDb(); renderAll(); toast('Reset complete'); }
     }
-
     async function wipeData() {
-      const ok = await iosConfirm('Wipe Phone Storage?', 'All transactions and learned AI rules will be permanently erased.', 'Wipe', true);
-      if (!ok) return;
-      db = { profile: db.profile, learned: [], txs: [] };
-      saveDb();
-      renderAll();
-      toast('Storage cleared');
+      if (await iosConfirm('Wipe Storage?', 'All transactions and learned AI rules will be erased.', 'Wipe', true)) { db = { ...db, learned: [], txs: [] }; saveDb(); renderAll(); toast('Cleared'); }
     }
 
     renderAll();
-    requestAnimationFrame(() => moveSegThumb('rangeSeg', 'rangeThumb', 3));
-
     setTimeout(() => checkMacBookUpdate(true), 450);
-    setInterval(() => {
-      if (syncCfg.autoSync && !document.hidden) checkMacBookUpdate(true);
-    }, 3000);
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
+    setInterval(() => { if (syncCfg.autoSync && !document.hidden) checkMacBookUpdate(true); }, 3000);
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js').catch(() => {});
   </script>
 </body>
 </html>

@@ -3,13 +3,13 @@
   "appName": "PULSE",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#f5f7fb",
+    "backgroundColor": "#050608",
     "allowMixedContent": true
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 400,
-      "backgroundColor": "#0b1220"
+      "launchShowDuration": 350,
+      "backgroundColor": "#050608"
     }
   }
 }

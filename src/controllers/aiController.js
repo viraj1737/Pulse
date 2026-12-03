@@ -37,3 +37,13 @@ exports.autoCategorize = async (req, res) => {
 };
 
 exports.insights = (req, res) => res.json({ success: true, insights: AIService.insights() });
+
+exports.command = (req, res) => {
+  try {
+    const { prompt, command, text } = req.body || {};
+    const result = AIService.command(prompt || command || text);
+    res.json({ success: true, ...result });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+};

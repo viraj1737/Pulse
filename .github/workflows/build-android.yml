@@ -46,26 +46,26 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Prepare APK artifact
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk PULSE-v1.3.0-android.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk PULSE-v2.0.0-android.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: PULSE-android-apk
-          path: PULSE-v1.3.0-android.apk
+          path: PULSE-v2.0.0-android.apk
 
-      - name: Publish Release v1.3.0 with Android APK
+      - name: Publish Release v2.0.0 with Android APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.0
-          name: PULSE v1.3.0 — Editorial Apple UI & MacBook Live Sync
+          tag_name: v2.0.0
+          name: PULSE v2.0.0 — OLED Obsidian Metal & AI Command Center
           body: |
-            ## PULSE v1.3.0 — Editorial Apple iOS HIG Edition
+            ## PULSE v2.0.0 — Flagship OLED Obsidian & Agentic AI Edition
 
-            Screenshot-faithful porcelain & champagne-gold Apple design for Android with **instant MacBook Live Sync & GitHub Over-The-Air Updates**.
+            Rebuilt from the ground up for OLED Black luxury, Apple iOS HIG stacked sheets & haptics, 1-click deep financial drill-downs, and conversational Voice/Text AI control.
 
             ### 📱 Download & Install
-            1. Tap **`PULSE-v1.3.0-android.apk`** below on your Android phone.
-            2. Tap the downloaded file to install.
-          files: PULSE-v1.3.0-android.apk
+            1. Tap **`PULSE-v2.0.0-android.apk`** below on your Android phone.
+            2. Install & open — MacBook Live Sync and GitHub OTA keep your app updated automatically!
+          files: PULSE-v2.0.0-android.apk
           make_latest: true
