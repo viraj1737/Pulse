@@ -39,14 +39,16 @@
 
       --gold: #e5c17b;
       --gold-deep: #c49545;
-      --gold-soft: rgba(229, 193, 123, 0.13);
+      --gold-soft: rgba(229, 193, 123, 0.14);
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
       --emerald: #30d158;
-      --emerald-soft: rgba(48, 209, 88, 0.13);
+      --emerald-soft: rgba(48, 209, 88, 0.14);
       --sapphire: #64d2ff;
-      --sapphire-soft: rgba(100, 210, 255, 0.12);
+      --sapphire-soft: rgba(100, 210, 255, 0.13);
       --coral: #ff453a;
       --coral-soft: rgba(255, 69, 58, 0.14);
-      --violet: #bf5af2;
+      --violet: #a855f7;
       --ios-blue: #0a84ff;
 
       --r-xl: 28px;
@@ -204,7 +206,303 @@
     @keyframes viewFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
     /* =====================================================================
-       REVOLUT METAL + APPLE WALLET BRUSHED OBSIDIAN CARD
+       LUXURY HERO RESERVE CARD (INSPIRED BY SCREEN 1 HERO + OBSIDIAN GOLD)
+       ===================================================================== */
+    .luxury-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 20px 20px 18px;
+      background:
+        radial-gradient(circle at 92% 12%, rgba(229, 193, 123, 0.24), transparent 44%),
+        linear-gradient(135deg, #272262 0%, #1a1842 46%, #0c0e17 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 48px -18px rgba(34, 28, 92, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    html[data-theme="light"] .luxury-hero {
+      background:
+        radial-gradient(circle at 92% 12%, rgba(229, 193, 123, 0.28), transparent 44%),
+        linear-gradient(135deg, #5b4bff 0%, #4338ca 52%, #29227a 100%);
+      box-shadow: 0 20px 40px -14px rgba(79, 70, 229, 0.45);
+    }
+    .luxury-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .luxury-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .luxury-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: linear-gradient(145deg, #ffffff, #ebe8ff);
+      color: #29227a;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .hero-progress-wrap { margin-top: 16px; }
+    .hero-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 6px;
+    }
+    .hero-progress-track {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .hero-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #e5c17b, #30d158);
+      transition: width 0.65s var(--ios-ease);
+    }
+
+    /* SCREEN 1 CATEGORY VAULT ROWS */
+    .cat-vault-list { display: flex; flex-direction: column; gap: 10px; }
+    .cat-vault-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+      cursor: pointer;
+    }
+    .cat-vault-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex: 0 0 auto;
+      background: var(--indigo-soft);
+      border: 0.5px solid rgba(99, 102, 241, 0.25);
+    }
+    .cat-vault-body { flex: 1; min-width: 0; }
+    .cat-vault-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .cat-vault-name { font-size: 13.5px; font-weight: 750; }
+    .cat-vault-sub { font-size: 11px; color: var(--ink-2); margin-top: 1px; }
+    .cat-vault-pct { font-size: 12.5px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+    /* SCREEN 2 & 3 FULL MONTH CALENDAR GRID & PLANNER */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-month-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .cal-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 0.5px solid var(--hairline);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-weekdays span {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      height: 40px;
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      position: relative;
+    }
+    .cal-day.in-month { color: var(--ink); }
+    .cal-day.is-today { border: 1px solid rgba(229, 193, 123, 0.45); }
+    .cal-day.selected {
+      background: linear-gradient(145deg, var(--indigo), var(--violet));
+      color: #ffffff;
+      box-shadow: 0 8px 18px -4px rgba(99, 102, 241, 0.55);
+    }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+    .cal-day.has-spend .cal-dot { background: var(--gold); }
+    .cal-day.selected.has-spend .cal-dot { background: #ffffff; }
+
+    /* SCREEN 5 BIG CENTER DONUT RING */
+    .big-donut-card {
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      border-top-color: var(--specular);
+      border-radius: var(--r-xl);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .big-donut-wrap { position: relative; width: 144px; height: 144px; margin: 4px auto 16px; }
+    .big-donut-svg { width: 144px; height: 144px; transform: rotate(-90deg); }
+    .big-donut-track { fill: none; stroke: var(--surface-2); stroke-width: 11; }
+    .big-donut-arc {
+      fill: none;
+      stroke: url(#pulseBigRingGrad);
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s var(--ios-ease);
+    }
+    .big-donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .big-donut-center strong { font-size: 28px; font-weight: 880; letter-spacing: -0.04em; }
+    .big-donut-center span { font-size: 11px; font-weight: 700; color: var(--ink-2); margin-top: 2px; }
+    .donut-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 0.5px solid var(--hairline);
+    }
+    .donut-stats-row small { display: block; font-size: 10px; font-weight: 750; color: var(--ink-2); text-transform: uppercase; }
+    .donut-stats-row strong { display: block; font-size: 15px; font-weight: 820; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+    /* SCREEN 6 SMOOTH AREA CURVE + SCREEN 8 MILESTONE TROPHY + SCREEN 10 PROFILE */
+    .curve-svg { width: 100%; height: 150px; overflow: visible; display: block; }
+    .trophy-card {
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(229, 193, 123, 0.22), transparent 55%),
+        linear-gradient(160deg, #1d1a4a 0%, #0d101b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .trophy-ico {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: rgba(229, 193, 123, 0.16);
+      border: 1px solid rgba(229, 193, 123, 0.38);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+    }
+    .badge-row-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0 4px;
+    }
+    .habit-badge-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+    .habit-badge-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      border: 1px solid var(--specular);
+    }
+    .habit-badge-pill span { font-size: 10px; font-weight: 700; color: var(--ink-2); line-height: 1.25; }
+
+    /* Screen 10 Profile Hero */
+    .profile-hero {
+      text-align: center;
+      padding: 18px 16px 20px;
+      background: var(--surface-1);
+      border: 0.5px solid var(--hairline);
+      border-top-color: var(--specular);
+      border-radius: 26px;
+      margin-bottom: 14px;
+    }
+    .profile-avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--gold));
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 850;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Screen 2 & 3 Floating + Quick Action FAB */
+    .fab-add {
+      position: fixed;
+      right: 20px;
+      bottom: calc(88px + var(--safe-bottom));
+      z-index: 55;
+      width: 52px;
+      height: 52px;
+      border-radius: 17px;
+      background: linear-gradient(145deg, var(--indigo), var(--violet));
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 28px -6px rgba(99, 102, 241, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s var(--ios-spring), opacity 0.2s ease;
+    }
+    body.sheet-open .fab-add { opacity: 0; pointer-events: none; transform: scale(0.8); }
+
+    /* =====================================================================
+       REVOLUT METAL + APPLE WALLET BRUSHED OBSIDIAN CARD (RETAINED STYLES)
        ===================================================================== */
     .metal-card {
       position: relative;
@@ -1200,56 +1498,61 @@
 
     <main class="shell">
 
-      <!-- ==================== TAB 1: HOME ==================== -->
+      <!-- ==================== TAB 1: HOME (SCREEN 1 + KPI GRID) ==================== -->
       <section id="viewHome" class="view active">
 
         <!-- Personal Greeting + Live Gemini Status -->
         <div class="greeting-bar">
           <div>
             <div class="greeting-title" id="greetingText">Hi, Viraj</div>
-            <div class="greeting-sub" id="greetingSub">Your financial pulse at a glance</div>
+            <div class="greeting-sub" id="greetingSub">Your wealth &amp; Gemini intelligence</div>
           </div>
           <button class="gemini-chip tap" id="homeGeminiPill" onclick="openSheet('geminiModal')">✦ Setup AI</button>
         </div>
 
-        <!-- Brushed Obsidian Metal Wealth Card -->
-        <section class="metal-card tap" onclick="openSheet('accountModal')">
-          <div class="metal-top">
-            <div class="metal-bank">
+        <!-- Royal Indigo-Obsidian Hero Card (Screen 1 Inspired) -->
+        <section class="luxury-hero">
+          <div class="luxury-hero-top">
+            <div class="luxury-badge">
               <span class="metal-chip"></span>
-              <span id="cardBankName">HDFC BANK · METAL</span>
+              <span id="cardBankName">HDFC BANK · RESERVE</span>
             </div>
             <span class="retained-pill" id="retainedPill">✦ 78% retained</span>
           </div>
-          <div class="metal-balance-lbl">Available Liquidity</div>
-          <div class="metal-balance" id="balanceDisplay">₹0</div>
-          <div class="metal-footer">
+          <div class="luxury-mid">
+            <div style="min-width:0; cursor:pointer;" onclick="openSheet('accountModal')">
+              <div class="metal-balance-lbl">Available Balance</div>
+              <div class="metal-balance" id="balanceDisplay">₹0</div>
+            </div>
+            <button type="button" class="hero-play-btn tap" onclick="switchTab('ai')" title="Ask Gemini">✦</button>
+          </div>
+          <div class="hero-progress-wrap" onclick="openDrilldown('budgets')" style="cursor:pointer;">
+            <div class="hero-progress-meta">
+              <span id="heroPaceLabel">Monthly Spend Pace</span>
+              <span id="heroPaceVal">0% of budget</span>
+            </div>
+            <div class="hero-progress-track">
+              <div class="hero-progress-fill" id="heroPaceFill" style="width:0%;"></div>
+            </div>
+          </div>
+          <div class="metal-footer" style="margin-top:14px; padding-top:12px;">
             <div class="mf-col inc"><small>Inflow</small><span id="inflowDisplay">+₹0</span></div>
             <div class="mf-col exp"><small>Outflow</small><span id="outflowDisplay">−₹0</span></div>
             <div class="mf-col pace"><small>Safe / Day</small><span id="safePaceDisplay">₹0</span></div>
           </div>
         </section>
 
-        <!-- Claude-Inspired Conversational AI Command Bar -->
-        <div class="ai-command-bar">
-          <span class="ai-orb tap" onclick="switchTab('ai')"></span>
-          <button class="ai-bar-prompt" onclick="switchTab('ai')">
-            <strong>Ask PULSE AI</strong> — "food pe kitna?" or "add 350 swiggy"
-          </button>
-          <button class="mic-btn tap" id="homeMicBtn" onclick="startVoiceCommand(this)" title="Speak command">🎤</button>
-        </div>
-
-        <!-- 2x2 1-Click Drill-Down Bento -->
+        <!-- 2x2 Luxury KPI Bento -->
         <div class="bento-grid">
           <button class="bento-tile tap" onclick="openDrilldown('today')">
             <div class="bento-head"><span>Spent Today</span><span class="bento-ico ico-gold">🔥</span></div>
             <div class="bento-val" id="bentoToday">₹0</div>
-            <div class="bento-sub" id="bentoTodaySub">Tap to view entries</div>
+            <div class="bento-sub" id="bentoTodaySub">Tap to inspect today</div>
           </button>
           <button class="bento-tile tap" onclick="openDrilldown('week')">
             <div class="bento-head"><span>7-Day Pace</span><span class="bento-ico ico-sky">⚡</span></div>
             <div class="bento-val" id="bentoWeek">₹0</div>
-            <div class="bento-sub" id="bentoWeekSub">vs last week</div>
+            <div class="bento-sub" id="bentoWeekSub">vs prev week</div>
           </button>
           <button class="bento-tile gold-accent tap" onclick="openDrilldown('topCat')">
             <div class="bento-head"><span>Top Category</span><span class="bento-ico ico-violet">✦</span></div>
@@ -1263,55 +1566,21 @@
           </button>
         </div>
 
-        <!-- 7-Day Interactive Calendar Strip -->
-        <div class="week-strip" id="weekStrip"></div>
-
-        <!-- Retention & Budget Health Ring Card -->
-        <section class="ring-card tap" onclick="openDrilldown('budgets')">
-          <div class="ring-wrap">
-            <svg class="ring-svg" viewBox="0 0 84 84">
-              <defs>
-                <linearGradient id="pulseRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#e5c17b"/>
-                  <stop offset="100%" stop-color="#30d158"/>
-                </linearGradient>
-              </defs>
-              <circle class="ring-track" cx="42" cy="42" r="34"></circle>
-              <circle class="ring-arc" id="retentionRingArc" cx="42" cy="42" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
-            </svg>
-            <div class="ring-center">
-              <strong id="retentionPct">0%</strong>
-              <span>Retained</span>
-            </div>
-          </div>
-          <div class="ring-meta">
-            <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px;">Wealth Health</div>
-            <div class="ring-row"><span><i class="ring-dot" style="background:var(--emerald);"></i>Inflow</span><strong id="ringInflow">₹0</strong></div>
-            <div class="ring-row"><span><i class="ring-dot" style="background:var(--gold);"></i>Outflow</span><strong id="ringOutflow">₹0</strong></div>
-            <div class="ring-row"><span><i class="ring-dot" style="background:var(--sapphire);"></i>Budgets</span><strong id="ringBudgetState">Healthy</strong></div>
-          </div>
-        </section>
-
-        <!-- Interactive Obsidian Pulse Chart -->
+        <!-- Category Vaults List (Screen 1 My Courses Style) -->
         <section class="obsidian-card">
           <div class="card-head">
-            <span class="card-title">Spending Pulse · 14 Days</span>
-            <span class="card-action" id="pulseTotal">₹0</span>
+            <span class="card-title">Category Vaults</span>
+            <button class="card-action tap" onclick="switchTab('radar')">View All ›</button>
           </div>
-          <div class="chart-stage" id="chart"></div>
-          <div class="chart-dates">
-            <span id="chartStart">—</span>
-            <span id="chartHint">TAP ANY BAR TO INSPECT</span>
-            <span>TODAY</span>
-          </div>
+          <div class="cat-vault-list" id="homeCatVaults"></div>
         </section>
 
-        <!-- 1-Click Where / When / How Intelligence Strip -->
+        <!-- Quick Intelligence Strip -->
         <div class="intel-strip">
-          <button class="intel-pill tap" onclick="openSheet('importModal')"><span class="dot"></span>📄 Upload Statement</button>
+          <button class="intel-pill tap" onclick="openSheet('importModal')"><span class="dot"></span>📄 Statement PDF/CSV</button>
+          <button class="intel-pill tap" onclick="switchTab('planner')"><span class="dot"></span>📅 Spend Calendar</button>
           <button class="intel-pill tap" onclick="openDrilldown('modes')"><span class="dot"></span>⚡ UPI vs Card</button>
-          <button class="intel-pill tap" onclick="openDrilldown('time')"><span class="dot"></span>🕒 Time of Day</button>
-          <button class="intel-pill tap" onclick="openDrilldown('merchants')"><span class="dot"></span>🏪 Top Merchants</button>
+          <button class="intel-pill tap" onclick="openDrilldown('merchants')"><span class="dot"></span>🏪 Merchants</button>
           <button class="intel-pill tap" onclick="autoTidy()"><span class="dot"></span>✦ Auto-Sort AI</button>
         </div>
 
@@ -1331,7 +1600,40 @@
         <div id="homeFeed"></div>
       </section>
 
-      <!-- ==================== TAB 2: AI COMMAND CENTER ==================== -->
+      <!-- ==================== TAB 2: CALENDAR & PLANNER (SCREENS 2 & 3) ==================== -->
+      <section id="viewPlanner" class="view">
+        <div class="ios-seg" id="plannerSeg">
+          <div class="ios-seg-thumb" id="plannerThumb"></div>
+          <button type="button" class="active" onclick="setPlannerMode('week', this)">Week Timeline</button>
+          <button type="button" onclick="setPlannerMode('month', this)">Month Calendar</button>
+        </div>
+
+        <div id="plannerWeekPane">
+          <div class="week-strip" id="weekStrip"></div>
+        </div>
+
+        <div id="plannerMonthPane" style="display:none;">
+          <section class="obsidian-card">
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn tap" onclick="shiftCalMonth(-1)">‹</button>
+              <div class="cal-month-title" id="calMonthTitle">December 2026</div>
+              <button type="button" class="cal-nav-btn tap" onclick="shiftCalMonth(1)">›</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </section>
+        </div>
+
+        <div class="group-head">
+          <span id="plannerDayTitle">TODAY'S ACTIVITY</span>
+          <span id="plannerDayTotal" style="color:var(--gold);">₹0</span>
+        </div>
+        <div id="plannerDayFeed"></div>
+      </section>
+
+      <!-- ==================== TAB 3: AI COMMAND CENTER ==================== -->
       <section id="viewAi" class="view">
         <div class="ai-hero-box" onclick="openSheet('geminiModal')" style="cursor:pointer;">
           <span class="ai-orb" style="width:44px;height:44px;"></span>
@@ -1350,7 +1652,7 @@
           <button class="prompt-chip tap" onclick="runAiPrompt('Where is my money going?')">Where is my money going?</button>
           <button class="prompt-chip tap" onclick="runAiPrompt('Food pe kitna kharch hua?')">Food pe kitna kharch?</button>
           <button class="prompt-chip tap" onclick="runAiPrompt('Add 350 Swiggy UPI')">+ Add 350 Swiggy</button>
-          <button class="prompt-chip tap" onclick="runAiPrompt('UPI se kitna gaya?')">UPI spend?</button>
+          <button class="prompt-chip tap" onclick="runAiPrompt('Saturday or weekend spend summary')">Weekend spend?</button>
           <button class="prompt-chip tap" onclick="runAiPrompt('Night vs morning spending')">When do I spend?</button>
           <button class="prompt-chip tap" onclick="runAiPrompt('Budget status')">Budget health</button>
         </div>
@@ -1359,66 +1661,180 @@
 
         <form class="ai-composer" onsubmit="handleAiSubmit(event)">
           <button type="button" class="mic-btn tap" id="aiTabMicBtn" onclick="startVoiceCommand(this)">🎤</button>
-          <input id="aiInput" placeholder="e.g. 'Add 420 Uber UPI' or 'Amazon total?'">
+          <input id="aiInput" placeholder="e.g. 'Add 420 Uber UPI' or 'Kis din sabse jyada kharch?'">
           <button type="submit" class="ai-send tap">Send</button>
         </form>
       </section>
 
-      <!-- ==================== TAB 3: RADAR (DEEP ANALYTICS) ==================== -->
+      <!-- ==================== TAB 4: ANALYTICS STUDIO (SCREENS 4,5,6,7,8,9) ==================== -->
       <section id="viewRadar" class="view">
-        <div class="search-box">
-          <span class="search-ico">⌕</span>
-          <input type="text" id="radarSearch" placeholder="Search merchant, category, mode, location…" oninput="renderRadarSearch()">
-        </div>
-        <div id="radarSearchResults"></div>
-
-        <div class="radar-spotlight">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);">✦ Gemini Habit Pulse</span>
-            <span style="font-size:11px;color:var(--ink-2);" id="radarSpotCount">0 tracked</span>
-          </div>
-          <div class="radar-spot-grid">
-            <div class="radar-spot-item"><small>Peak Day</small><strong id="radarSpotDay">—</strong></div>
-            <div class="radar-spot-item"><small>Peak Time</small><strong id="radarSpotTime">—</strong></div>
-            <div class="radar-spot-item"><small>Top Mode</small><strong id="radarSpotMode">—</strong></div>
-          </div>
+        <div class="ios-seg" id="radarSeg">
+          <div class="ios-seg-thumb" id="radarThumb"></div>
+          <button type="button" class="active" onclick="setRadarPane('overview', this)">Overview</button>
+          <button type="button" onclick="setRadarPane('trends', this)">Trends</button>
+          <button type="button" onclick="setRadarPane('goals', this)">Goals &amp; Habits</button>
         </div>
 
-        <div class="obsidian-card">
-          <div class="card-head">
-            <span class="card-title">Category Breakdown &amp; Budgets</span>
-            <button class="card-action tap" onclick="openDrilldown('budgets')">Edit limits</button>
+        <!-- PANE 1: OVERVIEW (Screen 5 Big Donut + Deep Breakdowns) -->
+        <div id="radarPaneOverview">
+          <div class="search-box">
+            <span class="search-ico">⌕</span>
+            <input type="text" id="radarSearch" placeholder="Search merchant, category, mode, location…" oninput="renderRadarSearch()">
           </div>
-          <div id="radarCategories"></div>
+          <div id="radarSearchResults"></div>
+
+          <section class="big-donut-card tap" onclick="openDrilldown('budgets')">
+            <div class="card-head" style="margin-bottom:6px;">
+              <span class="card-title">Wealth Retention Health</span>
+              <span class="card-action" id="ringBudgetState">Healthy</span>
+            </div>
+            <div class="big-donut-wrap">
+              <svg class="big-donut-svg" viewBox="0 0 120 120">
+                <defs>
+                  <linearGradient id="pulseBigRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="50%" stop-color="#e5c17b"/>
+                    <stop offset="100%" stop-color="#30d158"/>
+                  </linearGradient>
+                </defs>
+                <circle class="big-donut-track" cx="60" cy="60" r="48"></circle>
+                <circle class="big-donut-arc" id="retentionRingArc" cx="60" cy="60" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"></circle>
+              </svg>
+              <div class="big-donut-center">
+                <strong id="retentionPct">0%</strong>
+                <span>Retained</span>
+              </div>
+            </div>
+            <div class="donut-stats-row">
+              <div><small>Inflow</small><strong id="ringInflow" style="color:var(--emerald);">₹0</strong></div>
+              <div><small>Outflow</small><strong id="ringOutflow" style="color:var(--gold);">₹0</strong></div>
+              <div><small>Safe / Day</small><strong id="ringSafeDay">₹0</strong></div>
+            </div>
+          </section>
+
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Category Breakdown &amp; Budgets</span>
+              <button class="card-action tap" onclick="openDrilldown('budgets')">Edit limits</button>
+            </div>
+            <div id="radarCategories"></div>
+          </div>
+
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Payment Channels</span>
+              <span class="card-action" id="radarModeTop">—</span>
+            </div>
+            <div id="radarModes"></div>
+          </div>
+
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">When You Spend (Time of Day)</span>
+              <span class="card-action" id="radarTimeTop">—</span>
+            </div>
+            <div id="radarTimes"></div>
+          </div>
+
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Top Merchants</span>
+              <span class="card-action">Lifetime</span>
+            </div>
+            <div id="radarMerchants"></div>
+          </div>
         </div>
 
-        <div class="obsidian-card">
-          <div class="card-head">
-            <span class="card-title">Payment Channels</span>
-            <span class="card-action" id="radarModeTop">—</span>
-          </div>
-          <div id="radarModes"></div>
+        <!-- PANE 2: TRENDS (Screen 6 Smooth Area Spline + Screen 7 Pillar Bars) -->
+        <div id="radarPaneTrends" style="display:none;">
+          <section class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">14-Day Spend Trajectory</span>
+              <span class="card-action" id="curvePeakLbl">Peak ₹0</span>
+            </div>
+            <svg class="curve-svg" id="curveSvg" viewBox="0 0 320 140" preserveAspectRatio="none"></svg>
+            <div class="chart-dates" style="margin-top:8px;">
+              <span id="curveStartLbl">—</span>
+              <span>SMOOTH VELOCITY CURVE</span>
+              <span>TODAY</span>
+            </div>
+          </section>
+
+          <section class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Daily Spending Pulse · 14 Days</span>
+              <span class="card-action" id="pulseTotal">₹0</span>
+            </div>
+            <div class="chart-stage" id="chart"></div>
+            <div class="chart-dates">
+              <span id="chartStart">—</span>
+              <span id="chartHint">TAP ANY BAR TO INSPECT</span>
+              <span>TODAY</span>
+            </div>
+          </section>
         </div>
 
-        <div class="obsidian-card">
-          <div class="card-head">
-            <span class="card-title">When You Spend (Time of Day)</span>
-            <span class="card-action" id="radarTimeTop">—</span>
-          </div>
-          <div id="radarTimes"></div>
-        </div>
+        <!-- PANE 3: GOALS & HABITS (Screen 8 Trophy Spotlight + Screen 9 Badges) -->
+        <div id="radarPaneGoals" style="display:none;">
+          <section class="trophy-card">
+            <div class="trophy-ico">🏆</div>
+            <div style="font-size:20px;font-weight:850;letter-spacing:-0.02em;" id="trophyHeading">Great Discipline, Viraj!</div>
+            <p style="font-size:13px;color:rgba(255,255,255,0.74);margin-top:6px;line-height:1.45;" id="trophySub">
+              Gemini continuously tracks where, when, and how you spend.
+            </p>
+            <button type="button" class="mini-btn gold tap" style="margin-top:14px;padding:10px 20px;" onclick="openDrilldown('budgets')">Tune Budget Goals</button>
+          </section>
 
-        <div class="obsidian-card">
-          <div class="card-head">
-            <span class="card-title">Top Merchants</span>
-            <span class="card-action">Lifetime</span>
-          </div>
-          <div id="radarMerchants"></div>
+          <section class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Your Spending DNA</span>
+              <span class="card-action" id="radarSpotCount">0 tracked</span>
+            </div>
+            <div class="badge-row-4">
+              <div class="habit-badge-pill">
+                <div class="habit-badge-circle" style="background:var(--indigo-soft);color:var(--indigo);">📅</div>
+                <span id="radarSpotDay">—</span>
+              </div>
+              <div class="habit-badge-pill">
+                <div class="habit-badge-circle" style="background:var(--gold-soft);color:var(--gold);">🌙</div>
+                <span id="radarSpotTime">—</span>
+              </div>
+              <div class="habit-badge-pill">
+                <div class="habit-badge-circle" style="background:var(--emerald-soft);color:var(--emerald);">⚡</div>
+                <span id="radarSpotMode">—</span>
+              </div>
+              <div class="habit-badge-pill">
+                <div class="habit-badge-circle" style="background:var(--sapphire-soft);color:var(--sapphire);">🧠</div>
+                <span id="radarSpotRules">0 rules</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Gemini Learned Habits &amp; Notes</span>
+              <button class="card-action tap" onclick="openSheet('geminiModal')">Inspect</button>
+            </div>
+            <div id="goalsHabitList" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;"></div>
+          </section>
         </div>
       </section>
 
-      <!-- ==================== TAB 4: VAULT (SYNC & SETTINGS) ==================== -->
+      <!-- ==================== TAB 5: PROFILE & VAULT (SCREEN 10) ==================== -->
       <section id="viewVault" class="view">
+        <div class="profile-hero tap" onclick="openSheet('accountModal')">
+          <div class="profile-avatar-lg" id="profileAvatarLg">VK</div>
+          <div style="font-size:19px;font-weight:850;letter-spacing:-0.02em;" id="profileNameLg">Viraj Kumar</div>
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;" id="vaultAccountSub">HDFC Bank · ₹</div>
+          <div style="display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:11.5px;color:var(--ink-2);">
+            <span id="profStatTx">0 Entries</span>
+            <span>·</span>
+            <span id="profStatRules">0 Rules</span>
+            <span>·</span>
+            <span id="profStatGemini" style="color:var(--gold);">Offline AI</span>
+          </div>
+        </div>
+
         <div class="group-head"><span>Google Gemini AI Brain</span></div>
         <div class="tx-card">
           <div class="setting-row">
@@ -1451,18 +1867,18 @@
           </div>
         </div>
 
-        <div class="group-head"><span>Appearance &amp; Account</span></div>
+        <div class="group-head"><span>Statements, Appearance &amp; Data</span></div>
         <div class="tx-card">
           <div class="setting-row">
             <div><h4>OLED Obsidian Dark Mode</h4><p>Switch Obsidian Black / Porcelain Light</p></div>
             <button class="ios-switch on" id="darkSwitch" onclick="toggleTheme()"></button>
           </div>
           <div class="setting-row">
-            <div><h4>Account &amp; Opening Balance</h4><p id="vaultAccountSub">HDFC Bank · ₹</p></div>
+            <div><h4>Account &amp; Opening Balance</h4><p>Update bank name &amp; starting balance</p></div>
             <button class="mini-btn tap" onclick="openSheet('accountModal')">Edit</button>
           </div>
           <div class="setting-row">
-            <div><h4>Import Bank SMS / CSV</h4><p>Parse UPI alerts or CSV statements</p></div>
+            <div><h4>Import Bank PDF / SMS / CSV</h4><p>Password PDFs supported via Gemini AI</p></div>
             <button class="mini-btn tap" onclick="openSheet('importModal')">Import</button>
           </div>
           <div class="setting-row">
@@ -1478,8 +1894,9 @@
             <input type="file" id="backupFileInput" accept="*/*" style="display:none;" onchange="importJson(event)">
           </div>
           <div class="setting-row">
-            <div><h4>Reset / Wipe</h4><p>Restore demo or erase storage</p></div>
+            <div><h4>Clean Outliers / Reset / Wipe</h4><p>Fix bad PDF numbers, restore demo, or clear</p></div>
             <div style="display:flex; gap:6px;">
+              <button class="mini-btn tap" onclick="cleanBadOutliers()">Clean</button>
               <button class="mini-btn tap" onclick="resetDemo()">Demo</button>
               <button class="mini-btn danger tap" onclick="wipeData()">Wipe</button>
             </div>
@@ -1487,31 +1904,37 @@
         </div>
 
         <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:8px;" id="buildFooter">
-          PULSE Obsidian v2.3 · Gemini AI Brain
+          PULSE Obsidian Royal v3.0 · Gemini 3.5 Brain
         </p>
       </section>
     </main>
   </div>
 
-  <!-- Floating Apple Frosted Tab Dock -->
+  <!-- Screen 2 & 3 Floating Quick Add Button -->
+  <button type="button" class="fab-add tap" id="fabAddBtn" onclick="openSheet('addModal')" aria-label="Add transaction">＋</button>
+
+  <!-- Floating Apple Frosted 5-Tab Dock -->
   <nav class="dock-wrap" aria-label="Primary navigation">
     <div class="dock">
       <button class="dock-item active tap" id="dockHome" onclick="switchTab('home')">
         <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </button>
+      <button class="dock-item tap" id="dockPlanner" onclick="switchTab('planner')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Calendar</span>
+      </button>
       <button class="dock-item tap" id="dockAi" onclick="switchTab('ai')">
         <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.5L19.5 10l-5.6 1.5L12 17l-1.9-5.5L4.5 10l5.6-1.5z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
         <span>AI</span>
       </button>
-      <button class="dock-add tap" onclick="openSheet('addModal')" aria-label="Add transaction">＋</button>
       <button class="dock-item tap" id="dockRadar" onclick="switchTab('radar')">
         <svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-        <span>Radar</span>
+        <span>Analytics</span>
       </button>
       <button class="dock-item tap" id="dockVault" onclick="switchTab('vault')">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Vault</span>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+        <span>Profile</span>
       </button>
     </div>
   </nav>
@@ -1832,6 +2255,11 @@
     let geminiCfg = loadGeminiCfg();
     let homeCat = 'All';
     let selectedBarDay = null;
+    let selectedPlannerDay = dayKey(new Date());
+    let plannerMode = 'week';
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let radarPane = 'overview';
     let txType = 'expense';
     let editingId = null;
     let alertResolver = null;
@@ -2074,12 +2502,70 @@
       haptic('tick');
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
-      const map = { home: ['viewHome', 'dockHome'], ai: ['viewAi', 'dockAi'], radar: ['viewRadar', 'dockRadar'], vault: ['viewVault', 'dockVault'] };
+      const map = {
+        home: ['viewHome', 'dockHome'],
+        planner: ['viewPlanner', 'dockPlanner'],
+        ai: ['viewAi', 'dockAi'],
+        radar: ['viewRadar', 'dockRadar'],
+        vault: ['viewVault', 'dockVault']
+      };
       const [vId, dId] = map[name] || map.home;
       $(vId).classList.add('active');
       $(dId).classList.add('active');
+      const fab = $('fabAddBtn');
+      if (fab) fab.style.display = (name === 'home' || name === 'planner') ? 'grid' : 'none';
+      if (name === 'planner') requestAnimationFrame(() => moveSegThumb('plannerSeg', 'plannerThumb'));
+      if (name === 'radar') requestAnimationFrame(() => moveSegThumb('radarSeg', 'radarThumb'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (name === 'ai' && !$('aiStream').innerHTML.trim()) initAiWelcome();
+    }
+
+    function setPlannerMode(mode, btn) {
+      haptic('tick');
+      plannerMode = mode;
+      const seg = $('plannerSeg');
+      seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      moveSegThumb('plannerSeg', 'plannerThumb');
+      if ($('plannerWeekPane')) $('plannerWeekPane').style.display = mode === 'week' ? 'block' : 'none';
+      if ($('plannerMonthPane')) $('plannerMonthPane').style.display = mode === 'month' ? 'block' : 'none';
+      if (mode === 'month') renderCalendarGrid();
+      renderPlannerFeed();
+    }
+
+    function shiftCalMonth(delta) {
+      haptic('tick');
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendarGrid();
+    }
+
+    function selectPlannerDay(k) {
+      haptic('tick');
+      selectedPlannerDay = k;
+      selectedBarDay = k;
+      renderWeekStrip();
+      renderCalendarGrid();
+      renderPlannerFeed();
+      renderChart();
+    }
+
+    function setRadarPane(pane, btn) {
+      haptic('tick');
+      radarPane = pane;
+      const seg = $('radarSeg');
+      seg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      moveSegThumb('radarSeg', 'radarThumb');
+      if ($('radarPaneOverview')) $('radarPaneOverview').style.display = pane === 'overview' ? 'block' : 'none';
+      if ($('radarPaneTrends')) $('radarPaneTrends').style.display = pane === 'trends' ? 'block' : 'none';
+      if ($('radarPaneGoals')) $('radarPaneGoals').style.display = pane === 'goals' ? 'block' : 'none';
+      if (pane === 'trends') {
+        renderTrajectoryCurve();
+        renderChart();
+      }
+      if (pane === 'goals') renderGoalsPane();
     }
 
     function openSheet(id) {
@@ -2974,9 +3460,12 @@ ${userText}`;
         let merchant = '', category = '', amount = NaN, isCredit = false, mode = 'UPI';
 
         const parseNum = s => {
-          const cleaned = String(s || '').replace(/,/g, '').replace(/[^0-9.-]/g, '');
+          const rawStr = String(s || '').trim();
+          if (!rawStr || /\//.test(rawStr)) return NaN;
+          if (/^\d{8,}$/.test(rawStr.replace(/\D/g, '')) && !/[.,]/.test(rawStr)) return NaN;
+          const cleaned = rawStr.replace(/,/g, '').replace(/[^0-9.-]/g, '');
           const n = parseFloat(cleaned);
-          return Number.isFinite(n) && cleaned !== '' ? n : NaN;
+          return Number.isFinite(n) && cleaned !== '' && Math.abs(n) <= 10000000 ? n : NaN;
         };
 
         if (parts.length >= 4) {
@@ -3030,15 +3519,18 @@ ${userText}`;
           merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
           amount = parseNum(parts[1]);
         } else {
-          const m = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)/i) || line.match(/\b([\d,]+(?:\.\d+)?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
+          const m = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i) || line.match(/\b([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
           if (m) {
-            amount = parseFloat(m[1].replace(/,/g, ''));
-            const cl = cleanNarration(line.replace(m[0], ' '));
-            merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+            const parsedVal = parseFloat(m[1].replace(/,/g, ''));
+            if (Number.isFinite(parsedVal) && parsedVal > 0 && parsedVal <= 10000000) {
+              amount = parsedVal;
+              const cl = cleanNarration(line.replace(m[0], ' '));
+              merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+            }
           }
         }
 
-        if (!Number.isFinite(amount) || amount === 0) return;
+        if (!Number.isFinite(amount) || amount === 0 || Math.abs(amount) > 10000000) return;
         const pred = classify(merchant);
         if (!category || !CATEGORIES.includes(category)) category = pred.category;
         const lineCredit = isCredit || category === 'Salary' || /\+\s*[\d,]|\bcr\b|credited|refund|cashback|deposit/i.test(line);
@@ -3557,14 +4049,14 @@ ${sample}`;
     function renderWeekStrip() {
       const strip = $('weekStrip');
       if (!strip) return;
-      const activeK = selectedBarDay || dayKey(new Date());
+      const activeK = selectedPlannerDay || dayKey(new Date());
       const days = [];
       for (let i = 6; i >= 0; i--) {
         const d = new Date();
         d.setHours(0, 0, 0, 0);
         d.setDate(d.getDate() - i);
         const k = dayKey(d);
-        const hasTx = db.txs.some(t => Number(t.amount) < 0 && dayKey(t.date) === k);
+        const hasTx = db.txs.some(t => dayKey(t.date) === k);
         days.push({
           key: k,
           label: d.toLocaleDateString('en-IN', { weekday: 'short' }).slice(0, 3),
@@ -3574,12 +4066,145 @@ ${sample}`;
         });
       }
       strip.innerHTML = days.map(w => `
-        <button class="week-pill tap ${w.active ? 'active' : ''} ${w.hasTx ? 'has-tx' : ''}" onclick="haptic('tick'); selectedBarDay='${w.key}'; renderWeekStrip(); renderChart(); openDrilldown('day','${w.key}')">
+        <button class="week-pill tap ${w.active ? 'active' : ''} ${w.hasTx ? 'has-tx' : ''}" onclick="selectPlannerDay('${w.key}')">
           <span class="wp-day">${w.label}</span>
           <span class="wp-num">${w.num}</span>
           <span class="wp-dot"></span>
         </button>
       `).join('');
+    }
+
+    function renderCalendarGrid() {
+      const grid = $('calGrid');
+      const titleEl = $('calMonthTitle');
+      if (!grid || !titleEl) return;
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      titleEl.textContent = `${monthNames[calMonth]} ${calYear}`;
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayK = dayKey(new Date());
+      const activeK = selectedPlannerDay || todayK;
+      const spendDays = new Set(db.txs.filter(t => Number(t.amount) !== 0).map(t => dayKey(t.date)));
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const k = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const cls = [
+          'cal-day tap in-month',
+          k === todayK ? 'is-today' : '',
+          k === activeK ? 'selected' : '',
+          spendDays.has(k) ? 'has-spend' : ''
+        ].filter(Boolean).join(' ');
+        cells += `<button type="button" class="${cls}" onclick="selectPlannerDay('${k}')"><span>${d}</span><span class="cal-dot"></span></button>`;
+      }
+      grid.innerHTML = cells;
+    }
+
+    function renderPlannerFeed() {
+      const feed = $('plannerDayFeed');
+      if (!feed) return;
+      const targetK = selectedPlannerDay || dayKey(new Date());
+      const list = db.txs.filter(t => dayKey(t.date) === targetK);
+      const out = list.filter(t => Number(t.amount) < 0).reduce((s, t) => s + Math.abs(t.amount), 0);
+      const d = new Date(`${targetK}T00:00:00`);
+      const lbl = Number.isNaN(d.getTime()) ? targetK : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+      if ($('plannerDayTitle')) $('plannerDayTitle').textContent = `${lbl} · ${list.length} ENTRIES`;
+      if ($('plannerDayTotal')) $('plannerDayTotal').textContent = out ? `−${money(out)}` : '₹0';
+      feed.innerHTML = buildTxCards(list);
+    }
+
+    function renderHomeCatVaults(deep) {
+      const el = $('homeCatVaults');
+      if (!el) return;
+      const topCats = deep.catList.slice(0, 4);
+      if (!topCats.length) {
+        el.innerHTML = '<div style="font-size:12px;color:var(--ink-2);">Add expenses or import a statement to see Category Vaults.</div>';
+        return;
+      }
+      el.innerHTML = topCats.map(c => {
+        const pct = c.budget > 0 ? Math.min(100, c.budgetUsedPercent) : c.sharePercent;
+        const barColor = c.budget > 0 && c.budgetUsedPercent > 95 ? 'var(--coral)' : 'var(--indigo)';
+        return `
+          <div class="cat-vault-row tap" onclick="openDrilldown('category','${c.category}')">
+            <div class="cat-vault-ico">${ICONS[c.category] || '💳'}</div>
+            <div class="cat-vault-body">
+              <div class="cat-vault-top">
+                <div>
+                  <div class="cat-vault-name">${c.category}</div>
+                  <div class="cat-vault-sub">${c.count} tx · Avg ${money(c.avgTicket)}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="cat-vault-pct">${money(c.amount)}</div>
+                  <div style="font-size:10px;color:var(--ink-2);">${c.budget > 0 ? `${pct}% of budget` : `${c.sharePercent}% share`}</div>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${barColor};"></div></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTrajectoryCurve() {
+      const svg = $('curveSvg');
+      if (!svg) return;
+      const pts = [];
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+        const k = dayKey(d);
+        let total = 0;
+        db.txs.forEach(t => { if (Number(t.amount) < 0 && dayKey(t.date) === k) total += Math.abs(t.amount); });
+        pts.push({ key: k, date: d, total });
+      }
+      const max = Math.max(1, ...pts.map(p => p.total));
+      if ($('curveStartLbl')) $('curveStartLbl').textContent = pts[0].date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }).toUpperCase();
+      if ($('curvePeakLbl')) $('curvePeakLbl').textContent = `Peak ${money(Math.max(...pts.map(p => p.total)))}`;
+
+      const W = 320, H = 126, padX = 10, padY = 14;
+      const coords = pts.map((p, idx) => ({
+        x: padX + (idx * (W - padX * 2)) / (pts.length - 1),
+        y: H - padY - ((p.total / max) * (H - padY * 2)),
+        total: p.total,
+        key: p.key
+      }));
+      let dPath = `M ${coords[0].x} ${coords[0].y}`;
+      for (let i = 1; i < coords.length; i++) {
+        const cx = (coords[i - 1].x + coords[i].x) / 2;
+        dPath += ` C ${cx} ${coords[i - 1].y}, ${cx} ${coords[i].y}, ${coords[i].x} ${coords[i].y}`;
+      }
+      const areaPath = `${dPath} L ${coords[coords.length - 1].x} ${H} L ${coords[0].x} ${H} Z`;
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="curveAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="curveLineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#e5c17b"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#curveAreaGrad)"></path>
+        <path d="${dPath}" fill="none" stroke="url(#curveLineGrad)" stroke-width="3" stroke-linecap="round"></path>
+        ${coords.map(c => c.total > 0 ? `<circle cx="${c.x}" cy="${c.y}" r="3.6" fill="#e5c17b" stroke="#050608" stroke-width="1.5" style="cursor:pointer;" onclick="openDrilldown('day','${c.key}')"></circle>` : '').join('')}
+      `;
+    }
+
+    function renderGoalsPane() {
+      const deep = computeDeep();
+      const firstName = (db.profile && db.profile.name ? db.profile.name.split(' ')[0] : 'Viraj');
+      if ($('trophyHeading')) $('trophyHeading').textContent = deep.savingsRate >= 40 ? `Great Discipline, ${firstName}!` : `Keep Optimizing, ${firstName}!`;
+      if ($('trophySub')) $('trophySub').textContent = `You retained ${deep.savingsRate}% of your inflow. ${deep.catList[0] ? `Top spend category is ${deep.catList[0].category} at ${money(deep.catList[0].amount)}.` : ''}`;
+      if ($('radarSpotRules')) $('radarSpotRules').textContent = `${(db.learned || []).length} rules`;
+      const list = $('goalsHabitList');
+      if (list) {
+        const items = [...(db.aiMemory?.habits || []), ...(db.aiMemory?.notes || [])];
+        list.innerHTML = items.length
+          ? items.map(x => `<div style="padding:10px 12px;border-radius:12px;background:var(--surface-2);border:0.5px solid var(--hairline);">${escapeHtml(x)}</div>`).join('')
+          : '<div style="color:var(--ink-2);">Add transactions or chat with Gemini to build personal habits.</div>';
+      }
     }
 
     function renderAll() {
@@ -3593,13 +4218,21 @@ ${sample}`;
       if ($('greetingText')) $('greetingText').textContent = `${greet}, ${firstName}`;
       if ($('greetingSub')) $('greetingSub').textContent = `${db.txs.length} tracked entries · ${deep.catList.length} active categories`;
       if ($('navAvatar')) $('navAvatar').textContent = initials(db.profile.name || 'VK');
+      if ($('profileAvatarLg')) $('profileAvatarLg').textContent = initials(db.profile.name || 'VK');
+      if ($('profileNameLg')) $('profileNameLg').textContent = db.profile.name || 'Viraj Kumar';
 
-      $('cardBankName').textContent = `${(db.profile.bank || 'HDFC BANK').toUpperCase()} · METAL`;
+      $('cardBankName').textContent = `${(db.profile.bank || 'HDFC BANK').toUpperCase()} · RESERVE`;
       $('balanceDisplay').textContent = money(deep.left);
       $('retainedPill').textContent = `✦ ${deep.savingsRate}% retained`;
       $('inflowDisplay').textContent = `+${money(deep.inflow)}`;
       $('outflowDisplay').textContent = `−${money(deep.outflow)}`;
       $('safePaceDisplay').textContent = `${money(Math.max(0, deep.left / 30))}`;
+
+      const totalBudget = Object.values(db.budgets || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+      const budgetPct = totalBudget > 0 ? Math.min(100, Math.round((deep.monthSpend / totalBudget) * 100)) : deep.savingsRate;
+      if ($('heroPaceLabel')) $('heroPaceLabel').textContent = totalBudget > 0 ? `Month Spend (${money(deep.monthSpend)} / ${money(totalBudget)})` : 'Monthly Spend Progress';
+      if ($('heroPaceVal')) $('heroPaceVal').textContent = `${budgetPct}%`;
+      if ($('heroPaceFill')) $('heroPaceFill').style.width = `${budgetPct}%`;
 
       $('bentoToday').textContent = money(deep.todaySpend);
       $('bentoWeek').textContent = money(deep.weekSpend);
@@ -3622,19 +4255,23 @@ ${sample}`;
       if ($('geminiMemorySub')) $('geminiMemorySub').textContent = `${habitCount} habits tracked · ${noteCount} saved memories`;
       if ($('aiModelBadge')) $('aiModelBadge').textContent = gActive ? '✦ Gemini Live' : 'Offline AI';
       if ($('homeGeminiPill')) $('homeGeminiPill').textContent = gActive ? '✦ Gemini Live' : '✦ Setup AI';
+      if ($('profStatTx')) $('profStatTx').textContent = `${db.txs.length} Entries`;
+      if ($('profStatRules')) $('profStatRules').textContent = `${(db.learned || []).length} Rules`;
+      if ($('profStatGemini')) $('profStatGemini').textContent = gActive ? '✦ Gemini Live' : 'Offline AI';
       if ($('aiBriefLine')) $('aiBriefLine').textContent = gActive
         ? `Gemini learning from ${db.txs.length} transactions & ${habitCount + noteCount} habits.`
         : 'Tap here to add your Gemini API key, or ask offline right away.';
       if ($('geminiModal') && $('geminiModal').classList.contains('open')) renderGeminiModal();
       document.querySelectorAll('.cur-sym').forEach(el => el.textContent = db.profile.currency || '₹');
 
-      // Circular Wealth Health Ring
+      // Big Circular Wealth Health Ring (r=48 -> C = 301.6)
       const pct = Math.max(0, Math.min(100, deep.savingsRate));
-      const circ = 213.6;
+      const circ = 301.6;
       if ($('retentionRingArc')) $('retentionRingArc').style.strokeDashoffset = (circ - (circ * pct) / 100).toFixed(1);
       if ($('retentionPct')) $('retentionPct').textContent = `${pct}%`;
       if ($('ringInflow')) $('ringInflow').textContent = `+${money(deep.inflow)}`;
       if ($('ringOutflow')) $('ringOutflow').textContent = `−${money(deep.outflow)}`;
+      if ($('ringSafeDay')) $('ringSafeDay').textContent = money(Math.max(0, deep.left / 30));
       if ($('ringBudgetState')) $('ringBudgetState').textContent = over.length ? `${over.length} Over Limit` : 'On Track';
 
       // Radar Habit Spotlight
@@ -3653,8 +4290,13 @@ ${sample}`;
       if ($('radarSpotMode')) $('radarSpotMode').textContent = deep.modeList[0] ? deep.modeList[0].mode : '—';
       if ($('radarSpotCount')) $('radarSpotCount').textContent = `${db.txs.length} entries`;
 
+      renderHomeCatVaults(deep);
       renderWeekStrip();
+      renderCalendarGrid();
+      renderPlannerFeed();
+      renderTrajectoryCurve();
       renderChart();
+      renderGoalsPane();
       renderHomeFeed();
 
       // Radar Sections
@@ -3721,6 +4363,16 @@ ${sample}`;
         try { const p = JSON.parse(ev.target.result); if (p && Array.isArray(p.txs)) { db = p; saveDb(); renderAll(); toast('Restored'); } } catch { toast('Invalid file'); }
       };
       r.readAsText(f);
+    }
+    async function cleanBadOutliers() {
+      const bad = db.txs.filter(t => Math.abs(Number(t.amount) || 0) > 10000000 || /^\d{2}\/\d{2}\/\d{4}$/.test(String(t.merchant || '').trim()));
+      if (!bad.length) return toast('No corrupted entries found — ledger is clean!');
+      if (await iosConfirm('Clean Corrupted Entries?', `Remove ${bad.length} outlier/UTR entry (>₹1Cr or date-only merchant) from old offline PDF parse?`, 'Clean', true)) {
+        db.txs = db.txs.filter(t => Math.abs(Number(t.amount) || 0) <= 10000000 && !/^\d{2}\/\d{2}\/\d{4}$/.test(String(t.merchant || '').trim()));
+        saveDb();
+        renderAll();
+        toast(`Cleaned ${bad.length} bad entries`);
+      }
     }
     async function resetDemo() {
       if (await iosConfirm('Reset Demo Data?', 'Replace current transactions with starter entries?', 'Reset', false)) { db = starterData(); saveDb(); renderAll(); toast('Reset complete'); }
