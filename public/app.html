@@ -24,32 +24,40 @@
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
       --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
-      --obsidian: #07090f;
-      --surface-1: #101522;
-      --surface-2: #171e2f;
-      --surface-3: #212a40;
-      --glass: rgba(14, 19, 31, 0.86);
-      --alert-glass: rgba(22, 29, 46, 0.94);
+      --obsidian: #040507;
+      --surface-1: #0c0f16;
+      --surface-2: #141923;
+      --surface-3: #1d2433;
+      --glass: rgba(12, 15, 22, 0.88);
+      --alert-glass: rgba(20, 25, 36, 0.94);
 
       --ink: #f8fafc;
       --ink-2: #94a3b8;
       --ink-3: #64748b;
-      --hairline: rgba(255, 255, 255, 0.09);
-      --specular: rgba(255, 255, 255, 0.16);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --specular: rgba(255, 255, 255, 0.14);
 
-      --gold: #c4ff4d;
-      --gold-deep: #1fe290;
-      --gold-soft: rgba(196, 255, 77, 0.14);
-      --indigo: #6c5ce7;
-      --indigo-soft: rgba(108, 92, 231, 0.18);
-      --emerald: #1fe290;
-      --emerald-soft: rgba(31, 226, 144, 0.15);
+      --gold: #e5c17b;
+      --gold-deep: #c49545;
+      --gold-soft: rgba(229, 193, 123, 0.14);
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --emerald: #22c58b;
+      --emerald-soft: rgba(34, 197, 139, 0.14);
       --sapphire: #38bdf8;
-      --sapphire-soft: rgba(56, 189, 248, 0.15);
-      --coral: #ff5757;
-      --coral-soft: rgba(255, 87, 87, 0.16);
-      --violet: #ff4f9a;
-      --ios-blue: #38bdf8;
+      --sapphire-soft: rgba(56, 189, 248, 0.14);
+      --coral: #f45b69;
+      --coral-soft: rgba(244, 91, 105, 0.15);
+      --violet: #a855f7;
+      --ios-blue: #3b82f6;
+
+      --cta-grad: linear-gradient(135deg, #6366f1, #8b5cf6);
+      --cta-ink: #ffffff;
+      --cta-glow: rgba(99, 102, 241, 0.45);
+      --hub-bg:
+        radial-gradient(circle at 92% 6%, rgba(229, 193, 123, 0.2), transparent 46%),
+        radial-gradient(circle at 6% 96%, rgba(99, 102, 241, 0.22), transparent 48%),
+        linear-gradient(155deg, #171832 0%, #0d101b 55%, #090b12 100%);
 
       --r-xl: 28px;
       --r-lg: 22px;
@@ -80,6 +88,60 @@
       --emerald: #00a870;
       --coral: #ff3b30;
       --ios-blue: #007aff;
+    }
+
+    html[data-accent="navi"] {
+      --obsidian: #050914;
+      --surface-1: #0c1428;
+      --surface-2: #131f3b;
+      --surface-3: #1c2c52;
+      --gold: #38bdf8;
+      --gold-deep: #0284c7;
+      --gold-soft: rgba(56, 189, 248, 0.15);
+      --indigo: #2563eb;
+      --indigo-soft: rgba(37, 99, 235, 0.2);
+      --cta-grad: linear-gradient(135deg, #2563eb, #06b6d4);
+      --cta-ink: #ffffff;
+      --cta-glow: rgba(37, 99, 235, 0.45);
+      --hub-bg:
+        radial-gradient(circle at 92% 8%, rgba(56, 189, 248, 0.22), transparent 46%),
+        linear-gradient(150deg, #10234d 0%, #09132c 60%, #060b18 100%);
+    }
+
+    html[data-accent="emerald"] {
+      --obsidian: #040806;
+      --surface-1: #0a140f;
+      --surface-2: #102018;
+      --surface-3: #172e23;
+      --gold: #2dd4bf;
+      --gold-deep: #0d9488;
+      --gold-soft: rgba(45, 212, 191, 0.15);
+      --indigo: #10b981;
+      --indigo-soft: rgba(16, 185, 129, 0.18);
+      --cta-grad: linear-gradient(135deg, #10b981, #14b8a6);
+      --cta-ink: #04120c;
+      --cta-glow: rgba(16, 185, 129, 0.45);
+      --hub-bg:
+        radial-gradient(circle at 92% 8%, rgba(45, 212, 191, 0.2), transparent 46%),
+        linear-gradient(150deg, #0c2920 0%, #071712 60%, #040a07 100%);
+    }
+
+    html[data-accent="crimson"] {
+      --obsidian: #09060d;
+      --surface-1: #140e1c;
+      --surface-2: #1d1529;
+      --surface-3: #2a1e3b;
+      --gold: #fbbf24;
+      --gold-deep: #d97706;
+      --gold-soft: rgba(251, 191, 36, 0.15);
+      --indigo: #ec4899;
+      --indigo-soft: rgba(236, 72, 153, 0.18);
+      --cta-grad: linear-gradient(135deg, #ec4899, #f43f5e);
+      --cta-ink: #ffffff;
+      --cta-glow: rgba(236, 72, 153, 0.45);
+      --hub-bg:
+        radial-gradient(circle at 92% 8%, rgba(236, 72, 153, 0.24), transparent 46%),
+        linear-gradient(150deg, #2d1236 0%, #160a1e 60%, #0a060e 100%);
     }
 
     @supports (corner-shape: squircle) {
@@ -214,8 +276,8 @@
       gap: 5px;
       padding: 6px 11px;
       border-radius: var(--r-pill);
-      background: linear-gradient(135deg, rgba(255, 87, 87, 0.18), rgba(196, 255, 77, 0.14));
-      border: 1px solid rgba(196, 255, 77, 0.35);
+      background: var(--gold-soft);
+      border: 1px solid var(--specular);
       color: var(--gold);
       font-size: 11px;
       font-weight: 800;
@@ -226,19 +288,14 @@
       overflow: hidden;
       border-radius: 26px;
       padding: 18px 18px 16px;
-      background:
-        radial-gradient(circle at 95% 0%, rgba(196, 255, 77, 0.14), transparent 45%),
-        radial-gradient(circle at 5% 100%, rgba(255, 87, 87, 0.14), transparent 45%),
-        linear-gradient(155deg, #161d31 0%, #0d111d 60%, #101522 100%);
+      background: var(--hub-bg);
       border: 1px solid var(--specular);
-      box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: #ffffff;
       margin-bottom: 14px;
     }
     html[data-theme="light"] .pop-hub {
-      background:
-        radial-gradient(circle at 95% 0%, rgba(31, 226, 144, 0.18), transparent 45%),
-        linear-gradient(145deg, #131c36 0%, #1f2b4d 100%);
+      background: var(--hub-bg);
     }
     .pop-hub-top {
       display: flex;
@@ -281,12 +338,12 @@
     .pop-add-pill {
       padding: 10px 16px;
       border-radius: var(--r-pill);
-      background: linear-gradient(135deg, #c4ff4d, #1fe290);
-      color: #07090f;
+      background: var(--cta-grad);
+      color: var(--cta-ink);
       font-size: 12.5px;
       font-weight: 850;
       white-space: nowrap;
-      box-shadow: 0 8px 20px -4px rgba(196, 255, 77, 0.45);
+      box-shadow: 0 8px 20px -4px var(--cta-glow);
     }
     .pop-actions-4 {
       display: grid;
@@ -313,10 +370,10 @@
       font-size: 20px;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
-    .pop-act-sq.coral { background: linear-gradient(145deg, rgba(255, 87, 87, 0.28), rgba(255, 79, 154, 0.2)); color: #ff8a8a; }
-    .pop-act-sq.violet { background: linear-gradient(145deg, rgba(108, 92, 231, 0.34), rgba(168, 85, 247, 0.22)); color: #c4b5fd; }
-    .pop-act-sq.mint { background: linear-gradient(145deg, rgba(196, 255, 77, 0.28), rgba(31, 226, 144, 0.22)); color: #c4ff4d; }
-    .pop-act-sq.sky { background: linear-gradient(145deg, rgba(56, 189, 248, 0.3), rgba(59, 130, 246, 0.22)); color: #7dd3fc; }
+    .pop-act-sq.coral { background: var(--coral-soft); color: var(--coral); }
+    .pop-act-sq.violet { background: var(--indigo-soft); color: #c4b5fd; }
+    .pop-act-sq.mint { background: var(--emerald-soft); color: var(--emerald); }
+    .pop-act-sq.sky { background: var(--sapphire-soft); color: var(--sapphire); }
     .pop-act-btn span { font-size: 11px; font-weight: 700; line-height: 1.2; color: rgba(248, 250, 252, 0.9); }
 
     .pop-gemini-strip {
@@ -331,7 +388,7 @@
       gap: 8px;
       font-size: 11.5px;
       font-weight: 700;
-      color: #c4ff4d;
+      color: var(--gold);
       cursor: pointer;
     }
 
@@ -1479,9 +1536,9 @@
       flex: 0 0 56px;
       height: 48px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #c4ff4d, #1fe290);
-      color: #07090f !important;
-      box-shadow: 0 8px 22px -4px rgba(196, 255, 77, 0.55);
+      background: var(--cta-grad);
+      color: var(--cta-ink) !important;
+      box-shadow: 0 8px 22px -4px var(--cta-glow);
       margin: 0 4px;
     }
     #dockAi span { font-size: 9.5px; font-weight: 850; }
@@ -2118,6 +2175,15 @@
             <button class="ios-switch on" id="darkSwitch" onclick="toggleTheme()"></button>
           </div>
           <div class="setting-row">
+            <div><h4>Luxury Color Palette</h4><p id="accentNameSub">Obsidian Titanium · Indigo &amp; Gold</p></div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="tap" onclick="applyAccent('titanium')" title="Obsidian Gold" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#e5c17b);border:2px solid var(--specular);"></button>
+              <button type="button" class="tap" onclick="applyAccent('navi')" title="Navi Cobalt" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#38bdf8);border:2px solid var(--specular);"></button>
+              <button type="button" class="tap" onclick="applyAccent('emerald')" title="Emerald Noir" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#10b981,#2dd4bf);border:2px solid var(--specular);"></button>
+              <button type="button" class="tap" onclick="applyAccent('crimson')" title="Crimson Velvet" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#fbbf24);border:2px solid var(--specular);"></button>
+            </div>
+          </div>
+          <div class="setting-row">
             <div><h4>Account &amp; Opening Balance</h4><p>Update bank name &amp; starting balance</p></div>
             <button class="mini-btn tap" onclick="openSheet('accountModal')">Edit</button>
           </div>
@@ -2736,7 +2802,23 @@
       haptic('tick');
       applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
     }
+    const ACCENT_KEY = 'pulse_accent_v1';
+    const ACCENT_LABELS = {
+      titanium: 'Obsidian Titanium · Indigo & Gold',
+      navi: 'Navi Cobalt · Sapphire & Cyan',
+      emerald: 'Emerald Noir · Carbon & Jade',
+      crimson: 'Velvet Noir · Rose & Amber'
+    };
+    function applyAccent(name = 'titanium', notify = true) {
+      const clean = ACCENT_LABELS[name] ? name : 'titanium';
+      if (clean === 'titanium') document.documentElement.removeAttribute('data-accent');
+      else document.documentElement.setAttribute('data-accent', clean);
+      try { localStorage.setItem(ACCENT_KEY, clean); } catch {}
+      if ($('accentNameSub')) $('accentNameSub').textContent = ACCENT_LABELS[clean];
+      if (notify) { haptic('tick'); toast(ACCENT_LABELS[clean]); }
+    }
     applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    applyAccent(localStorage.getItem(ACCENT_KEY) || 'titanium', false);
 
     window.addEventListener('scroll', () => $('navBar').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
