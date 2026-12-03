@@ -1118,6 +1118,7 @@
 
         <!-- 1-Click Where / When / How Intelligence Strip -->
         <div class="intel-strip">
+          <button class="intel-pill tap" onclick="openSheet('importModal')"><span class="dot"></span>📄 Upload Statement</button>
           <button class="intel-pill tap" onclick="openDrilldown('modes')"><span class="dot"></span>⚡ UPI vs Card</button>
           <button class="intel-pill tap" onclick="openDrilldown('time')"><span class="dot"></span>🕒 Time of Day</button>
           <button class="intel-pill tap" onclick="openDrilldown('merchants')"><span class="dot"></span>🏪 Top Merchants</button>
@@ -1374,23 +1375,48 @@
     </div>
   </div>
 
-  <!-- ==================== SHEET: IMPORT SMS / CSV ==================== -->
+  <!-- ==================== SHEET: AI STATEMENT AUTOPILOT ==================== -->
   <div class="overlay" id="importModal" onclick="closeOnBackdrop(event, 'importModal')">
     <div class="sheet">
       <div class="grabber"></div>
       <div class="sheet-head">
-        <h3>Import statement</h3>
+        <h3>AI Statement Autopilot</h3>
         <button class="sheet-close tap" onclick="closeSheet('importModal')">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:12px;">Paste UPI SMS alerts or CSV lines (`Merchant, Amount`).</p>
-      <div class="field">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <label style="margin:0;">Statement text</label>
-          <button type="button" onclick="fillSampleImport()" style="font-size:11.5px; font-weight:750; color:var(--ios-blue);">Load sample</button>
-        </div>
-        <textarea id="importTextArea" rows="5" placeholder="Blinkit Grocery, 540&#10;Uber Auto, 180&#10;Paid Rs 420 to Swiggy via UPI"></textarea>
+      <p style="font-size:12.5px; color:var(--ink-2); line-height:1.45; margin-bottom:12px;">
+        Upload any Bank CSV / TXT / PDF or paste UPI &amp; SMS alerts — PULSE AI automatically extracts merchants, sorts categories, skips duplicates, and updates all insights.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <label class="mini-btn gold tap" style="flex:1; text-align:center; padding:11px; cursor:pointer;">
+          📁 Upload File (.csv / .txt / .pdf)
+          <input type="file" id="statementFileInput" accept=".csv,.txt,.tsv,.pdf,text/csv,text/plain,application/pdf" style="display:none;" onchange="handleStatementFile(event)">
+        </label>
+        <button type="button" class="mini-btn tap" style="padding:11px 14px;" onclick="fillSampleImport()">Sample</button>
       </div>
-      <button type="button" class="btn-gold tap" onclick="runStatementImport()">Import &amp; Auto-Sort</button>
+      <div class="field">
+        <label>Or Paste Statement / Bank SMS</label>
+        <textarea id="importTextArea" rows="5" placeholder="03/12/2026, UPI/DR/43291/SWIGGY/HDFC, 420, ,&#10;Your A/C XX8192 is debited Rs 1899 at AMAZON INDIA&#10;Blinkit Grocery, 540" oninput="previewStatement()"></textarea>
+      </div>
+      <div id="importPreviewBox" style="display:none; margin-bottom:12px;" class="obsidian-card"></div>
+      <button type="button" class="btn-gold tap" onclick="runStatementImport()">✦ Auto-Import &amp; Analyze Everything</button>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET: BUDGET EDITOR ==================== -->
+  <div class="overlay" id="budgetModal" onclick="closeOnBackdrop(event, 'budgetModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h3 id="budgetModalTitle">Set Category Budget</h3>
+        <button class="sheet-close tap" onclick="closeSheet('budgetModal')">✕</button>
+      </div>
+      <form onsubmit="saveBudgetLimit(event)">
+        <div class="field">
+          <label>Monthly Limit (<span class="cur-sym">₹</span>)</label>
+          <input id="budgetLimitInput" type="number" min="0" step="100" required>
+        </div>
+        <button type="submit" class="btn-gold tap">Save Budget Limit</button>
+      </form>
     </div>
   </div>
 
@@ -1466,14 +1492,14 @@
     const CATEGORIES = ['Food', 'Grocery', 'Salary', 'Travel', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Transfer'];
     const ICONS = { Food: '☕', Grocery: '🧺', Salary: '💵', Travel: '✈️', Shopping: '🛍️', Entertainment: '🎟️', Bills: '🧾', Health: '💊', Transfer: '⇄' };
     const RULES = {
-      Grocery: ['blinkit', 'zepto', 'bigbasket', 'dmart', 'grocer', 'supermarket', 'kirana', 'instamart', 'milk'],
-      Food: ['swiggy', 'zomato', 'starbucks', 'cafe', 'coffee', 'pizza', 'burger', 'restaurant', 'dining', 'chai', 'kfc', 'mcdonalds'],
-      Travel: ['uber', 'ola', 'petrol', 'fuel', 'metro', 'cab', 'flight', 'train', 'irctc', 'rapido', 'indigo', 'auto'],
-      Shopping: ['amazon', 'flipkart', 'myntra', 'shopping', 'mall', 'nykaa', 'zara', 'ajio', 'apple'],
-      Entertainment: ['netflix', 'spotify', 'movie', 'cinema', 'youtube', 'game', 'pvr', 'bookmyshow', 'hotstar'],
-      Bills: ['rent', 'electricity', 'internet', 'broadband', 'recharge', 'insurance', 'wifi', 'jio', 'airtel', 'gas'],
-      Health: ['pharmacy', 'hospital', 'doctor', 'medical', 'gym', 'medicine', 'apollo', '1mg', 'cult'],
-      Salary: ['salary', 'payroll', 'income', 'credit', 'stipend', 'refund', 'dividend', 'bonus']
+      Grocery: ['blinkit', 'zepto', 'bigbasket', 'dmart', 'grocer', 'supermarket', 'kirana', 'instamart', 'milk', 'reliance fresh', 'nature basket'],
+      Food: ['swiggy', 'zomato', 'starbucks', 'cafe', 'coffee', 'pizza', 'burger', 'restaurant', 'dining', 'chai', 'kfc', 'mcdonald', 'domino', 'haldiram', 'bakery', 'biryani'],
+      Travel: ['uber', 'ola', 'petrol', 'fuel', 'diesel', 'metro', 'cab', 'flight', 'train', 'irctc', 'rapido', 'indigo', 'vistara', 'auto', 'hpcl', 'bpcl', 'iocl', 'shell', 'fastag', 'toll'],
+      Shopping: ['amazon', 'flipkart', 'myntra', 'shopping', 'mall', 'nykaa', 'zara', 'ajio', 'apple', 'croma', 'tata cliq', 'uniqlo', 'h&m'],
+      Entertainment: ['netflix', 'spotify', 'movie', 'cinema', 'youtube', 'game', 'pvr', 'inox', 'bookmyshow', 'hotstar', 'prime video', 'disney'],
+      Bills: ['rent', 'electricity', 'internet', 'broadband', 'recharge', 'insurance', 'wifi', 'jio', 'airtel', 'gas', 'water bill', 'bescom', 'lic'],
+      Health: ['pharmacy', 'hospital', 'doctor', 'medical', 'gym', 'medicine', 'apollo', '1mg', 'pharmeasy', 'cult', 'practo'],
+      Salary: ['salary', 'payroll', 'income', 'credit', 'stipend', 'refund', 'dividend', 'bonus', 'cashback']
     };
 
     const $ = id => document.getElementById(id);
@@ -1822,17 +1848,27 @@
       openSheet('drillModal');
     }
 
+    let editingBudgetCat = null;
     function editBudgetPrompt(cat, cur) {
-      const val = prompt(`Monthly budget for ${cat} (${db.profile.currency}):`, String(cur || 5000));
-      if (val === null) return;
-      const num = Math.round(Number(val));
-      if (!Number.isFinite(num) || num < 0) return toast('Enter a valid number');
+      editingBudgetCat = cat;
+      $('budgetModalTitle').textContent = `${ICONS[cat] || ''} ${cat} Monthly Budget`;
+      $('budgetLimitInput').value = cur || 5000;
+      openSheet('budgetModal');
+      setTimeout(() => $('budgetLimitInput').focus(), 220);
+    }
+
+    function saveBudgetLimit(e) {
+      e.preventDefault();
+      const num = Math.round(Number($('budgetLimitInput').value));
+      if (!Number.isFinite(num) || num < 0) return toast('Enter a valid amount');
       if (!db.budgets) db.budgets = {};
-      db.budgets[cat] = num;
+      db.budgets[editingBudgetCat] = num;
       saveDb();
+      haptic('success');
+      closeSheet('budgetModal');
       renderAll();
-      openDrilldown('budgets');
-      toast(`${cat} budget set to ${money(num)}`);
+      if ($('drillModal').classList.contains('open')) openDrilldown('budgets');
+      toast(`${editingBudgetCat} budget set to ${money(num)}`);
     }
 
     /* =====================================================================
@@ -1884,6 +1920,29 @@
       const text = String(raw || '').trim();
       const lower = text.toLowerCase();
       const deep = computeDeep();
+
+      // 0. Multi-line Bank Statement or SMS auto-ingest pasted directly in AI chat
+      if (text.includes('\n') || /\b(upi\/(?:dr|cr)|debited|credited|a\/c|avail bal|avl bal)\b/i.test(lower)) {
+        const parsed = parseStatementSmart(text);
+        if (parsed.length > 0) {
+          const res = commitParsedStatement(parsed);
+          return {
+            mutated: res.imported > 0,
+            reply: res.imported > 0
+              ? `Auto-parsed statement! Imported ${res.imported} transaction${res.imported === 1 ? '' : 's'}${res.skipped ? ` (${res.skipped} duplicate${res.skipped === 1 ? '' : 's'} skipped)` : ''}.`
+              : `All ${parsed.length} entries in that statement were already imported.`,
+            card: {
+              title: 'Statement Autopilot Summary',
+              rows: [
+                { label: 'Imported', value: `${res.imported} entries` },
+                { label: 'Total Outflow', value: money(res.totalOut) },
+                { label: 'Total Inflow', value: money(res.totalIn) },
+                ...(res.topCategory ? [{ label: 'Top Category', value: res.topCategory }] : [])
+              ]
+            }
+          };
+        }
+      }
 
       // 1. Set Budget
       const bMatch = lower.match(/(?:set|make|update|karo|rakh)\s+([a-z]+)\s+budget\s+(?:to|at|as)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i)
@@ -2153,37 +2212,242 @@
       toast(ch ? `Auto-sorted ${ch} entries` : 'Already tidy');
     }
 
-    /* Statement Import */
-    function fillSampleImport() {
-      $('importTextArea').value = 'Blinkit Grocery, 540\nUber Auto, 180\nPaid Rs 420 to Swiggy via UPI\nApollo Pharmacy, 620';
+    /* =====================================================================
+       AI STATEMENT AUTOPILOT (CSV / TXT / SMS / UPI / PDF)
+       ===================================================================== */
+    function cleanNarration(raw) {
+      const line = String(raw || '').trim();
+      const upiMatch = line.match(/UPI\/(?:DR|CR)\/[^/]+\/([^/]+)/i);
+      if (upiMatch) {
+        return {
+          merchant: upiMatch[1].replace(/[@._-].*$/, '').replace(/\s+/g, ' ').trim() || 'UPI Transfer',
+          mode: 'UPI',
+          isCredit: /UPI\/CR\//i.test(line)
+        };
+      }
+      const smsTo = line.match(/\b(?:to|at|towards|paid to|sent to|merchant)\s+([A-Za-z0-9 &._'-]{2,32}?)(?:\s+(?:on|via|ref|utr|avl|bal|using|from|upi)\b|[.,;]|$)/i);
+      const mode = /\bcard\b/i.test(line) ? 'Card' : /\b(neft|imps|rtgs|bank)\b/i.test(line) ? 'Bank transfer' : /\bcash\b/i.test(line) ? 'Cash' : 'UPI';
+      const isCredit = /\b(credited|received|deposit|salary|refund|cashback|\bcr\b)\b/i.test(line);
+      if (smsTo) return { merchant: smsTo[1].trim(), mode, isCredit };
+      return { merchant: line.replace(/^(?:upi|neft|imps|pos|ach)[-\/\s:]*/i, '').replace(/\s+/g, ' ').trim() || 'Statement Entry', mode, isCredit };
     }
+
+    function parseStatementDate(val) {
+      const s = String(val || '').trim();
+      if (!s) return new Date().toISOString();
+      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if (dmy) {
+        const y = dmy[3].length === 2 ? `20${dmy[3]}` : dmy[3];
+        const d = new Date(`${y}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}T12:00:00`);
+        if (!Number.isNaN(d.getTime())) return d.toISOString();
+      }
+      const parsed = new Date(s);
+      return !Number.isNaN(parsed.getTime()) ? parsed.toISOString() : new Date().toISOString();
+    }
+
+    function parseStatementSmart(rawText) {
+      if (!rawText || !rawText.trim()) return [];
+      const items = [];
+      rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+        if (/^(date|tx|transaction|timestamp|merchant|description|narration|s\.?no)\b/i.test(line)) return;
+        let parts = line.split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
+        if (parts.length < 2) parts = line.split('\t').map(s => s.trim());
+        if (parts.length < 2) parts = line.split('|').map(s => s.trim());
+
+        let date = new Date().toISOString();
+        let merchant = '', category = '', amount = NaN, isCredit = false, mode = 'UPI';
+
+        if (parts.length >= 5) {
+          date = parseStatementDate(parts[0]);
+          const cl = cleanNarration(parts[1]);
+          merchant = cl.merchant; mode = cl.mode;
+          const w = parseFloat(String(parts[2] || '').replace(/[^0-9.-]/g, ''));
+          const d = parseFloat(String(parts[3] || '').replace(/[^0-9.-]/g, ''));
+          const colA = parseFloat(String(parts[parts.length - 3] || '').replace(/[^0-9.-]/g, ''));
+          const colB = parseFloat(String(parts[parts.length - 2] || '').replace(/[^0-9.-]/g, ''));
+          if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) { amount = d; isCredit = true; }
+          else if (Number.isFinite(w) && w > 0) { amount = -Math.abs(w); }
+          else if (Number.isFinite(colB) && colB > 0 && (!Number.isFinite(colA) || colA === 0)) { amount = colB; isCredit = true; }
+          else if (Number.isFinite(colA) && colA > 0) { amount = -Math.abs(colA); }
+        } else if (parts.length === 4) {
+          date = parseStatementDate(parts[0]);
+          const cl = cleanNarration(parts[1]);
+          merchant = cl.merchant; mode = cl.mode;
+          const w = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+          const d = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
+          if (Number.isFinite(d) && (!Number.isFinite(w) || parts[2] === '' || w === 0)) {
+            amount = Math.abs(d); isCredit = true;
+          } else {
+            category = parts[2];
+            amount = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
+          }
+        } else if (parts.length === 3) {
+          const maybeAmt = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+          if (Number.isFinite(maybeAmt)) {
+            date = parseStatementDate(parts[0]);
+            const cl = cleanNarration(parts[1]);
+            merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+            amount = maybeAmt;
+          } else {
+            const cl = cleanNarration(parts[0]);
+            merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+            category = parts[1];
+            amount = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+          }
+        } else if (parts.length === 2) {
+          const cl = cleanNarration(parts[0]);
+          merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+          amount = parseFloat(parts[1].replace(/[^0-9.-]/g, ''));
+        } else {
+          const m = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)/i) || line.match(/\b([\d,]+(?:\.\d+)?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
+          if (m) {
+            amount = parseFloat(m[1].replace(/,/g, ''));
+            const cl = cleanNarration(line.replace(m[0], ' '));
+            merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+          }
+        }
+
+        if (!Number.isFinite(amount) || amount === 0) return;
+        const pred = classify(merchant);
+        if (!category || !CATEGORIES.includes(category)) category = pred.category;
+        const lineCredit = isCredit || category === 'Salary' || /\+\s*[\d,]|\bcr\b|credited|refund|cashback|deposit/i.test(line);
+        const signed = lineCredit ? Math.abs(amount) : -Math.abs(amount);
+        items.push({ merchant, category, amount: signed, mode, date, location: 'Statement Autopilot', manual: false });
+      });
+      return items;
+    }
+
+    function commitParsedStatement(parsed) {
+      const existing = new Set(db.txs.map(t => `${t.merchant.toLowerCase()}|${Math.round(Math.abs(t.amount))}|${dayKey(t.date)}`));
+      let imported = 0, skipped = 0, totalOut = 0, totalIn = 0;
+      const catCount = {};
+
+      parsed.forEach((item, idx) => {
+        const key = `${item.merchant.toLowerCase()}|${Math.round(Math.abs(item.amount))}|${dayKey(item.date)}`;
+        if (existing.has(key)) { skipped++; return; }
+        existing.add(key);
+        db.txs.unshift({ id: Date.now() + idx, ...item });
+        imported++;
+        if (item.amount > 0) totalIn += item.amount;
+        else { totalOut += Math.abs(item.amount); catCount[item.category] = (catCount[item.category] || 0) + Math.abs(item.amount); }
+      });
+
+      const topCategory = Object.entries(catCount).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+      return { imported, skipped, totalOut, totalIn, topCategory };
+    }
+
+    async function extractPdfText(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const latin = new TextDecoder('latin1').decode(bytes);
+      const chunks = [];
+      const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+      let match;
+      while ((match = streamRegex.exec(latin)) !== null) {
+        const raw = match[1];
+        const rawBytes = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) rawBytes[i] = raw.charCodeAt(i);
+        let decoded = raw;
+        if (typeof DecompressionStream === 'function') {
+          try {
+            const ds = new DecompressionStream('deflate');
+            const writer = ds.writable.getWriter();
+            writer.write(rawBytes);
+            writer.close();
+            const buf = await new Response(ds.readable).arrayBuffer();
+            decoded = new TextDecoder('latin1').decode(buf);
+          } catch {}
+        }
+        const textOps = decoded.match(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g);
+        if (textOps) chunks.push(textOps.map(t => t.slice(1, -1).replace(/\\([()\\])/g, '$1')).join(' '));
+      }
+      return chunks.join('\n');
+    }
+
+    async function handleStatementFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      toast(`Reading ${file.name}…`);
+      try {
+        if (/\.pdf$/i.test(file.name)) {
+          const buf = await file.arrayBuffer();
+          const txt = await extractPdfText(buf);
+          $('importTextArea').value = txt || '';
+          if (!txt.trim()) toast('Scanned/encrypted PDF — try CSV/TXT or paste text');
+        } else {
+          $('importTextArea').value = await file.text();
+        }
+        previewStatement();
+      } catch {
+        toast('Could not read file');
+      }
+    }
+
+    function previewStatement() {
+      const text = $('importTextArea').value.trim();
+      const box = $('importPreviewBox');
+      if (!text) { box.style.display = 'none'; return; }
+      const parsed = parseStatementSmart(text);
+      if (!parsed.length) {
+        box.style.display = 'block';
+        box.innerHTML = '<div style="font-size:12px;color:var(--ink-2);">No transactions detected yet — paste CSV, UPI, or Bank SMS lines.</div>';
+        return;
+      }
+      const out = parsed.filter(p => p.amount < 0).reduce((s, p) => s + Math.abs(p.amount), 0);
+      const inc = parsed.filter(p => p.amount > 0).reduce((s, p) => s + p.amount, 0);
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:750;margin-bottom:8px;">
+          <span style="color:var(--gold);">✦ AI Ready: ${parsed.length} entries</span>
+          <span>−${money(out)} / +${money(inc)}</span>
+        </div>
+        <div style="max-height:110px;overflow-y:auto;font-size:11.5px;color:var(--ink-2);">
+          ${parsed.slice(0, 6).map(p => `<div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${ICONS[p.category] || '💳'} ${escapeHtml(p.merchant)} (${p.category})</span><strong style="color:var(--ink);">${p.amount > 0 ? '+' : '−'}${money(p.amount)}</strong></div>`).join('')}
+          ${parsed.length > 6 ? `<div style="margin-top:4px;opacity:.7;">+${parsed.length - 6} more entries…</div>` : ''}
+        </div>
+      `;
+    }
+
+    function fillSampleImport() {
+      $('importTextArea').value = [
+        '03/12/2026, UPI/DR/432910293/SWIGGY/HDFC/swiggy@axisbank, 420.00, , 66160.00',
+        '02/12/2026, Blinkit Grocery, , 680',
+        'Your A/C XX8192 is debited Rs 1899.00 at AMAZON INDIA via Card',
+        '01/12/2026, Acme Studio Payroll, Salary, +85000'
+      ].join('\n');
+      previewStatement();
+    }
+
     function runStatementImport() {
       const text = $('importTextArea').value.trim();
-      if (!text) return;
-      let count = 0;
-      text.split(/\n+/).map(l => l.trim()).filter(Boolean).forEach((line, idx) => {
-        let merchant = '', amt = 0;
-        const parts = line.split(',');
-        if (parts.length >= 2 && !isNaN(parseFloat(parts[parts.length - 1]))) {
-          amt = Math.abs(parseFloat(parts[parts.length - 1]));
-          merchant = parts[0].trim();
-        } else {
-          const m = line.match(/(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
-          if (m) { amt = Math.abs(parseFloat(m[1])); merchant = line.replace(m[0], '').replace(/paid|to|via|upi|debited|for/gi, ' ').replace(/\s+/g, ' ').trim() || 'Imported'; }
-        }
-        if (amt > 0 && merchant) {
-          const cat = classify(merchant).category;
-          db.txs.unshift({ id: Date.now() + idx, merchant, category: cat, amount: cat === 'Salary' ? amt : -amt, mode: 'UPI', location: 'Statement Import', date: new Date().toISOString(), manual: false });
-          count++;
-        }
-      });
-      if (!count) return toast('No valid amounts found');
+      if (!text) return toast('Paste or upload a statement first');
+      const parsed = parseStatementSmart(text);
+      if (!parsed.length) return toast('No valid transactions found');
+      const res = commitParsedStatement(parsed);
       saveDb();
       haptic('success');
       $('importTextArea').value = '';
+      $('importPreviewBox').style.display = 'none';
       closeSheet('importModal');
-      toast(`Imported ${count} transactions`);
       renderAll();
+
+      // Feed AI summary automatically into AI Command Center
+      switchTab('ai');
+      const stream = $('aiStream');
+      if (!stream.innerHTML.trim()) initAiWelcome();
+      stream.innerHTML += `
+        <div class="msg ai">
+          Statement Autopilot finished! Imported <strong>${res.imported}</strong> transaction${res.imported === 1 ? '' : 's'}${res.skipped ? ` (${res.skipped} duplicate${res.skipped === 1 ? '' : 's'} skipped)` : ''}.
+          <div class="msg-card">
+            <div class="msg-card-title">✦ Statement Executive Summary</div>
+            <div class="msg-card-row"><span>Imported</span><strong>${res.imported} entries</strong></div>
+            <div class="msg-card-row"><span>Debited</span><strong>${money(res.totalOut)}</strong></div>
+            <div class="msg-card-row"><span>Credited</span><strong>${money(res.totalIn)}</strong></div>
+            ${res.topCategory ? `<div class="msg-card-row"><span>Top Category</span><strong>${res.topCategory}</strong></div>` : ''}
+          </div>
+        </div>
+      `;
+      stream.scrollTop = stream.scrollHeight;
+      toast(`Imported ${res.imported} transactions`);
     }
 
     function saveAccountInfo(e) {
@@ -2282,19 +2546,32 @@
         const data = await res.json();
         if (data && data.success && Array.isArray(data.transactions || data.data)) {
           const rows = data.transactions || data.data;
-          const keys = new Set(db.txs.map(t => `${t.merchant}|${Math.abs(t.amount)}`));
+          const serverKeys = new Set(rows.map(r => `${(r.merchant || r.title || '').toLowerCase()}|${Math.round(Math.abs(r.amount))}`));
+          const localKeys = new Set(db.txs.map(t => `${t.merchant.toLowerCase()}|${Math.round(Math.abs(t.amount))}`));
+
+          // Push phone-only entries to MacBook server
+          const toPush = db.txs.filter(t => !serverKeys.has(`${t.merchant.toLowerCase()}|${Math.round(Math.abs(t.amount))}`));
+          for (const t of toPush.slice(0, 25)) {
+            await fetch(`${base}/api/transactions`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ amount: Math.abs(t.amount), category: t.category, merchant: t.merchant, payment_type: t.mode || 'UPI' })
+            }).catch(() => {});
+          }
+
+          // Pull MacBook entries to phone
           let added = 0;
           rows.forEach(r => {
             const amt = Number(r.amount) || 0;
             const m = r.merchant || r.title || 'Entry';
-            if (!keys.has(`${m}|${Math.abs(amt)}`)) {
+            if (!localKeys.has(`${m.toLowerCase()}|${Math.round(Math.abs(amt))}`)) {
               db.txs.unshift({ id: Date.now() + added, merchant: m, category: r.category || 'Transfer', amount: amt, mode: r.payment_type || 'UPI', location: r.location || 'Mac Sync', date: r.date || new Date().toISOString(), manual: true });
               added++;
             }
           });
           saveDb();
           renderAll();
-          if (!silent) { haptic('success'); toast(added ? `Synced ${added} entries from MacBook` : 'Already in sync'); }
+          if (!silent) { haptic('success'); toast(`Synced (${toPush.length} pushed, ${added} pulled)`); }
         }
       } catch { if (!silent) toast('MacBook server not reachable'); }
     }
@@ -2430,18 +2707,27 @@
     }
 
     function exportJson() {
+      const name = `pulse-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      const content = JSON.stringify(db, null, 2);
+      if (window.PulseNative && window.PulseNative.exportFile && window.PulseNative.exportFile(name, content, 'application/json')) {
+        haptic('success'); toast('Opening Save / Share sheet'); return;
+      }
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
-      a.download = `pulse-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+      a.download = name;
       a.click();
       toast('Backup exported');
     }
     function exportCsv() {
+      const name = `pulse-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
       let csv = 'Date,Merchant,Category,Mode,Location,Amount\n';
       db.txs.forEach(t => { csv += `"${t.date.slice(0, 10)}","${t.merchant.replace(/"/g, '""')}","${t.category}","${t.mode || 'UPI'}","${(t.location || '').replace(/"/g, '""')}",${t.amount}\n`; });
+      if (window.PulseNative && window.PulseNative.exportFile && window.PulseNative.exportFile(name, csv, 'text/csv')) {
+        haptic('success'); toast('Opening Save / Share sheet'); return;
+      }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = `pulse-ledger-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = name;
       a.click();
       toast('CSV exported');
     }

@@ -49,26 +49,26 @@ jobs:
           ./gradlew assembleDebug --max-workers=2 || (sleep 15 && ./gradlew assembleDebug --max-workers=2)
 
       - name: Prepare APK artifact
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk PULSE-v2.0.0-android.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk PULSE-v2.1.0-android.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: PULSE-android-apk
-          path: PULSE-v2.0.0-android.apk
+          path: PULSE-v2.1.0-android.apk
 
-      - name: Publish Release v2.0.0 with Android APK
+      - name: Publish Release v2.1.0 with Android APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.0
-          name: PULSE v2.0.0 — OLED Obsidian Metal & AI Command Center
+          tag_name: v2.1.0
+          name: PULSE v2.1.0 — AI Statement Autopilot & Full Native Controls
           body: |
-            ## PULSE v2.0.0 — Flagship OLED Obsidian & Agentic AI Edition
+            ## PULSE v2.1.0 — Drop Any Statement & Let AI Handle Everything
 
-            Rebuilt from the ground up for OLED Black luxury, Apple iOS HIG stacked sheets & haptics, 1-click deep financial drill-downs, and conversational Voice/Text AI control.
+            Upload Bank CSV / TXT / PDF statements or paste UPI & SMS alerts — PULSE AI extracts merchants, sorts categories, skips duplicates, updates budgets, and generates instant executive insights.
 
             ### 📱 Download & Install
-            1. Tap **`PULSE-v2.0.0-android.apk`** below on your Android phone.
-            2. Install & open — MacBook Live Sync and GitHub OTA keep your app updated automatically!
-          files: PULSE-v2.0.0-android.apk
+            1. Tap **`PULSE-v2.1.0-android.apk`** below on your Android phone.
+            2. Install & open — future UI edits auto-sync via MacBook Live Sync or GitHub OTA.
+          files: PULSE-v2.1.0-android.apk
           make_latest: true

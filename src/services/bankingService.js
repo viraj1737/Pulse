@@ -202,53 +202,115 @@ class BankingService {
     return AIService.classifySync(merchantName, amount).category;
   }
 
-  /** Parse CSV / TSV / pipe / narration exports into typed items. */
+  /** Extract clean merchant name & payment mode from UPI/SMS/Bank narration. */
+  static cleanNarration(raw) {
+    const line = String(raw || '').trim();
+    const upiMatch = line.match(/UPI\/(?:DR|CR)\/[^/]+\/([^/]+)/i);
+    if (upiMatch) {
+      return {
+        merchant: upiMatch[1].replace(/[@._-].*$/, '').replace(/\s+/g, ' ').trim() || 'UPI Transfer',
+        mode: 'UPI',
+        isCredit: /UPI\/CR\//i.test(line)
+      };
+    }
+    const smsToMatch = line.match(/\b(?:to|at|towards|paid to|sent to|merchant)\s+([A-Za-z0-9 &._'-]{2,32}?)(?:\s+(?:on|via|ref|utr|avl|bal|using|from|upi)\b|[.,;]|$)/i);
+    const mode = /\bcard\b/i.test(line) ? 'Card' : /\b(neft|imps|rtgs|bank)\b/i.test(line) ? 'Bank transfer' : /\bcash\b/i.test(line) ? 'Cash' : 'UPI';
+    const isCredit = /\b(credited|received|deposit|salary|refund|cashback|\bcr\b)\b/i.test(line);
+    if (smsToMatch) {
+      return { merchant: smsToMatch[1].trim(), mode, isCredit };
+    }
+    return {
+      merchant: line.replace(/^(?:upi|neft|imps|pos|ach)[-\/\s:]*/i, '').replace(/\s+/g, ' ').trim() || 'Statement Entry',
+      mode,
+      isCredit
+    };
+  }
+
+  /** Parse CSV / TSV / Bank SMS / UPI / narration exports into typed items. */
   static parseRawStatementText(rawText) {
     if (typeof rawText !== 'string' || !rawText.trim()) return [];
 
     return rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean).flatMap(line => {
-      if (/^(date|tx|transaction|timestamp|merchant|description|narration)/i.test(line)) return [];
+      if (/^(date|tx|transaction|timestamp|merchant|description|narration|s\.?no)\b/i.test(line)) return [];
 
       let parts = line.split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
       if (parts.length < 2) parts = line.split('\t').map(s => s.trim());
       if (parts.length < 2) parts = line.split('|').map(s => s.trim());
 
-      let date = daysAgo(0);
-      let merchant = 'Payment';
+      let date = new Date().toISOString();
+      let merchant = '';
       let category = '';
       let amount = NaN;
+      let isCredit = false;
+      let mode = 'UPI';
 
-      if (parts.length >= 4) {
-        date = parts[0];
-        merchant = parts[1];
-        category = parts[2];
-        amount = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
+      if (parts.length >= 5) {
+        // Real Bank CSV: Date, Narration, [Ref], Withdrawal/Debit, Deposit/Credit, [Balance]
+        date = parts[0] || date;
+        const cleaned = this.cleanNarration(parts[1]);
+        merchant = cleaned.merchant;
+        mode = cleaned.mode;
+        const colA = parseFloat(String(parts[parts.length - 3] || '').replace(/[^0-9.-]/g, ''));
+        const colB = parseFloat(String(parts[parts.length - 2] || '').replace(/[^0-9.-]/g, ''));
+        const w = parseFloat(String(parts[2] || '').replace(/[^0-9.-]/g, ''));
+        const d = parseFloat(String(parts[3] || '').replace(/[^0-9.-]/g, ''));
+        if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) { amount = d; isCredit = true; }
+        else if (Number.isFinite(w) && w > 0) { amount = -Math.abs(w); }
+        else if (Number.isFinite(colB) && colB > 0 && (!Number.isFinite(colA) || colA === 0)) { amount = colB; isCredit = true; }
+        else if (Number.isFinite(colA) && colA > 0) { amount = -Math.abs(colA); }
+      } else if (parts.length === 4) {
+        const w = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
+        const d = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
+        if (Number.isFinite(d) && (!Number.isFinite(w) || parts[2] === '' || w === 0)) {
+          date = parts[0];
+          const cleaned = this.cleanNarration(parts[1]);
+          merchant = cleaned.merchant; mode = cleaned.mode;
+          amount = Math.abs(d); isCredit = true;
+        } else {
+          date = parts[0];
+          const cleaned = this.cleanNarration(parts[1]);
+          merchant = cleaned.merchant; mode = cleaned.mode;
+          category = parts[2];
+          amount = parseFloat(parts[3].replace(/[^0-9.-]/g, ''));
+        }
       } else if (parts.length === 3) {
         const maybeAmount = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
         if (Number.isFinite(maybeAmount)) {
           date = parts[0];
-          merchant = parts[1];
+          const cleaned = this.cleanNarration(parts[1]);
+          merchant = cleaned.merchant; mode = cleaned.mode; isCredit = cleaned.isCredit;
           amount = maybeAmount;
         } else {
-          merchant = parts[0];
+          const cleaned = this.cleanNarration(parts[0]);
+          merchant = cleaned.merchant; mode = cleaned.mode; isCredit = cleaned.isCredit;
           category = parts[1];
           amount = parseFloat(parts[2].replace(/[^0-9.-]/g, ''));
         }
       } else if (parts.length === 2) {
-        merchant = parts[0];
+        const cleaned = this.cleanNarration(parts[0]);
+        merchant = cleaned.merchant; mode = cleaned.mode; isCredit = cleaned.isCredit;
         amount = parseFloat(parts[1].replace(/[^0-9.-]/g, ''));
+      } else {
+        // Freeform Bank SMS / UPI text line
+        const amtMatch = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)/i) || line.match(/\b([\d,]+(?:\.\d+)?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
+        if (amtMatch) {
+          amount = parseFloat(amtMatch[1].replace(/,/g, ''));
+          const cleaned = this.cleanNarration(line.replace(amtMatch[0], ' '));
+          merchant = cleaned.merchant; mode = cleaned.mode; isCredit = cleaned.isCredit;
+        }
       }
 
       if (!Number.isFinite(amount) || amount === 0) return [];
-      if (!category) category = this.categorizeMerchant(merchant);
+      if (!category || !CATEGORIES.includes(category)) category = this.categorizeMerchant(merchant, amount);
 
-      const isCredit = category === 'Salary' || /\+\s*[\d,]|\bcr\b|credit/i.test(line);
-      if (category !== 'Salary' && amount > 0 && !isCredit) amount = -Math.abs(amount);
+      const lineCredit = isCredit || category === 'Salary' || /\+\s*[\d,]|\bcr\b|credited|refund|cashback|deposit/i.test(line);
+      if (lineCredit) amount = Math.abs(amount);
+      else amount = -Math.abs(amount);
 
       const parsedDate = new Date(date);
-      if (!Number.isNaN(parsedDate.getTime())) date = parsedDate.toISOString();
+      const finalDate = !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : new Date().toISOString();
 
-      return [{ date, merchant, category, amount, payment_type: 'UPI' }];
+      return [{ date: finalDate, merchant, category, amount, payment_type: mode, isCredit: lineCredit }];
     });
   }
 

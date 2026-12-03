@@ -37,7 +37,7 @@ class AIService {
   static status() {
     return {
       engine: 'PULSE Adaptive Intelligence',
-      mode: process.env.OPENAI_API_KEY ? 'llm-assisted' : 'local-learning',
+      mode: process.env.ANTHROPIC_API_KEY ? 'claude-assisted' : process.env.OPENAI_API_KEY ? 'llm-assisted' : 'local-learning',
       learnedRules: (store.learnings || []).length,
       categories: CATEGORIES,
       icons: CATEGORY_ICONS,
@@ -64,9 +64,45 @@ class AIService {
     return rule;
   }
 
-  /** Optional LLM call — used only when OPENAI_API_KEY is configured. */
+  /** Optional LLM call — supports Claude (ANTHROPIC_API_KEY) or OpenAI (OPENAI_API_KEY). */
   static async llmClassify(merchant, amount) {
-    if (!process.env.OPENAI_API_KEY || typeof fetch !== 'function') return null;
+    if (typeof fetch !== 'function') return null;
+
+    if (process.env.ANTHROPIC_API_KEY) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3000);
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': process.env.ANTHROPIC_API_KEY,
+            'anthropic-version': '2023-06-01'
+          },
+          body: JSON.stringify({
+            model: 'claude-3-5-haiku-latest',
+            max_tokens: 120,
+            system: `Classify a bank transaction into exactly one of: ${CATEGORIES.join(', ')}. Reply only JSON: {"category":"...","confidence":0.9,"reason":"short reason"}.`,
+            messages: [{ role: 'user', content: `Merchant: ${merchant}. Amount: ${amount}.` }]
+          })
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const body = await res.json();
+          const txt = body.content?.[0]?.text || '';
+          const match = txt.match(/\{[\s\S]*\}/);
+          if (match) {
+            const parsed = JSON.parse(match[0]);
+            if (CATEGORIES.includes(parsed.category)) {
+              return { category: parsed.category, confidence: clamp(parsed.confidence || 0.92), source: 'claude', reason: parsed.reason || 'Claude classification' };
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (!process.env.OPENAI_API_KEY) return null;
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 2500);

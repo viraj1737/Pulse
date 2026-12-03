@@ -52,6 +52,21 @@ router.get('/transactions', transactionController.getAll);
 router.post('/transactions', transactionController.create);
 router.delete('/transactions/:id', transactionController.remove);
 router.post('/transactions/import-statement', transactionController.importStatement);
+router.post('/ai/ingest-statement', (req, res) => {
+  try {
+    const { items, rawText } = req.body || {};
+    const result = BankingService.importStatement(items || rawText);
+    const analytics = AnalyticsService.computeDeep(store.transactions, store.budgets);
+    res.json({
+      success: true,
+      message: `Imported ${result.importedCount} entries — AI sorted & updated analytics.`,
+      result,
+      analytics
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, message: err.message });
+  }
+});
 router.patch('/transactions/:id/category', transactionController.updateCategory);
 
 // Deep Analytics & Budgets

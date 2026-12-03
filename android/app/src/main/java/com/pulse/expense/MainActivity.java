@@ -1,12 +1,18 @@
 package com.pulse.expense;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
+import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -48,6 +54,7 @@ public class MainActivity extends BridgeActivity {
             WebSettings settings = this.bridge.getWebView().getSettings();
             settings.setDomStorageEnabled(true);
             settings.setDatabaseEnabled(true);
+            settings.setAllowFileAccess(true);
             settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
             this.bridge.getWebView().setOverScrollMode(View.OVER_SCROLL_NEVER);
             this.bridge.getWebView().addJavascriptInterface(new PulseNativeBridge(), "PulseNative");
@@ -67,7 +74,7 @@ public class MainActivity extends BridgeActivity {
             }
             View content = findViewById(android.R.id.content);
             if (content != null) {
-                content.setBackgroundColor(Color.parseColor(isLight ? "#f5f7fb" : "#050608"));
+                content.setBackgroundColor(Color.parseColor(isLight ? "#f3f5f9" : "#050608"));
             }
         });
     }
@@ -115,6 +122,35 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void setThemeLight(boolean isLight) {
             applySystemBarAppearance(isLight);
+        }
+
+        @JavascriptInterface
+        public boolean exportFile(String filename, String content, String mimeType) {
+            try {
+                File out = new File(getCacheDir(), filename);
+                try (FileOutputStream fos = new FileOutputStream(out)) {
+                    fos.write(content.getBytes(StandardCharsets.UTF_8));
+                    fos.flush();
+                }
+                Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".fileprovider", out);
+                Intent share = new Intent(Intent.ACTION_SEND);
+                share.setType(mimeType != null ? mimeType : "text/plain");
+                share.putExtra(Intent.EXTRA_STREAM, uri);
+                share.putExtra(Intent.EXTRA_SUBJECT, filename);
+                share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(Intent.createChooser(share, "Save or Share " + filename));
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void copyText(String text) {
+            runOnUiThread(() -> {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("PULSE", text));
+            });
         }
 
         @JavascriptInterface
