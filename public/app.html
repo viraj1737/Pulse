@@ -1640,7 +1640,7 @@
           { id: 108, merchant: 'Amazon India', category: 'Shopping', amount: -1899, mode: 'Card', location: 'Online', date: daysAgo(2, 14), manual: true },
           { id: 109, merchant: 'Blinkit', category: 'Grocery', amount: -680, mode: 'UPI', location: '10-min Delivery', date: daysAgo(1, 10), manual: true },
           { id: 110, merchant: 'Swiggy', category: 'Food', amount: -420, mode: 'UPI', location: 'Lunch', date: daysAgo(0, 13), manual: true }
-        ]
+        ].map(t => ({ ...t, demo: true }))
       };
     }
 
@@ -1656,6 +1656,7 @@
     let radarPane = 'overview';
     let balanceMasked = false;
     let txType = 'expense';
+    let serverSyncLive = false;
 
     function toggleBalanceMask() {
       haptic('tick');
@@ -3400,17 +3401,34 @@ ${sample}`;
     }
 
     async function syncWithMacServer(silent = false) {
-      const base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
+      let base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
       try {
-        const res = await fetch(`${base}/api/transactions`);
+        const ping = await fetchMacVersion(base);
+        if (!ping) {
+          const found = await probeMacServer();
+          if (!found) { if (!silent) toast('MacBook server not reachable'); return false; }
+          base = found.base;
+        }
+        const res = await fetch(`${base}/api/transactions`, { cache: 'no-store' });
         const data = await res.json();
         if (data && data.success && Array.isArray(data.transactions || data.data)) {
           const rows = data.transactions || data.data;
-          const serverKeys = new Set(rows.map(r => `${(r.merchant || r.title || '').toLowerCase()}|${Math.round(Math.abs(r.amount))}`));
-          const localKeys = new Set(db.txs.map(t => `${t.merchant.toLowerCase()}|${Math.round(Math.abs(t.amount))}`));
+          serverSyncLive = true;
+          setSyncState(true);
 
-          // Push phone-only entries to MacBook server
-          const toPush = db.txs.filter(t => !serverKeys.has(`${t.merchant.toLowerCase()}|${Math.round(Math.abs(t.amount))}`));
+          // First real sync: drop the starter demo entries so only real data shows.
+          if (!syncCfg.ledgerSynced) {
+            db.txs = db.txs.filter(t => !t.demo);
+            syncCfg.ledgerSynced = true;
+            saveSyncCfg();
+          }
+
+          const keyOf = (m, a) => `${String(m || '').toLowerCase()}|${Math.round(Math.abs(Number(a) || 0))}`;
+          const serverKeys = new Set(rows.map(r => keyOf(r.merchant || r.title, r.amount)));
+          const localKeys = new Set(db.txs.map(t => keyOf(t.merchant, t.amount)));
+
+          // Push phone-only entries to MacBook server (excluding demo entries)
+          const toPush = db.txs.filter(t => !t.demo && !serverKeys.has(keyOf(t.merchant, t.amount)));
           for (const t of toPush.slice(0, 25)) {
             await fetch(`${base}/api/transactions`, {
               method: 'POST',
@@ -3424,7 +3442,7 @@ ${sample}`;
           rows.forEach(r => {
             const amt = Number(r.amount) || 0;
             const m = r.merchant || r.title || 'Entry';
-            if (!localKeys.has(`${m.toLowerCase()}|${Math.round(Math.abs(amt))}`)) {
+            if (!localKeys.has(keyOf(m, amt))) {
               db.txs.unshift({ id: Date.now() + added, merchant: m, category: r.category || 'Transfer', amount: amt, mode: r.payment_type || 'UPI', location: r.location || 'Mac Sync', date: r.date || new Date().toISOString(), manual: true });
               added++;
             }
@@ -3432,8 +3450,10 @@ ${sample}`;
           saveDb();
           renderAll();
           if (!silent) { haptic('success'); toast(`Synced (${toPush.length} pushed, ${added} pulled)`); }
+          return true;
         }
       } catch { if (!silent) toast('MacBook server not reachable'); }
+      return false;
     }
 
     /* Rendering */
@@ -3675,7 +3695,9 @@ ${sample}`;
       const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
       const firstName = (db.profile && db.profile.name ? db.profile.name.split(' ')[0] : 'Viraj');
       if ($('greetingText')) $('greetingText').textContent = `${greet},\n${firstName}`;
-      if ($('greetingSub')) $('greetingSub').textContent = `${db.txs.length} entries · ${deep.catList.length} categories tracked`;
+      if ($('greetingSub')) $('greetingSub').textContent = serverSyncLive
+        ? `Live from Mac · ${db.txs.length} entries · ${deep.catList.length} categories`
+        : `${db.txs.length} entries · ${deep.catList.length} categories tracked`;
       if ($('navAvatar')) $('navAvatar').textContent = initials(db.profile.name || 'VK');
       if ($('profileAvatarLg')) $('profileAvatarLg').textContent = initials(db.profile.name || 'VK');
       if ($('profileNameLg')) $('profileNameLg').textContent = db.profile.name || 'Viraj Kumar';
@@ -3845,8 +3867,11 @@ ${sample}`;
     }
 
     renderAll();
-    setTimeout(() => checkMacBookUpdate(true), 450);
+    setTimeout(async () => {
+      if (await checkMacBookUpdate(true)) await syncWithMacServer(true);
+    }, 450);
     setInterval(() => { if (syncCfg.autoSync && !document.hidden) checkMacBookUpdate(true); }, 2000);
+    setInterval(() => { if (syncCfg.autoSync && !document.hidden && serverSyncLive) syncWithMacServer(true); }, 15000);
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js').catch(() => {});
   </script>
 </body>
