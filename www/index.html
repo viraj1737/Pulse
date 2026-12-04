@@ -1595,6 +1595,7 @@
     const DEFAULT_MAC_URL = (location.protocol === 'http:' && location.hostname && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
       ? `${location.protocol}//${location.host}` : LAN_MAC_URL;
     const GITHUB_RAW_APP = 'https://github.com/viraj1737/Pulse/raw/refs/heads/main/public/app.html';
+    const GITHUB_API_APP = 'https://api.github.com/repos/viraj1737/Pulse/contents/public/app.html?ref=main';
 
     const CATEGORIES = ['Food', 'Grocery', 'Salary', 'Travel', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Transfer'];
     const ICONS = { Food: '◍', Grocery: '◫', Salary: '↗', Travel: '✈', Shopping: '◇', Entertainment: '✧', Bills: '▤', Health: '✚', Transfer: '⇄' };
@@ -3368,7 +3369,11 @@ ${sample}`;
       haptic('light');
       toast('Pulling latest from GitHub…');
       try {
-        const res = await fetch(`${GITHUB_RAW_APP}?t=${Date.now()}`, { cache: 'no-store' });
+        // API endpoint is fresh immediately after a push; raw files can sit in CDN cache.
+        let res = await fetch(`${GITHUB_API_APP}&t=${Date.now()}`, {
+          cache: 'no-store', headers: { Accept: 'application/vnd.github.raw+json' }
+        });
+        if (!res.ok) res = await fetch(`${GITHUB_RAW_APP}?t=${Date.now()}`, { cache: 'no-store' });
         const html = await res.text();
         if (res.ok && html.includes('PULSE') && html.length > 5000) applyLiveBundle(html, 'Updated from GitHub!');
         else toast('Invalid bundle');
