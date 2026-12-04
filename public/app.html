@@ -1230,11 +1230,11 @@
         <div class="group-head"><span>Sync &amp; Updates</span></div>
         <div class="tx-card">
           <div class="setting-row">
-            <div><h4>MacBook Server URL</h4><p id="macUrlDisplay">http://172.31.230.20:4000</p></div>
+            <div><h4>MacBook Server URL</h4><p id="macUrlDisplay">Auto-detected on your Wi-Fi</p></div>
             <button class="mini-btn gold tap" onclick="openSheet('syncModal')">Setup</button>
           </div>
           <div class="setting-row">
-            <div><h4>Auto-Watch MacBook Edits</h4><p>Reflect code changes live in ~3s</p></div>
+            <div><h4>Auto-Watch MacBook Edits</h4><p>Edits appear live in ~2s on this device</p></div>
             <button class="ios-switch on" id="autoSyncSwitch" onclick="toggleAutoSync()"></button>
           </div>
           <div class="setting-row">
@@ -1293,7 +1293,7 @@
         </div>
 
         <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:8px;" id="buildFooter">
-          PULSE POP Edition v3.1 · Gemini 3.5 AI
+          PULSE POP Edition v3.2 · Gemini 3.5 AI
         </p>
       </section>
     </main>
@@ -1589,7 +1589,11 @@
     const THEME_KEY = 'pulse_theme_v2';
     const SYNC_KEY = 'pulse_mac_sync_v1';
     const GEMINI_KEY = 'pulse_gemini_v1';
-    const DEFAULT_MAC_URL = 'http://172.31.230.20:4000';
+    // Live sync: use the host the app was opened from, else the Mac's last known LAN IP.
+    // Change it once in Profile → Sync & Updates when the Wi-Fi network changes.
+    const LAN_MAC_URL = 'http://192.168.1.6:4000';
+    const DEFAULT_MAC_URL = (location.protocol === 'http:' && location.hostname && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+      ? `${location.protocol}//${location.host}` : LAN_MAC_URL;
     const GITHUB_RAW_APP = 'https://raw.githubusercontent.com/viraj1737/Pulse/main/public/app.html';
 
     const CATEGORIES = ['Food', 'Grocery', 'Salary', 'Travel', 'Shopping', 'Entertainment', 'Bills', 'Health', 'Transfer'];
@@ -1791,6 +1795,36 @@
       return { macUrl: DEFAULT_MAC_URL, autoSync: true, lastHash: '' };
     }
     function saveSyncCfg() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch {} }
+
+    /* Auto-Watch: find the Mac server on the current network without asking twice. */
+    function macUrlCandidates() {
+      return [...new Set([syncCfg.macUrl, DEFAULT_MAC_URL, 'http://10.0.2.2:4000', 'http://localhost:4000', LAN_MAC_URL]
+        .filter(Boolean).map(u => String(u).replace(/\/+$/, '')))];
+    }
+    async function fetchMacVersion(base, timeoutMs = 1200) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(`${base}/api/app-version`, { signal: ctrl.signal, cache: 'no-store' });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        const info = await res.json();
+        return (info && info.success && info.hash) ? info : null;
+      } catch { clearTimeout(timer); return null; }
+    }
+    let lastMacProbe = 0;
+    async function probeMacServer() {
+      if (Date.now() - lastMacProbe < 8000) return null;
+      lastMacProbe = Date.now();
+      for (const base of macUrlCandidates()) {
+        const info = await fetchMacVersion(base, 900);
+        if (info) {
+          if (syncCfg.macUrl !== base) { syncCfg.macUrl = base; saveSyncCfg(); }
+          return { base, info };
+        }
+      }
+      return null;
+    }
 
     function money(v) {
       const sym = (db.profile && db.profile.currency) || '₹';
@@ -3299,33 +3333,35 @@ ${sample}`;
     }
 
     async function checkMacBookUpdate(silent = true) {
-      const base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
-      if (!base) return false;
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 1400);
-      try {
-        const res = await fetch(`${base}/api/app-version`, { signal: ctrl.signal, cache: 'no-store' });
-        clearTimeout(timer);
-        if (!res.ok) throw new Error('Offline');
-        const info = await res.json();
-        setSyncState(true);
-        if (!syncCfg.lastHash) { syncCfg.lastHash = info.hash; saveSyncCfg(); if (!silent) toast('MacBook connected'); return true; }
-        if (info.hash && info.hash !== syncCfg.lastHash) {
-          const htmlRes = await fetch(`${base}/app.html?t=${Date.now()}`, { cache: 'no-store' });
-          const html = await htmlRes.text();
-          if (html && html.includes('PULSE') && html.length > 5000) {
-            syncCfg.lastHash = info.hash;
-            saveSyncCfg();
-            applyLiveBundle(html, 'Updated live from MacBook!');
-          }
-        } else if (!silent) toast('MacBook connected · Up to date');
-        return true;
-      } catch {
-        clearTimeout(timer);
-        setSyncState(false);
-        if (!silent) toast('MacBook not reachable on Wi-Fi');
-        return false;
+      let base = (syncCfg.macUrl || DEFAULT_MAC_URL).replace(/\/+$/, '');
+      let info = base ? await fetchMacVersion(base) : null;
+      if (!info) {
+        const found = await probeMacServer();
+        if (!found) {
+          setSyncState(false);
+          if (!silent) toast('MacBook not reachable — run npm start on the same Wi-Fi');
+          return false;
+        }
+        base = found.base;
+        info = found.info;
       }
+      setSyncState(true);
+      if (!syncCfg.lastHash) {
+        syncCfg.lastHash = info.hash;
+        saveSyncCfg();
+        if (!silent) toast(`MacBook connected · ${base}`);
+        return true;
+      }
+      if (info.hash !== syncCfg.lastHash) {
+        const htmlRes = await fetch(`${base}/app.html?t=${Date.now()}`, { cache: 'no-store' });
+        const html = await htmlRes.text();
+        if (html && html.includes('PULSE') && html.length > 5000) {
+          syncCfg.lastHash = info.hash;
+          saveSyncCfg();
+          applyLiveBundle(html, 'Updated live from MacBook!');
+        }
+      } else if (!silent) toast('MacBook connected · Up to date');
+      return true;
     }
 
     async function syncFromGithub() {
@@ -3805,7 +3841,7 @@ ${sample}`;
 
     renderAll();
     setTimeout(() => checkMacBookUpdate(true), 450);
-    setInterval(() => { if (syncCfg.autoSync && !document.hidden) checkMacBookUpdate(true); }, 3000);
+    setInterval(() => { if (syncCfg.autoSync && !document.hidden) checkMacBookUpdate(true); }, 2000);
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('/sw.js').catch(() => {});
   </script>
 </body>
