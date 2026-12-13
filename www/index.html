@@ -24,44 +24,44 @@
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
       --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
-      --obsidian: #000000;
-      --surface-1: #0d0d0f;
-      --surface-2: #19191c;
-      --surface-3: #26262a;
-      --card-2: #1c1c20;
-      --glass: rgba(12, 12, 14, 0.78);
-      --alert-glass: rgba(28, 28, 31, 0.94);
+      --obsidian: #04070e;
+      --surface-1: #0b101c;
+      --surface-2: #121a2d;
+      --surface-3: #1b2640;
+      --card-2: #161f34;
+      --glass: rgba(8, 12, 22, 0.84);
+      --alert-glass: rgba(16, 22, 38, 0.95);
 
-      --ink: #f5f5f7;
-      --ink-2: #98989f;
-      --ink-3: #6e6e75;
-      --line: rgba(255, 255, 255, 0.09);
-      --hairline: rgba(255, 255, 255, 0.07);
-      --specular: rgba(255, 255, 255, 0.13);
+      --ink: #edf1f7;
+      --ink-2: #8a95ab;
+      --ink-3: #566178;
+      --line: rgba(255, 255, 255, 0.08);
+      --hairline: rgba(255, 255, 255, 0.06);
+      --specular: rgba(255, 255, 255, 0.14);
 
-      --gold: #e6c47a;
-      --gold-deep: #b88f46;
-      --gold-soft: rgba(230, 196, 122, 0.13);
-      --indigo: #7b84ff;
-      --indigo-soft: rgba(123, 132, 255, 0.14);
-      --emerald: #2dd4a0;
-      --emerald-soft: rgba(45, 212, 160, 0.13);
+      --gold: #6b8aff;
+      --gold-deep: #4663db;
+      --gold-soft: rgba(107, 138, 255, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.14);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.13);
       --sapphire: #5ac8fa;
       --sapphire-soft: rgba(90, 200, 250, 0.13);
-      --coral: #ff5c6c;
-      --coral-soft: rgba(255, 92, 108, 0.13);
-      --violet: #c084fc;
+      --coral: #f87171;
+      --coral-soft: rgba(248, 113, 113, 0.14);
+      --violet: #a78bfa;
       --ios-blue: #3b82f6;
-      --mint: #2dd4a0;
+      --mint: #34d399;
       --sky: #5ac8fa;
 
-      --cta-grad: linear-gradient(135deg, #f0d494 0%, #c89d50 100%);
-      --cta-ink: #120f08;
-      --cta-glow: rgba(230, 196, 122, 0.24);
+      --cta-grad: linear-gradient(135deg, #7492ff 0%, #526fe6 100%);
+      --cta-ink: #ffffff;
+      --cta-glow: rgba(107, 138, 255, 0.34);
       --hub-bg:
-        radial-gradient(ellipse 85% 65% at 92% 4%, rgba(230, 196, 122, 0.16), transparent 55%),
-        radial-gradient(ellipse 70% 55% at 6% 96%, rgba(123, 132, 255, 0.11), transparent 55%),
-        linear-gradient(160deg, #161820 0%, #0d0e13 55%, #08090c 100%);
+        radial-gradient(ellipse 85% 65% at 92% 4%, rgba(107, 138, 255, 0.2), transparent 56%),
+        radial-gradient(ellipse 70% 55% at 8% 96%, rgba(52, 211, 153, 0.08), transparent 55%),
+        linear-gradient(160deg, #101729 0%, #090e1a 56%, #050811 100%);
 
       --r-xl: 30px;
       --r-lg: 22px;
@@ -111,33 +111,54 @@
       --hub-bg: linear-gradient(158deg, #ffffff 0%, #fafafa 55%, #f3f3f6 100%);
     }
 
-    html[data-accent="navi"] {
-      --gold: #0a84ff;
-      --gold-deep: #0066cc;
-      --gold-soft: rgba(10, 132, 255, 0.12);
-      --cta-grad: linear-gradient(180deg, #4ba8ff 0%, #0a70e0 100%);
-      --cta-ink: #ffffff;
-      --cta-glow: rgba(10, 132, 255, 0.16);
+    html[data-accent="obsidian"] {
+      --obsidian: #050507;
+      --surface-1: #0e0e12;
+      --surface-2: #17171c;
+      --surface-3: #222229;
+      --gold: #e6c47a;
+      --gold-deep: #b88f46;
+      --gold-soft: rgba(230, 196, 122, 0.13);
+      --cta-grad: linear-gradient(135deg, #f0d494 0%, #c89d50 100%);
+      --cta-ink: #120f08;
+      --cta-glow: rgba(230, 196, 122, 0.25);
+      --hub-bg:
+        radial-gradient(ellipse 85% 65% at 92% 4%, rgba(230, 196, 122, 0.16), transparent 55%),
+        linear-gradient(160deg, #17161d 0%, #0d0d11 58%, #070709 100%);
     }
     html[data-accent="emerald"] {
-      --gold: #32d47a;
-      --gold-deep: #1a9c56;
-      --gold-soft: rgba(50, 212, 122, 0.12);
-      --cta-grad: linear-gradient(180deg, #5ce29a 0%, #1fa862 100%);
-      --cta-ink: #061c10;
-      --cta-glow: rgba(50, 212, 122, 0.16);
+      --obsidian: #040907;
+      --surface-1: #0b1410;
+      --surface-2: #12211b;
+      --surface-3: #1a2f26;
+      --gold: #2dd4a0;
+      --gold-deep: #159b71;
+      --gold-soft: rgba(45, 212, 160, 0.13);
+      --cta-grad: linear-gradient(135deg, #4ae3b5 0%, #1ba87c 100%);
+      --cta-ink: #041710;
+      --cta-glow: rgba(45, 212, 160, 0.26);
+      --hub-bg:
+        radial-gradient(ellipse 85% 65% at 92% 4%, rgba(45, 212, 160, 0.16), transparent 55%),
+        linear-gradient(160deg, #0d2219 0%, #07130e 58%, #040907 100%);
     }
     html[data-accent="crimson"] {
-      --gold: #ff8a7a;
-      --gold-deep: #d95348;
-      --gold-soft: rgba(255, 138, 122, 0.12);
-      --cta-grad: linear-gradient(180deg, #ff9082 0%, #dc5147 100%);
-      --cta-ink: #210a08;
-      --cta-glow: rgba(255, 138, 122, 0.16);
+      --obsidian: #09060b;
+      --surface-1: #130d17;
+      --surface-2: #1e1524;
+      --surface-3: #2b1e34;
+      --gold: #fb7185;
+      --gold-deep: #be123c;
+      --gold-soft: rgba(251, 113, 133, 0.14);
+      --cta-grad: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
+      --cta-ink: #ffffff;
+      --cta-glow: rgba(251, 113, 133, 0.28);
+      --hub-bg:
+        radial-gradient(ellipse 85% 65% at 92% 4%, rgba(251, 113, 133, 0.18), transparent 55%),
+        linear-gradient(160deg, #231129 0%, #120916 58%, #08040a 100%);
     }
-    html[data-theme="light"][data-accent="navi"] { --gold: #0071e3; --gold-deep: #0056b3; --gold-soft: rgba(0, 113, 227, 0.1); }
-    html[data-theme="light"][data-accent="emerald"] { --gold: #1f8f52; --gold-deep: #176b3d; --gold-soft: rgba(31, 143, 82, 0.1); }
-    html[data-theme="light"][data-accent="crimson"] { --gold: #c23b31; --gold-deep: #9b2d25; --gold-soft: rgba(194, 59, 49, 0.1); }
+    html[data-theme="light"][data-accent="obsidian"] { --gold: #977236; --gold-deep: #775a28; --gold-soft: rgba(151, 114, 54, 0.1); }
+    html[data-theme="light"][data-accent="emerald"] { --gold: #15805b; --gold-deep: #116246; --gold-soft: rgba(21, 128, 91, 0.1); }
+    html[data-theme="light"][data-accent="crimson"] { --gold: #be123c; --gold-deep: #9f1239; --gold-soft: rgba(190, 18, 60, 0.1); }
 
     @supports (corner-shape: squircle) {
       .sq, .metal-card, .bento-tile, .obsidian-card, .sheet, .ios-alert, .pop-hub, .dock { corner-shape: squircle; }
@@ -661,42 +682,72 @@
     .ios-switch.on::after { transform: translateX(19px); }
     .cur-sym { color: var(--gold); }
 
-    /* ---------- Floating add + dock ---------- */
-    .fab-add {
-      position: fixed; z-index: 50;
-      right: max(18px, calc((100vw - 480px) / 2 + 18px));
-      bottom: calc(96px + var(--safe-bottom));
-      width: 52px; height: 52px; border-radius: 17px;
-      display: grid; place-items: center;
-      background: var(--cta-grad); color: var(--cta-ink);
-      font-size: 26px; font-weight: 400; line-height: 1;
-      box-shadow: 0 10px 26px var(--cta-glow);
-    }
+    .fab-add { display: none; }
     .dock-wrap {
       position: fixed; left: 0; right: 0; bottom: calc(14px + var(--safe-bottom));
-      z-index: 55; display: flex; justify-content: center; pointer-events: none;
+      z-index: 55; display: flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 0 18px; pointer-events: none;
     }
+    body.sheet-open .dock-wrap { opacity: 0; transform: translateY(18px); pointer-events: none; }
     .dock {
       pointer-events: auto;
-      width: min(440px, calc(100% - 24px));
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
-      padding: 7px;
+      display: flex; align-items: center; gap: 4px;
+      padding: 6px;
       background: var(--glass);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--line); border-radius: 26px;
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.36);
+      -webkit-backdrop-filter: blur(26px) saturate(185%);
+      backdrop-filter: blur(26px) saturate(185%);
+      border: 1px solid var(--specular);
+      border-radius: 999px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.44);
     }
-    html[data-theme="light"] .dock { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+    html[data-theme="light"] .dock { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1); }
     .dock-item {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      min-height: 52px; padding: 6px 0; border-radius: 20px;
-      color: var(--ink-3); font-size: 9.5px; font-weight: 650;
-      transition: color 0.22s ease, background 0.22s ease;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      height: 44px; padding: 0 16px; border-radius: 999px;
+      color: var(--ink-2); font-size: 12px; font-weight: 650;
+      transition: color 0.22s ease, background 0.25s var(--ios-ease), padding 0.25s var(--ios-ease);
     }
-    .dock-item.active { color: var(--ink); background: var(--surface-2); }
-    .dock-item svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .dock-item.active svg { color: var(--gold); }
+    .dock-item.active { color: var(--cta-ink); background: var(--cta-grad); box-shadow: 0 6px 18px var(--cta-glow); }
+    .dock-item svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .dock-orb {
+      pointer-events: auto;
+      width: 54px; height: 54px; border-radius: 50%; flex: 0 0 auto;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--specular);
+      color: var(--gold); font-size: 24px; font-weight: 400;
+      display: grid; place-items: center;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+    }
+    /* Apple Slide-Over Sidebar */
+    .sidebar-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0, 0, 0, 0.52);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s var(--ios-ease);
+    }
+    .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+    .sidebar-panel {
+      position: absolute; top: 0; bottom: 0; left: 0;
+      width: min(320px, 84vw);
+      background: var(--surface-1);
+      border-right: 1px solid var(--line);
+      padding: calc(18px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
+      overflow-y: auto;
+      transform: translateX(-104%);
+      transition: transform 0.38s var(--ios-ease);
+      box-shadow: 18px 0 50px rgba(0, 0, 0, 0.5);
+    }
+    .sidebar-overlay.open .sidebar-panel { transform: translateX(0); }
+    .sb-nav-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 10px; border-radius: 14px; width: 100%; text-align: left;
+      font-size: 13.5px; font-weight: 600; color: var(--ink);
+    }
+    .sb-nav-row:active { background: var(--surface-2); }
+    .sb-nav-row small { font-size: 11px; font-weight: 600; color: var(--ink-3); }
 
     /* ---------- Sheets, forms, alerts ---------- */
     .overlay {
@@ -773,18 +824,43 @@
     .ios-alert-actions button { flex: 1; padding: 13px 6px; font-size: 13px; font-weight: 600; color: var(--gold); }
     .ios-alert-actions button + button { border-left: 0.5px solid var(--line); }
     .ios-alert-actions button.destructive { color: var(--coral); font-weight: 700; }
+    /* Apple Dynamic Island Top Notification */
     .toast {
-      position: fixed; z-index: 110; left: 50%; bottom: calc(96px + var(--safe-bottom));
-      transform: translateX(-50%) translateY(12px) scale(0.96);
-      padding: 11px 18px; border-radius: var(--r-pill);
-      background: var(--ink); color: var(--obsidian);
-      font-size: 12px; font-weight: 650; white-space: nowrap;
+      position: fixed; z-index: 120; left: 50%; top: calc(10px + var(--safe-top));
+      transform: translateX(-50%) translateY(-80px) scale(0.92);
+      padding: 10px 18px; border-radius: var(--r-pill);
+      background: #0c101b; color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px; font-weight: 650; white-space: nowrap; max-width: calc(100vw - 32px);
+      overflow: hidden; text-overflow: ellipsis;
       opacity: 0; pointer-events: none;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-      transition: transform 0.3s var(--ios-ease), opacity 0.3s ease;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      transition: transform 0.38s var(--ios-spring), opacity 0.25s ease;
     }
-    html[data-theme="light"] .toast { color: #ffffff; }
+    html[data-theme="light"] .toast { background: #141822; color: #ffffff; }
     .toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+
+    /* Minimal Front Page 3-Metric Row + Dining/Where Intelligence */
+    .min-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .min-tile {
+      text-align: left; padding: 13px 12px; border-radius: 18px;
+      background: var(--surface-1); border: 1px solid var(--line);
+    }
+    .min-tile small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+    .min-tile strong { display: block; margin-top: 7px; font-size: 17px; font-weight: 750; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .min-tile span { display: block; margin-top: 3px; font-size: 10px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .menu-action-row {
+      display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+      padding: 14px 12px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--line); margin-bottom: 8px;
+    }
+    .menu-action-ico {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; flex: 0 0 auto;
+      background: var(--gold-soft); color: var(--gold);
+    }
+    .menu-action-row strong { display: block; font-size: 14px; font-weight: 650; }
+    .menu-action-row small { display: block; font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
 
     /* ---------- Unified Luxury Wealth Reserve & Ledger UI ---------- */
     .lux-hero {
@@ -885,131 +961,164 @@
 <body>
   <div class="ambient-aura"></div>
 
+  <!-- ==================== APPLE SLIDE-OVER SIDEBAR ==================== -->
+  <div class="sidebar-overlay" id="appleSidebar" onclick="if(event.target===this) closeSidebar()">
+    <aside class="sidebar-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:12px;" onclick="closeSidebar(); openSheet('accountModal')">
+          <div class="avatar-pill" id="profileAvatarLg" style="width:42px;height:42px;font-size:13px;">VK</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;" id="profileNameLg">Viraj Kumar</div>
+            <div style="font-size:11.5px;color:var(--ink-2);" id="vaultAccountSub">HDFC Bank · ₹</div>
+          </div>
+        </div>
+        <button class="sheet-close tap" onclick="closeSidebar()">✕</button>
+      </div>
+
+      <div class="group-head" style="padding-top:4px;"><span>Workspace</span></div>
+      <div class="tx-card" style="padding:4px 10px; margin-bottom:14px;">
+        <button type="button" class="sb-nav-row" onclick="closeSidebar(); openSheet('importModal')"><span>Statements</span><small>PDF · CSV · SMS ›</small></button>
+        <button type="button" class="sb-nav-row" onclick="closeSidebar(); openSheet('mathModal')"><span>Calculators</span><small>SIP · EMI · GST ›</small></button>
+        <button type="button" class="sb-nav-row" onclick="closeSidebar(); openDrilldown('budgets')"><span>Category Limits</span><small>Manage ›</small></button>
+        <button type="button" class="sb-nav-row" onclick="closeSidebar(); openSheet('geminiModal')"><span>Gemini Settings</span><small id="geminiStatusSub">Configure ›</small></button>
+        <button type="button" class="sb-nav-row" onclick="closeSidebar(); openSheet('syncModal')"><span>Sync &amp; Updates</span><small id="macUrlDisplay">Configure ›</small></button>
+      </div>
+
+      <div class="group-head"><span>Appearance</span></div>
+      <div class="tx-card" style="padding:4px 14px; margin-bottom:14px;">
+        <div class="setting-row">
+          <div><h4>Dark Mode</h4><p>Deep Space &amp; Porcelain</p></div>
+          <button class="ios-switch on" id="darkSwitch" onclick="toggleTheme()"></button>
+        </div>
+        <div class="setting-row">
+          <div><h4>Theme</h4><p id="accentNameSub">Deep Space · Cobalt</p></div>
+          <div style="display:flex; gap:7px;">
+            <button type="button" class="tap" onclick="applyAccent('deepspace')" style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#6b8aff,#090e1a);border:1.5px solid var(--specular);"></button>
+            <button type="button" class="tap" onclick="applyAccent('obsidian')" style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#e6c47a,#16161a);border:1.5px solid var(--specular);"></button>
+            <button type="button" class="tap" onclick="applyAccent('emerald')" style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#2dd4a0,#07130e);border:1.5px solid var(--specular);"></button>
+            <button type="button" class="tap" onclick="applyAccent('crimson')" style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#fb7185,#120916);border:1.5px solid var(--specular);"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="group-head"><span>Ledger Data</span></div>
+      <div class="tx-card" style="padding:4px 10px; margin-bottom:14px;">
+        <div class="setting-row">
+          <div><h4>Export</h4><p id="profStatTx">0 entries</p></div>
+          <div style="display:flex; gap:6px;"><button class="mini-btn tap" onclick="exportJson()">JSON</button><button class="mini-btn tap" onclick="exportCsv()">CSV</button></div>
+        </div>
+        <div class="setting-row">
+          <div><h4>Restore</h4><p>Load JSON file</p></div>
+          <button type="button" class="mini-btn tap" onclick="closeSidebar(); triggerBackupFilePick()">Load</button>
+          <input type="file" id="backupFileInput" accept="*/*" style="display:none;" onchange="importJson(event)">
+        </div>
+        <div class="setting-row">
+          <div><h4>Maintenance</h4><p>Clean or reset</p></div>
+          <div style="display:flex; gap:6px;">
+            <button class="mini-btn tap" onclick="cleanBadOutliers()">Clean</button>
+            <button class="mini-btn danger tap" onclick="wipeData()">Wipe</button>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center; font-size:10.5px; color:var(--ink-3); padding-top:4px;" id="buildFooter">PULSE v5.0</p>
+      <div style="display:none;"><span id="profStatRules"></span><span id="profStatGemini"></span><span id="geminiMemorySub"></span><span id="macSyncDot"></span><span id="macSyncTxt"></span><span id="dayLabel"></span><span id="homeGeminiPill"></span><span id="navAvatar"></span><span id="autoSyncSwitch"></span><button onclick="resetDemo()"></button><button onclick="syncWithMacServer(false)"></button><button onclick="syncFromGithub()"></button></div>
+    </aside>
+  </div>
+
   <div class="app-viewport">
-    <!-- Collapsing Frosted Header -->
+    <!-- Minimal Apple Top Header (Zero Sync/Model Badges) -->
     <header class="nav-bar" id="navBar">
       <div class="nav-inner">
-        <div>
-          <div class="brand-left">
-            <div class="brand-title">PULSE</div>
-            <button class="sync-badge tap" onclick="switchTab('vault')">
-              <span class="sync-dot" id="macSyncDot"></span>
-              <span id="macSyncTxt">Device</span>
-            </button>
-          </div>
-          <div class="brand-sub" id="dayLabel">SPENT · DAY 1 OF 30</div>
+        <div class="brand-left" style="gap:10px;">
+          <button type="button" class="icon-circle tap" onclick="openSidebar()" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+          </button>
+          <div class="brand-title">PULSE</div>
         </div>
         <div class="nav-actions">
-          <button class="pop-reward-pill tap" id="homeGeminiPill" onclick="openSheet('geminiModal')">✦ Setup AI</button>
-          <button class="icon-circle tap" onclick="toggleTheme()" title="Theme">◐</button>
-          <button class="avatar-pill tap" id="navAvatar" onclick="openSheet('accountModal')" title="Account">VK</button>
+          <button type="button" class="icon-circle tap" onclick="openSheet('calendarModal')" aria-label="Calendar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+          <button type="button" class="icon-circle tap" onclick="openSheet('aiModal')" aria-label="Assistant" style="color:var(--gold); border-color:var(--gold-soft); background:var(--gold-soft);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5.5L19.5 10 14 11.5 12 17l-2-5.5L4.5 10 10 8.5z"/></svg>
+          </button>
         </div>
       </div>
     </header>
 
     <main class="shell">
 
-      <!-- ==================== TAB 1: HOME (OBSIDIAN WEALTH RESERVE) ==================== -->
+      <!-- ==================== VIEW 1: OVERVIEW (MINIMAL ONE-SCREEN HOME) ==================== -->
       <section id="viewHome" class="view active">
-        <div class="greeting-bar">
+        <div class="greeting-bar" style="padding:12px 2px 14px;">
           <div>
             <div class="greeting-eyebrow" id="todayEyebrow">TODAY</div>
-            <div class="greeting-title" id="greetingText">Good evening,
+            <div class="greeting-title" id="greetingText" style="font-size:26px;">Good evening,
 Viraj</div>
-            <div class="greeting-sub" id="greetingSub">0 entries tracked</div>
           </div>
-          <span class="retained-pill tap" id="retainedPill" onclick="openDrilldown('budgets')">✦ 0% saved</span>
+          <span class="retained-pill tap" id="retainedPill" onclick="switchTab('habits')">0% saved</span>
         </div>
 
-        <section class="lux-hero">
+        <section class="lux-hero" style="padding:18px 18px 16px;">
           <div class="pop-hub-top">
             <div class="pop-upi-id">
-              <span class="metal-chip" style="width:20px;height:14px;"></span>
-              <span id="cardBankName">HDFC BANK · RESERVE</span>
+              <span class="metal-chip" style="width:18px;height:12px;"></span>
+              <span id="cardBankName">HDFC BANK</span>
             </div>
             <button type="button" class="pop-eye-btn tap" id="balMaskBtn" onclick="toggleBalanceMask()">Hide</button>
           </div>
-          <div class="pop-bal-row">
+          <div class="pop-bal-row" style="margin-top:16px;">
             <div style="min-width:0; cursor:pointer;" onclick="openSheet('accountModal')">
-              <div style="font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-3);">Available Liquidity</div>
-              <div class="pop-bal-num" id="balanceDisplay">₹0</div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);">Balance</div>
+              <div class="pop-bal-num" id="balanceDisplay" style="font-size:34px;">₹0</div>
             </div>
-            <button type="button" class="pop-add-pill tap" onclick="openSheet('addModal')">＋ Log</button>
+            <button type="button" class="pop-add-pill tap" onclick="openSheet('importModal')">Statement</button>
           </div>
-          <div class="lux-spark" id="balanceChart"></div>
-          <div class="lux-triple">
+          <div class="lux-spark" id="balanceChart" style="height:50px;margin-top:10px;"></div>
+          <div class="lux-triple" style="margin-top:10px;padding-top:12px;">
             <div><small>Inflow</small><b id="inflowDisplay" style="color:var(--emerald);">+₹0</b></div>
             <div><small>Outflow</small><b id="outflowDisplay" style="color:var(--coral);">−₹0</b></div>
             <div><small>Safe / Day</small><b id="safePaceDisplay" style="color:var(--gold);">₹0</b></div>
           </div>
         </section>
 
-        <div class="lux-quick-4">
-          <button type="button" class="lux-qbtn tap" onclick="openSheet('addModal')">
-            <div class="lux-qico" style="background:var(--coral-soft);color:var(--coral);">＋</div>
-            <span>Log Spend</span>
+        <div class="min-3">
+          <button type="button" class="min-tile tap" onclick="openDrilldown('today')">
+            <small>Today</small>
+            <strong id="bentoToday">₹0</strong>
+            <span id="bentoTodaySub">Today</span>
           </button>
-          <button type="button" class="lux-qbtn tap" onclick="openSheet('importModal')">
-            <div class="lux-qico" style="background:var(--indigo-soft);color:var(--indigo);">⇩</div>
-            <span>Statement</span>
+          <button type="button" class="min-tile tap" onclick="openDrilldown('month')">
+            <small>This Month</small>
+            <strong id="bentoMonth">₹0</strong>
+            <span id="bentoMonthSub">Tracked</span>
           </button>
-          <button type="button" class="lux-qbtn tap" onclick="openSheet('mathModal')">
-            <div class="lux-qico" style="background:var(--sapphire-soft);color:var(--sapphire);">±</div>
-            <span>Calculators</span>
-          </button>
-          <button type="button" class="lux-qbtn tap" onclick="switchTab('ai')">
-            <div class="lux-qico" style="background:var(--gold-soft);color:var(--gold);">✦</div>
-            <span>Gemini Pro</span>
-          </button>
-        </div>
-
-        <div class="lux-brief tap" onclick="switchTab('ai'); runAiPrompt('Analyze my spending, where I spend most, which days and time windows, and what I should optimize.')">
-          <div class="lux-brief-star">✦</div>
-          <div style="min-width:0; flex:1;">
-            <strong>Gemini Pro Briefing</strong>
-            <p id="briefSummary">Add a transaction or import a statement to see deep AI insights.</p>
-          </div>
-          <span style="font-size:13px; color:var(--gold);">›</span>
-        </div>
-
-        <div class="lux-kpi-grid">
-          <button type="button" class="lux-kpi tap" onclick="openDrilldown('today')">
-            <div class="bento-head"><span>Today</span><span>🔥</span></div>
-            <div class="lux-kpi-val" id="bentoToday">₹0</div>
-            <div class="lux-kpi-sub" id="bentoTodaySub">Tap for today's entries</div>
-          </button>
-          <button type="button" class="lux-kpi tap" onclick="openDrilldown('week')">
-            <div class="bento-head"><span>7-Day Pace</span><span>⚡</span></div>
-            <div class="lux-kpi-val" id="bentoWeek">₹0</div>
-            <div class="lux-kpi-sub" id="bentoWeekSub">vs previous week</div>
-          </button>
-          <button type="button" class="lux-kpi tap" onclick="openDrilldown('budgets')">
-            <div class="bento-head"><span>Monthly Budget</span><span id="heroPaceVal" style="color:var(--gold);">0%</span></div>
-            <div class="progress-track" style="margin-top:12px;"><div id="heroPaceFill" class="progress-fill" style="width:0%;"></div></div>
-            <div class="lux-kpi-sub" id="heroPaceLabel" style="margin-top:8px;">No limits set</div>
-          </button>
-          <button type="button" class="lux-kpi tap" onclick="openDrilldown('topCat')">
-            <div class="bento-head"><span>Top Category</span><span>✦</span></div>
-            <div class="lux-kpi-val" id="bentoTopCat" style="font-size:19px;">—</div>
-            <div class="lux-kpi-sub" id="bentoTopCatSub">Tap for full dossier</div>
+          <button type="button" class="min-tile tap" onclick="openDrilldown('eating')">
+            <small>Meal Peak</small>
+            <strong id="mealPeakVal" style="color:var(--gold);">—</strong>
+            <span id="mealPeakSub">Dining hour</span>
           </button>
         </div>
 
-        <section class="obsidian-card" style="padding:16px 14px;">
-          <div class="card-head" style="margin-bottom:10px; padding:0 2px;">
-            <span class="card-title">Category Vaults</span>
-            <button class="card-action tap" onclick="switchTab('radar')">All Insights ›</button>
-          </div>
-          <div class="cat-vault-list" id="homeCatVaults"></div>
-        </section>
+        <div class="card-head" style="padding:4px 2px 6px; margin-bottom:4px;">
+          <span class="card-title" style="font-size:13px; color:var(--ink-2);">Recent Activity</span>
+          <button type="button" class="card-action tap" onclick="switchTab('ledger')">All entries ›</button>
+        </div>
+        <div id="homeRecentFeed"></div>
+        <div style="display:none;"><span id="greetingSub"></span><span id="bentoWeek"></span><span id="bentoWeekSub"></span><span id="bentoTopCat"></span><span id="bentoTopCatSub"></span><span id="heroPaceVal"></span><div id="heroPaceFill"></div><span id="heroPaceLabel"></span><span id="briefSummary"></span><div id="homeCatVaults"></div></div>
+      </section>
 
+      <!-- ==================== VIEW 2: LEDGER (FULL ACTIVITY & FILTERS) ==================== -->
+      <section id="viewLedger" class="view">
+        <div class="page-title" style="padding-top:8px;"><h2>Ledger</h2><p>Every record, searchable and sorted.</p></div>
         <section class="obsidian-card">
           <div class="card-head" style="margin-bottom:10px;">
-            <span class="card-title">Full Transaction Ledger</span>
+            <span class="card-title">Transactions</span>
             <span class="card-action" id="matchCount">0 of 0</span>
           </div>
           <div class="lux-filters">
-            <input id="ledgerFind" type="search" placeholder="Search merchant, category, mode, date…" aria-label="Search ledger" oninput="renderHomeFeed()">
+            <input id="ledgerFind" type="search" placeholder="Search merchant, place, mode, date…" aria-label="Search ledger" oninput="renderHomeFeed()">
             <select id="ledgerPeriod" aria-label="Date range" onchange="renderHomeFeed()">
               <option value="all">All dates</option>
               <option value="month">This month</option>
@@ -1017,115 +1126,124 @@ Viraj</div>
               <option value="week">Last 7 days</option>
             </select>
             <select id="ledgerSide" aria-label="Transaction type" onchange="renderHomeFeed()">
-              <option value="all">All entries</option>
+              <option value="all">All types</option>
               <option value="out">Expenses</option>
               <option value="in">Income</option>
             </select>
           </div>
           <div id="ledgerTotals" class="lux-totals"></div>
         </section>
-
         <div id="homeFeed"></div>
       </section>
 
-<!-- ==================== TAB 2: CALENDAR & PLANNER (SCREENS 2 & 3) ==================== -->
-      <section id="viewPlanner" class="view">
-        <div class="page-title"><h2>Plan</h2><p>A calm look at every day.</p></div>
-        <div class="ios-seg" id="plannerSeg">
-          <div class="ios-seg-thumb" id="plannerThumb"></div>
-          <button type="button" class="active" onclick="setPlannerMode('week', this)">Week Timeline</button>
-          <button type="button" onclick="setPlannerMode('month', this)">Month Calendar</button>
-        </div>
-
-        <div id="plannerWeekPane">
-          <div class="week-strip" id="weekStrip"></div>
-        </div>
-
-        <div id="plannerMonthPane" style="display:none;">
-          <section class="obsidian-card">
-            <div class="cal-header">
-              <button type="button" class="cal-nav-btn tap" onclick="shiftCalMonth(-1)">‹</button>
-              <div class="cal-month-title" id="calMonthTitle">December 2026</div>
-              <button type="button" class="cal-nav-btn tap" onclick="shiftCalMonth(1)">›</button>
-            </div>
-            <div class="cal-weekdays">
-              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-            </div>
-            <div class="cal-grid" id="calGrid"></div>
-          </section>
-        </div>
-
-        <div class="group-head">
-          <span id="plannerDayTitle">TODAY'S ACTIVITY</span>
-          <span id="plannerDayTotal" style="color:var(--gold);">₹0</span>
-        </div>
-        <div id="plannerDayFeed"></div>
-      </section>
-
-      <!-- ==================== TAB 3: AI COMMAND CENTER ==================== -->
-      <section id="viewAi" class="view">
-        <div class="page-title"><h2>Assistant</h2><p>Ask anything about your money.</p></div>
-        <div class="ai-hero-box" onclick="openSheet('geminiModal')" style="cursor:pointer;">
-          <span class="ai-orb" style="width:44px;height:44px;"></span>
-          <div style="flex:1; min-width:0;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <div style="font-size:15px;font-weight:800;">PULSE AI Assistant</div>
-              <span id="aiModelBadge" style="font-size:10px;font-weight:750;padding:3px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid rgba(212,175,90,0.28);white-space:nowrap;">Local AI</span>
-            </div>
-            <div style="font-size:12px;color:var(--ink-2);margin-top:2px;" id="aiBriefLine">
-              Ask any detail or speak a command in English / Hinglish.
-            </div>
-          </div>
-        </div>
-
-        <div class="ai-prompt-chips">
-          <button class="prompt-chip tap" onclick="runAiPrompt('Where is my money going?')">Where is my money going?</button>
-          <button class="prompt-chip tap" onclick="runAiPrompt('Food pe kitna kharch hua?')">Food pe kitna kharch?</button>
-          <button class="prompt-chip tap" onclick="runAiPrompt('Add 350 Swiggy UPI')">+ Add 350 Swiggy</button>
-          <button class="prompt-chip tap" onclick="runAiPrompt('Saturday or weekend spend summary')">Weekend spend?</button>
-          <button class="prompt-chip tap" onclick="runAiPrompt('Night vs morning spending')">When do I spend?</button>
-          <button class="prompt-chip tap" onclick="runAiPrompt('Budget status')">Budget health</button>
-        </div>
-
-        <div class="ai-stream" id="aiStream"></div>
-
-        <form class="ai-composer" onsubmit="handleAiSubmit(event)">
-          <button type="button" class="mic-btn tap" id="aiTabMicBtn" onclick="startVoiceCommand(this)">🎤</button>
-          <input id="aiInput" placeholder="e.g. 'Add 420 Uber UPI' or 'Kis din sabse jyada kharch?'">
-          <button type="submit" class="ai-send tap">Send</button>
-        </form>
-      </section>
-
-      <!-- ==================== TAB 4: ANALYTICS STUDIO (SCREENS 4,5,6,7,8,9) ==================== -->
+      <!-- ==================== VIEW 3: PATTERNS (WHEN YOU EAT · WHERE YOU PAY) ==================== -->
       <section id="viewRadar" class="view">
-        <div class="page-title"><h2>Insights</h2><p>The full picture, beautifully simple.</p></div>
+        <div class="page-title" style="padding-top:8px;"><h2>Patterns</h2><p>When you eat, where you pay, and limits.</p></div>
         <div class="ios-seg" id="radarSeg">
           <div class="ios-seg-thumb" id="radarThumb"></div>
-          <button type="button" class="active" onclick="setRadarPane('overview', this)">Overview</button>
+          <button type="button" class="active" onclick="setRadarPane('overview', this)">Dining &amp; Places</button>
           <button type="button" onclick="setRadarPane('trends', this)">Trends</button>
-          <button type="button" onclick="setRadarPane('goals', this)">Goals &amp; Habits</button>
+          <button type="button" onclick="setRadarPane('goals', this)">Budgets &amp; DNA</button>
         </div>
 
-        <!-- PANE 1: OVERVIEW (Screen 5 Big Donut + Deep Breakdowns) -->
         <div id="radarPaneOverview">
           <div class="search-box">
             <span class="search-ico">⌕</span>
-            <input type="text" id="radarSearch" placeholder="Search merchant, category, mode, location…" oninput="renderRadarSearch()">
+            <input type="text" id="radarSearch" placeholder="Search places, food, payment modes…" oninput="renderRadarSearch()">
           </div>
           <div id="radarSearchResults"></div>
 
+          <!-- Dining & Eating Schedule -->
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Dining Clock</span>
+              <span class="card-action" id="diningTopWindow">—</span>
+            </div>
+            <div id="diningClockRows"></div>
+          </div>
+
+          <!-- Where You Pay -->
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Where You Pay (Locations)</span>
+              <span class="card-action" id="topPlaceLbl">—</span>
+            </div>
+            <div id="wherePayRows"></div>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Categories</span>
+              <button class="card-action tap" onclick="openDrilldown('budgets')">Edit limits</button>
+            </div>
+            <div id="radarCategories"></div>
+          </div>
+
+          <!-- Payment Channels -->
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Payment Modes</span>
+              <span class="card-action" id="radarModeTop">—</span>
+            </div>
+            <div id="radarModes"></div>
+          </div>
+
+          <!-- Time of Day (All Expenses) -->
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">All Spend by Time</span>
+              <span class="card-action" id="radarTimeTop">—</span>
+            </div>
+            <div id="radarTimes"></div>
+          </div>
+
+          <!-- Top Merchants -->
+          <div class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Top Merchants</span>
+              <span class="card-action">All time</span>
+            </div>
+            <div id="radarMerchants"></div>
+          </div>
+        </div>
+
+        <div id="radarPaneTrends" style="display:none;">
+          <section class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">14-Day Trajectory</span>
+              <span class="card-action" id="curvePeakLbl">Peak ₹0</span>
+            </div>
+            <svg class="curve-svg" id="curveSvg" viewBox="0 0 320 140" preserveAspectRatio="none"></svg>
+            <div class="chart-dates" style="margin-top:8px;">
+              <span id="curveStartLbl">—</span><span>Velocity</span><span>Today</span>
+            </div>
+          </section>
+
+          <section class="obsidian-card">
+            <div class="card-head">
+              <span class="card-title">Daily Spend</span>
+              <span class="card-action" id="pulseTotal">₹0</span>
+            </div>
+            <div class="chart-stage" id="chart"></div>
+            <div class="chart-dates">
+              <span id="chartStart">—</span><span id="chartHint">Tap bar</span><span>Today</span>
+            </div>
+          </section>
+        </div>
+
+        <div id="radarPaneGoals" style="display:none;">
           <section class="big-donut-card tap" onclick="openDrilldown('budgets')">
             <div class="card-head" style="margin-bottom:6px;">
-              <span class="card-title">Wealth Retention Health</span>
+              <span class="card-title">Retention</span>
               <span class="card-action" id="ringBudgetState">Healthy</span>
             </div>
             <div class="big-donut-wrap">
               <svg class="big-donut-svg" viewBox="0 0 120 120">
                 <defs>
                   <linearGradient id="pulseBigRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f0dcae"/>
-                    <stop offset="50%" stop-color="#c9a463"/>
-                    <stop offset="100%" stop-color="#8f6f3b"/>
+                    <stop offset="0%" stop-color="var(--gold)"/>
+                    <stop offset="100%" stop-color="var(--emerald)"/>
                   </linearGradient>
                 </defs>
                 <circle class="big-donut-track" cx="60" cy="60" r="48"></circle>
@@ -1138,247 +1256,152 @@ Viraj</div>
             </div>
             <div class="donut-stats-row">
               <div><small>Inflow</small><strong id="ringInflow" style="color:var(--emerald);">₹0</strong></div>
-              <div><small>Outflow</small><strong id="ringOutflow" style="color:var(--gold);">₹0</strong></div>
+              <div><small>Outflow</small><strong id="ringOutflow" style="color:var(--coral);">₹0</strong></div>
               <div><small>Safe / Day</small><strong id="ringSafeDay">₹0</strong></div>
             </div>
           </section>
 
-          <div class="obsidian-card">
-            <div class="card-head">
-              <span class="card-title">Category Breakdown &amp; Budgets</span>
-              <button class="card-action tap" onclick="openDrilldown('budgets')">Edit limits</button>
-            </div>
-            <div id="radarCategories"></div>
-          </div>
-
-          <div class="obsidian-card">
-            <div class="card-head">
-              <span class="card-title">Payment Channels</span>
-              <span class="card-action" id="radarModeTop">—</span>
-            </div>
-            <div id="radarModes"></div>
-          </div>
-
-          <div class="obsidian-card">
-            <div class="card-head">
-              <span class="card-title">When You Spend (Time of Day)</span>
-              <span class="card-action" id="radarTimeTop">—</span>
-            </div>
-            <div id="radarTimes"></div>
-          </div>
-
-          <div class="obsidian-card">
-            <div class="card-head">
-              <span class="card-title">Top Merchants</span>
-              <span class="card-action">Lifetime</span>
-            </div>
-            <div id="radarMerchants"></div>
-          </div>
-        </div>
-
-        <!-- PANE 2: TRENDS (Screen 6 Smooth Area Spline + Screen 7 Pillar Bars) -->
-        <div id="radarPaneTrends" style="display:none;">
-          <section class="obsidian-card">
-            <div class="card-head">
-              <span class="card-title">14-Day Spend Trajectory</span>
-              <span class="card-action" id="curvePeakLbl">Peak ₹0</span>
-            </div>
-            <svg class="curve-svg" id="curveSvg" viewBox="0 0 320 140" preserveAspectRatio="none"></svg>
-            <div class="chart-dates" style="margin-top:8px;">
-              <span id="curveStartLbl">—</span>
-              <span>SMOOTH VELOCITY CURVE</span>
-              <span>TODAY</span>
-            </div>
-          </section>
-
-          <section class="obsidian-card">
-            <div class="card-head">
-              <span class="card-title">Daily Spending Pulse · 14 Days</span>
-              <span class="card-action" id="pulseTotal">₹0</span>
-            </div>
-            <div class="chart-stage" id="chart"></div>
-            <div class="chart-dates">
-              <span id="chartStart">—</span>
-              <span id="chartHint">TAP ANY BAR TO INSPECT</span>
-              <span>TODAY</span>
-            </div>
-          </section>
-        </div>
-
-        <!-- PANE 3: GOALS & HABITS (Screen 8 Trophy Spotlight + Screen 9 Badges) -->
-        <div id="radarPaneGoals" style="display:none;">
           <section class="trophy-card">
-            <div class="trophy-ico">✧</div>
-            <div style="font-size:20px;font-weight:850;letter-spacing:-0.02em;" id="trophyHeading">Great Discipline, Viraj!</div>
-            <p style="font-size:13px;color:rgba(255,255,255,0.74);margin-top:6px;line-height:1.45;" id="trophySub">
-              Gemini continuously tracks where, when, and how you spend.
-            </p>
-            <button type="button" class="mini-btn gold tap" style="margin-top:14px;padding:10px 20px;" onclick="openDrilldown('budgets')">Tune Budget Goals</button>
+            <div class="trophy-ico">✦</div>
+            <div style="font-size:18px;font-weight:750;" id="trophyHeading">Steady Pace</div>
+            <p style="font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.45;" id="trophySub"></p>
+            <button type="button" class="mini-btn gold tap" style="margin-top:12px;padding:9px 18px;" onclick="openDrilldown('budgets')">Edit Budgets</button>
           </section>
 
           <section class="obsidian-card">
             <div class="card-head">
-              <span class="card-title">Your Spending DNA</span>
-              <span class="card-action" id="radarSpotCount">0 tracked</span>
+              <span class="card-title">Spending Signature</span>
+              <span class="card-action" id="radarSpotCount">0 entries</span>
             </div>
             <div class="badge-row-4">
-              <div class="habit-badge-pill">
-                <div class="habit-badge-circle" style="background:var(--indigo-soft);color:var(--indigo);">📅</div>
-                <span id="radarSpotDay">—</span>
-              </div>
-              <div class="habit-badge-pill">
-                <div class="habit-badge-circle" style="background:var(--gold-soft);color:var(--gold);">🌙</div>
-                <span id="radarSpotTime">—</span>
-              </div>
-              <div class="habit-badge-pill">
-                <div class="habit-badge-circle" style="background:var(--emerald-soft);color:var(--emerald);">⚡</div>
-                <span id="radarSpotMode">—</span>
-              </div>
-              <div class="habit-badge-pill">
-                <div class="habit-badge-circle" style="background:var(--sapphire-soft);color:var(--sapphire);">🧠</div>
-                <span id="radarSpotRules">0 rules</span>
-              </div>
+              <div class="habit-badge-pill"><div class="habit-badge-circle">Day</div><span id="radarSpotDay">—</span></div>
+              <div class="habit-badge-pill"><div class="habit-badge-circle">Time</div><span id="radarSpotTime">—</span></div>
+              <div class="habit-badge-pill"><div class="habit-badge-circle">Mode</div><span id="radarSpotMode">—</span></div>
+              <div class="habit-badge-pill"><div class="habit-badge-circle">Rules</div><span id="radarSpotRules">0</span></div>
             </div>
           </section>
 
           <section class="obsidian-card">
             <div class="card-head">
-              <span class="card-title">Gemini Learned Habits &amp; Notes</span>
-              <button class="card-action tap" onclick="openSheet('geminiModal')">Inspect</button>
+              <span class="card-title">Learned Patterns</span>
+              <button class="card-action tap" onclick="openSheet('geminiModal')">Settings</button>
             </div>
-            <div id="goalsHabitList" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;"></div>
+            <div id="goalsHabitList" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
           </section>
         </div>
-      </section>
-
-      <!-- ==================== TAB 5: PROFILE & VAULT (SCREEN 10) ==================== -->
-      <section id="viewVault" class="view">
-        <div class="page-title"><h2>Profile</h2><p>Account, intelligence and preferences.</p></div>
-        <div class="profile-hero tap" onclick="openSheet('accountModal')">
-          <div class="profile-avatar-lg" id="profileAvatarLg">VK</div>
-          <div style="font-size:19px;font-weight:850;letter-spacing:-0.02em;" id="profileNameLg">Viraj Kumar</div>
-          <div style="font-size:12.5px;color:var(--ink-2);margin-top:3px;" id="vaultAccountSub">HDFC Bank · ₹</div>
-          <div style="display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:11.5px;color:var(--ink-2);">
-            <span id="profStatTx">0 Entries</span>
-            <span>·</span>
-            <span id="profStatRules">0 Rules</span>
-            <span>·</span>
-            <span id="profStatGemini" style="color:var(--gold);">Offline AI</span>
-          </div>
-        </div>
-
-        <div class="group-head"><span>Intelligence</span></div>
-        <div class="tx-card">
-          <div class="setting-row">
-            <div><h4>Gemini API Key &amp; Model</h4><p id="geminiStatusSub">Not configured · Using Offline AI</p></div>
-            <button class="mini-btn gold tap" onclick="openSheet('geminiModal')">Setup</button>
-          </div>
-          <div class="setting-row">
-            <div><h4>Learned Habits &amp; Memory</h4><p id="geminiMemorySub">Learns from every transaction automatically</p></div>
-            <button class="mini-btn tap" onclick="openSheet('geminiModal')">Inspect</button>
-          </div>
-        </div>
-
-        <div class="group-head"><span>Sync &amp; Updates</span></div>
-        <div class="tx-card">
-          <div class="setting-row">
-            <div><h4>MacBook Server URL</h4><p id="macUrlDisplay">Auto-detected on your Wi-Fi</p></div>
-            <button class="mini-btn gold tap" onclick="openSheet('syncModal')">Setup</button>
-          </div>
-          <div class="setting-row">
-            <div><h4>Auto-Watch MacBook Edits</h4><p>Edits appear live in ~2s on this device</p></div>
-            <button class="ios-switch on" id="autoSyncSwitch" onclick="toggleAutoSync()"></button>
-          </div>
-          <div class="setting-row">
-            <div><h4>Two-Way Ledger Sync</h4><p>Sync transactions &amp; AI rules with MacBook</p></div>
-            <button class="mini-btn tap" onclick="syncWithMacServer(false)">Sync Now</button>
-          </div>
-          <div class="setting-row">
-            <div><h4>Pull Latest from GitHub OTA</h4><p>Update app UI anywhere without APK</p></div>
-            <button class="mini-btn tap" onclick="syncFromGithub()">Pull OTA</button>
-          </div>
-        </div>
-
-        <div class="group-head"><span>Data &amp; Appearance</span></div>
-        <div class="tx-card">
-          <div class="setting-row">
-            <div><h4>Dark Appearance</h4><p>Switch between Obsidian and Porcelain</p></div>
-            <button class="ios-switch on" id="darkSwitch" onclick="toggleTheme()"></button>
-          </div>
-          <div class="setting-row">
-            <div><h4>Signal Color</h4><p id="accentNameSub">Obsidian Titanium · Champagne Gold</p></div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <button type="button" class="tap" onclick="applyAccent('titanium')" title="Obsidian Gold" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#8f6f3b,#e7cd97);border:2px solid var(--specular);"></button>
-              <button type="button" class="tap" onclick="applyAccent('navi')" title="Navi Cobalt" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#38bdf8);border:2px solid var(--specular);"></button>
-              <button type="button" class="tap" onclick="applyAccent('emerald')" title="Emerald Noir" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#10b981,#2dd4bf);border:2px solid var(--specular);"></button>
-              <button type="button" class="tap" onclick="applyAccent('crimson')" title="Crimson Velvet" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ec4899,#fbbf24);border:2px solid var(--specular);"></button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div><h4>Account &amp; Opening Balance</h4><p>Update bank name &amp; starting balance</p></div>
-            <button class="mini-btn tap" onclick="openSheet('accountModal')">Edit</button>
-          </div>
-          <div class="setting-row">
-            <div><h4>Import Bank PDF / SMS / CSV</h4><p>Password PDFs supported via Gemini AI</p></div>
-            <button class="mini-btn tap" onclick="openSheet('importModal')">Import</button>
-          </div>
-          <div class="setting-row">
-            <div><h4>Export Data</h4><p>Download JSON backup or CSV</p></div>
-            <div style="display:flex; gap:6px;">
-              <button class="mini-btn tap" onclick="exportJson()">JSON</button>
-              <button class="mini-btn tap" onclick="exportCsv()">CSV</button>
-            </div>
-          </div>
-          <div class="setting-row">
-            <div><h4>Restore Backup</h4><p>Import a saved .json file</p></div>
-            <button type="button" class="mini-btn tap" onclick="triggerBackupFilePick()">Load</button>
-            <input type="file" id="backupFileInput" accept="*/*" style="display:none;" onchange="importJson(event)">
-          </div>
-          <div class="setting-row">
-            <div><h4>Clean Outliers / Reset / Wipe</h4><p>Fix bad PDF numbers, restore demo, or clear</p></div>
-            <div style="display:flex; gap:6px;">
-              <button class="mini-btn tap" onclick="cleanBadOutliers()">Clean</button>
-              <button class="mini-btn tap" onclick="resetDemo()">Demo</button>
-              <button class="mini-btn danger tap" onclick="wipeData()">Wipe</button>
-            </div>
-          </div>
-        </div>
-
-        <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:8px;" id="buildFooter">
-          PULSE Obsidian v4.0 · Gemini Pro
-        </p>
       </section>
     </main>
   </div>
 
-  <!-- Screen 2 & 3 Floating Quick Add Button -->
-  <button type="button" class="fab-add tap" id="fabAddBtn" onclick="openSheet('addModal')" aria-label="Add transaction">＋</button>
-
-  <!-- Floating Apple Frosted 5-Tab Dock -->
+  <!-- Minimalist Floating Liquid-Glass Lower Bar (3 Controls + Action Orb) -->
   <nav class="dock-wrap" aria-label="Primary navigation">
     <div class="dock">
       <button class="dock-item active tap" id="dockHome" onclick="switchTab('home')">
-        <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Home</span>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Overview</span>
       </button>
-      <button class="dock-item tap" id="dockPlanner" onclick="switchTab('planner')">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Calendar</span>
+      <button class="dock-item tap" id="dockLedger" onclick="switchTab('ledger')">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="12" y2="17"/></svg>
+        <span>Ledger</span>
       </button>
-      <button class="dock-item tap" id="dockAi" onclick="switchTab('ai')">
-        <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.5L19.5 10l-5.6 1.5L12 17l-1.9-5.5L4.5 10l5.6-1.5z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
-        <span>AI</span>
-      </button>
-      <button class="dock-item tap" id="dockRadar" onclick="switchTab('radar')">
-        <svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-        <span>Analytics</span>
-      </button>
-      <button class="dock-item tap" id="dockVault" onclick="switchTab('vault')">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
-        <span>Profile</span>
+      <button class="dock-item tap" id="dockRadar" onclick="switchTab('habits')">
+        <svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/></svg>
+        <span>Patterns</span>
       </button>
     </div>
+    <button type="button" class="dock-orb tap" onclick="openSheet('quickMenuModal')" aria-label="Quick Actions">＋</button>
   </nav>
+
+  <!-- ==================== POP-UP SHEET: QUICK ACTION MENU ==================== -->
+  <div class="overlay" id="quickMenuModal" onclick="closeOnBackdrop(event, 'quickMenuModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head"><h3>Actions</h3><button class="sheet-close tap" onclick="closeSheet('quickMenuModal')">✕</button></div>
+      <button type="button" class="menu-action-row tap" onclick="closeSheet('quickMenuModal'); openSheet('addModal')">
+        <div class="menu-action-ico">＋</div><div><strong>New Entry</strong><small>Record an expense or income</small></div>
+      </button>
+      <button type="button" class="menu-action-row tap" onclick="closeSheet('quickMenuModal'); openSheet('importModal')">
+        <div class="menu-action-ico">⇩</div><div><strong>Import Statement</strong><small>Bank PDF, CSV, or SMS alerts</small></div>
+      </button>
+      <button type="button" class="menu-action-row tap" onclick="closeSheet('quickMenuModal'); openSheet('calendarModal')">
+        <div class="menu-action-ico">◫</div><div><strong>Calendar</strong><small>Inspect activity by date</small></div>
+      </button>
+      <button type="button" class="menu-action-row tap" onclick="closeSheet('quickMenuModal'); openSheet('aiModal')">
+        <div class="menu-action-ico">✦</div><div><strong>Ask Assistant</strong><small>Gemini Pro analysis &amp; commands</small></div>
+      </button>
+      <button type="button" class="menu-action-row tap" onclick="closeSheet('quickMenuModal'); openSheet('mathModal')">
+        <div class="menu-action-ico">±</div><div><strong>Calculators</strong><small>SIP, EMI, Growth, GST, Split</small></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== APPLE POP-UP SHEET: CALENDAR ==================== -->
+  <div class="overlay" id="calendarModal" onclick="closeOnBackdrop(event, 'calendarModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h3>Calendar</h3>
+        <button class="sheet-close tap" onclick="closeSheet('calendarModal')">✕</button>
+      </div>
+      <div class="ios-seg" id="plannerSeg">
+        <div class="ios-seg-thumb" id="plannerThumb"></div>
+        <button type="button" class="active" onclick="setPlannerMode('week', this)">Week</button>
+        <button type="button" onclick="setPlannerMode('month', this)">Month</button>
+      </div>
+      <div id="plannerWeekPane"><div class="week-strip" id="weekStrip"></div></div>
+      <div id="plannerMonthPane" style="display:none;">
+        <div class="obsidian-card" style="padding:12px;">
+          <div class="cal-header">
+            <button type="button" class="cal-nav-btn tap" onclick="shiftCalMonth(-1)">‹</button>
+            <div class="cal-month-title" id="calMonthTitle">December 2026</div>
+            <button type="button" class="cal-nav-btn tap" onclick="shiftCalMonth(1)">›</button>
+          </div>
+          <div class="cal-weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+      <div class="group-head">
+        <span id="plannerDayTitle">SELECTED DAY</span>
+        <span id="plannerDayTotal" style="color:var(--gold);">₹0</span>
+      </div>
+      <div id="plannerDayFeed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLE POP-UP SHEET: ASSISTANT ==================== -->
+  <div class="overlay" id="aiModal" onclick="closeOnBackdrop(event, 'aiModal')">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="sheet-head">
+        <h3>Assistant</h3>
+        <button class="sheet-close tap" onclick="closeSheet('aiModal')">✕</button>
+      </div>
+      <div class="ai-hero-box" onclick="closeSheet('aiModal'); openSheet('geminiModal')" style="cursor:pointer; margin-bottom:10px;">
+        <span class="ai-orb" style="width:38px;height:38px;"></span>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="font-size:14px;font-weight:700;">Gemini Intelligence</div>
+            <span id="aiModelBadge" style="font-size:10px;font-weight:650;color:var(--gold);">Configured</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;" id="aiBriefLine">Ask about spending, dining times, or places.</div>
+        </div>
+      </div>
+      <div class="ai-prompt-chips">
+        <button class="prompt-chip tap" onclick="runAiPrompt('What time do I eat most and how much?')">Dining clock</button>
+        <button class="prompt-chip tap" onclick="runAiPrompt('Where do I pay most often?')">Top places</button>
+        <button class="prompt-chip tap" onclick="runAiPrompt('Where is my money going?')">Breakdown</button>
+        <button class="prompt-chip tap" onclick="runAiPrompt('Add 350 Swiggy UPI')">Add 350 Swiggy</button>
+      </div>
+      <div class="ai-stream" id="aiStream" style="max-height:42dvh; overflow-y:auto;"></div>
+      <form class="ai-composer" onsubmit="handleAiSubmit(event)" style="position:relative; bottom:auto; margin-top:8px;">
+        <button type="button" class="mic-btn tap" id="aiTabMicBtn" onclick="startVoiceCommand(this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </button>
+        <input id="aiInput" placeholder="Ask a question or log an expense…">
+        <button type="submit" class="ai-send tap">Send</button>
+      </form>
+    </div>
+  </div>
 
 <div class="overlay" id="mathModal" onclick="closeOnBackdrop(event,'mathModal')"><section class="sheet" role="dialog" aria-labelledby="mathTitle"><div class="grabber"></div><div class="pw-caption"><h2 id="mathTitle">Calculators</h2><button onclick="closeSheet('mathModal')">Close</button></div>
 <label class="pw-field">Calculation<select id="calcMode" onchange="configureCalc()"><option value="arithmetic">Everyday arithmetic</option><option value="sip">SIP Mutual Fund Wealth</option><option value="emi">Loan EMI</option><option value="growth">Compound growth</option><option value="gst">GST inclusive total</option><option value="split">Split a bill</option></select></label>
@@ -1401,7 +1424,7 @@ Viraj</div>
     <div class="sheet">
       <div class="grabber"></div>
       <div class="sheet-head">
-        <h3>Record transaction</h3>
+        <h3>New Entry</h3>
         <button class="sheet-close tap" onclick="closeSheet('addModal')">✕</button>
       </div>
       <div class="ios-seg" id="txTypeSeg">
@@ -1412,23 +1435,23 @@ Viraj</div>
       <form onsubmit="saveNewTx(event)">
         <div class="field"><label>Amount (<span class="cur-sym">₹</span>)</label><input id="txAmt" type="number" step="0.01" min="0.01" placeholder="350" required></div>
         <div class="field">
-          <label>Merchant / Purpose</label>
-          <input id="txMerch" type="text" placeholder="e.g. Swiggy, Blinkit, Uber" required oninput="previewAiCat(this.value)">
-          <div id="aiPreviewHint" style="font-size:11.5px; color:var(--gold); font-weight:750; margin-top:6px; display:none;"></div>
+          <label>Merchant</label>
+          <input id="txMerch" type="text" placeholder="Swiggy, Blinkit, Uber" required oninput="previewAiCat(this.value)">
+          <div id="aiPreviewHint" style="font-size:11px; color:var(--gold); font-weight:650; margin-top:6px; display:none;"></div>
         </div>
         <div class="field">
           <label>Category</label>
           <select id="txCat">
-            <option value="auto">✦ AI decides automatically</option>
-            <option value="Food">☕ Food</option>
-            <option value="Grocery">🧺 Grocery</option>
-            <option value="Travel">✈️ Travel</option>
-            <option value="Shopping">🛍️ Shopping</option>
-            <option value="Bills">🧾 Bills</option>
-            <option value="Entertainment">🎟️ Entertainment</option>
-            <option value="Health">💊 Health</option>
-            <option value="Salary">💵 Salary</option>
-            <option value="Transfer">⇄ Transfer</option>
+            <option value="auto">Automatic</option>
+            <option value="Food">Food &amp; Dining</option>
+            <option value="Grocery">Grocery</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills &amp; Utilities</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Health">Health</option>
+            <option value="Salary">Salary</option>
+            <option value="Transfer">Transfer</option>
           </select>
         </div>
         <div class="field">
@@ -1440,8 +1463,8 @@ Viraj</div>
             <option value="Bank transfer">Bank transfer</option>
           </select>
         </div>
-        <div class="field"><label>Note / Location (optional)</label><input id="txLoc" type="text" placeholder="e.g. Indiranagar, Online, Office"></div>
-        <button type="submit" class="btn-gold tap">Save Transaction</button>
+        <div class="field"><label>Place / Note</label><input id="txLoc" type="text" placeholder="Cyber Hub, Online, Home"></div>
+        <button type="submit" class="btn-gold tap">Save Entry</button>
       </form>
     </div>
   </div>
@@ -1455,36 +1478,36 @@ Viraj</div>
         <button class="sheet-close tap" onclick="closeSheet('editTxModal')">✕</button>
       </div>
       <div id="dossierStats" style="margin-bottom:14px;"></div>
-      <p style="font-size:12px; color:var(--ink-2); margin-bottom:10px;">Tap a category to teach PULSE AI forever:</p>
+      <p style="font-size:12px; color:var(--ink-2); margin-bottom:10px;">Select category to update future entries:</p>
       <div class="cat-grid" id="editCatGrid"></div>
-      <button type="button" class="btn-ghost tap" style="color:var(--coral); margin-top:14px;" onclick="deleteEditingTx()">Delete transaction</button>
+      <button type="button" class="btn-ghost tap" style="color:var(--coral); margin-top:14px;" onclick="deleteEditingTx()">Delete Entry</button>
     </div>
   </div>
 
-  <!-- ==================== SHEET: AI STATEMENT AUTOPILOT ==================== -->
+  <!-- ==================== SHEET: STATEMENTS ==================== -->
   <div class="overlay" id="importModal" onclick="closeOnBackdrop(event, 'importModal')">
     <div class="sheet">
       <div class="grabber"></div>
       <div class="sheet-head">
-        <h3>AI Statement Autopilot</h3>
+        <h3>Statements</h3>
         <button class="sheet-close tap" onclick="closeSheet('importModal')">✕</button>
       </div>
-      <p style="font-size:12.5px; color:var(--ink-2); line-height:1.45; margin-bottom:12px;">
-        Upload any Bank CSV / TXT / PDF or paste UPI &amp; SMS alerts — PULSE AI automatically extracts merchants, sorts categories, skips duplicates, and updates all insights.
+      <p style="font-size:12.5px; color:var(--ink-2); line-height:1.5; margin-bottom:14px;">
+        Import PDF, CSV, or bank SMS records. Password-protected PDFs unlock securely on device.
       </p>
       <div style="display:flex; gap:8px; margin-bottom:12px;">
         <button type="button" class="mini-btn gold tap" style="flex:1; text-align:center; padding:12px;" onclick="triggerStatementFilePick()">
-          Choose Statement File · PDF / CSV / TXT
+          Select File · PDF / CSV / TXT
         </button>
         <input type="file" id="statementFileInput" accept="*/*" style="display:none;" onchange="handleStatementFile(event)">
         <button type="button" class="mini-btn tap" style="padding:12px 14px;" onclick="fillSampleImport()">Sample</button>
       </div>
       <div class="field">
-        <label>Or Paste Statement / Bank SMS</label>
-        <textarea id="importTextArea" rows="5" placeholder="03/12/2026, UPI/DR/43291/SWIGGY/HDFC, 420, ,&#10;Your A/C XX8192 is debited Rs 1899 at AMAZON INDIA&#10;Blinkit Grocery, 540" oninput="previewStatement()"></textarea>
+        <label>Or Paste Records</label>
+        <textarea id="importTextArea" rows="5" placeholder="Paste statement lines, CSV rows, or SMS alerts…" oninput="previewStatement()"></textarea>
       </div>
       <div id="importPreviewBox" style="display:none; margin-bottom:12px;" class="obsidian-card"></div>
-      <button type="button" class="btn-gold tap" onclick="runStatementImport()">Auto-Import &amp; Analyze</button>
+      <button type="button" class="btn-gold tap" onclick="runStatementImport()">Import Statement</button>
     </div>
   </div>
 
@@ -1969,30 +1992,46 @@ Viraj</div>
       const sw = $('darkSwitch');
       if (sw) sw.classList.toggle('on', theme === 'dark');
       const meta = $('metaThemeColor');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f7');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#04070e' : '#f4f5f7');
       try { if (window.PulseNative && window.PulseNative.setThemeLight) window.PulseNative.setThemeLight(theme !== 'dark'); } catch {}
     }
     function toggleTheme() {
       haptic('tick');
       applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
     }
-    const ACCENT_KEY = 'pulse_accent_v1';
+    const ACCENT_KEY = 'pulse_accent_v2';
     const ACCENT_LABELS = {
-      titanium: 'Obsidian Titanium · Champagne Gold',
-      navi: 'Navi Cobalt · Sapphire & Cyan',
-      emerald: 'Emerald Noir · Carbon & Jade',
-      crimson: 'Velvet Noir · Rose & Amber'
+      deepspace: 'Deep Space · Cobalt Indigo',
+      obsidian: 'Obsidian · Warm Champagne',
+      emerald: 'Forest · Mint Jade',
+      crimson: 'Rosewood · Coral Velvet'
     };
-    function applyAccent(name = 'titanium', notify = true) {
-      const clean = ACCENT_LABELS[name] ? name : 'titanium';
-      if (clean === 'titanium') document.documentElement.removeAttribute('data-accent');
+    function applyAccent(name = 'deepspace', notify = true) {
+      const clean = ACCENT_LABELS[name] ? name : 'deepspace';
+      if (clean === 'deepspace') document.documentElement.removeAttribute('data-accent');
       else document.documentElement.setAttribute('data-accent', clean);
       try { localStorage.setItem(ACCENT_KEY, clean); } catch {}
       if ($('accentNameSub')) $('accentNameSub').textContent = ACCENT_LABELS[clean];
       if (notify) { haptic('tick'); toast(ACCENT_LABELS[clean]); }
     }
-    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
-    applyAccent(localStorage.getItem(ACCENT_KEY) || 'titanium', false);
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    applyAccent(localStorage.getItem(ACCENT_KEY) || 'deepspace', false);
+
+    function openSidebar() {
+      haptic('light');
+      const sb = $('appleSidebar');
+      if (sb) {
+        sb.classList.add('open');
+        document.body.classList.add('sheet-open');
+      }
+    }
+    function closeSidebar() {
+      const sb = $('appleSidebar');
+      if (sb) {
+        sb.classList.remove('open');
+        if (!openSheetStack.length) document.body.classList.remove('sheet-open');
+      }
+    }
 
     window.addEventListener('scroll', () => $('navBar').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
@@ -2006,25 +2045,23 @@ Viraj</div>
     }
 
     function switchTab(name) {
+      if (name === 'ai') return openSheet('aiModal');
+      if (name === 'planner' || name === 'calendar') return openSheet('calendarModal');
+      if (name === 'vault') return openSidebar();
       haptic('tick');
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
       const map = {
         home: ['viewHome', 'dockHome'],
-        planner: ['viewPlanner', 'dockPlanner'],
-        ai: ['viewAi', 'dockAi'],
-        radar: ['viewRadar', 'dockRadar'],
-        vault: ['viewVault', 'dockVault']
+        ledger: ['viewLedger', 'dockLedger'],
+        habits: ['viewRadar', 'dockRadar'],
+        radar: ['viewRadar', 'dockRadar']
       };
       const [vId, dId] = map[name] || map.home;
-      $(vId).classList.add('active');
-      $(dId).classList.add('active');
-      const fab = $('fabAddBtn');
-      if (fab) fab.style.display = (name === 'home' || name === 'planner') ? 'grid' : 'none';
-      if (name === 'planner') requestAnimationFrame(() => moveSegThumb('plannerSeg', 'plannerThumb'));
-      if (name === 'radar') requestAnimationFrame(() => moveSegThumb('radarSeg', 'radarThumb'));
+      if ($(vId)) $(vId).classList.add('active');
+      if ($(dId)) $(dId).classList.add('active');
+      if (name === 'habits' || name === 'radar') requestAnimationFrame(() => moveSegThumb('radarSeg', 'radarThumb'));
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (name === 'ai' && !$('aiStream').innerHTML.trim()) initAiWelcome();
     }
 
     function setPlannerMode(mode, btn) {
@@ -2095,6 +2132,16 @@ Viraj</div>
         $('revertOtaBtn').style.display = usingOta ? 'block' : 'none';
       }
       if (id === 'geminiModal') renderGeminiModal();
+      if (id === 'calendarModal') {
+        requestAnimationFrame(() => moveSegThumb('plannerSeg', 'plannerThumb'));
+        renderWeekStrip();
+        renderCalendarGrid();
+        renderPlannerFeed();
+      }
+      if (id === 'aiModal') {
+        if ($('aiStream') && !$('aiStream').innerHTML.trim()) initAiWelcome();
+        setTimeout(() => $('aiInput')?.focus(), 260);
+      }
       $(id).classList.add('open');
       document.body.classList.add('sheet-open');
       if (!openSheetStack.includes(id)) openSheetStack.push(id);
@@ -2106,11 +2153,14 @@ Viraj</div>
     function closeSheet(id) {
       $(id).classList.remove('open');
       openSheetStack = openSheetStack.filter(s => s !== id);
-      if (!openSheetStack.length) document.body.classList.remove('sheet-open');
+      if (!openSheetStack.length && !($('appleSidebar') && $('appleSidebar').classList.contains('open'))) {
+        document.body.classList.remove('sheet-open');
+      }
     }
     function closeOnBackdrop(e, id) { if (e.target.id === id) closeSheet(id); }
     document.addEventListener('backbutton', e => {
       if ($('iosAlert').classList.contains('open')) { resolveIosAlert(false); e.preventDefault(); return; }
+      if ($('appleSidebar') && $('appleSidebar').classList.contains('open')) { closeSidebar(); e.preventDefault(); return; }
       if (openSheetStack.length) { closeSheet(openSheetStack[openSheetStack.length - 1]); e.preventDefault(); }
     });
 
@@ -2326,6 +2376,27 @@ Viraj</div>
       } else if (kind === 'merchantFilter') {
         title = param;
         const list = db.txs.filter(t => t.merchant === param);
+        html = buildTxCards(list);
+      } else if (kind === 'month') {
+        title = 'This Month';
+        const now = new Date();
+        const mStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+        const list = db.txs.filter(t => new Date(t.date).getTime() >= mStart && t.amount < 0);
+        html = `<div class="obsidian-card"><div style="font-size:28px;font-weight:850;">${money(deep.monthSpend)}</div><div style="font-size:12px;color:var(--ink-2);margin-top:4px;">${list.length} expense${list.length === 1 ? '' : 's'} this month</div></div>${buildTxCards(list)}`;
+      } else if (kind === 'eating') {
+        const intel = computeEatingAndPlaceIntelligence();
+        title = 'Dining Clock';
+        const mealTotal = Object.values(intel.mealBuckets).reduce((s, x) => s + x.count, 0);
+        html = `<div class="obsidian-card"><div style="font-size:26px;font-weight:850;">${intel.avgMealLabel}</div><div style="font-size:12px;color:var(--gold);margin-top:4px;">Average meal time · ${intel.topMealSlot || 'All windows'}</div><div style="margin-top:14px;">${Object.entries(intel.mealBuckets).map(([slot, v]) => { const pct = mealTotal ? Math.round((v.count / mealTotal) * 100) : 0; return `<div class="progress-row"><div class="progress-top"><span>${slot} (${v.count}x)</span><span>${money(v.amount)} · ${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`; }).join('')}</div></div>`;
+      } else if (kind === 'search') {
+        const q = String(param || '').toLowerCase();
+        title = param || 'Filtered';
+        const list = db.txs.filter(t => {
+          const placeLabel = (!t.location || /^(statement|statement import|statement autopilot|manual|india|na|n\/a)$/i.test(String(t.location).trim()))
+            ? `${t.mode || 'UPI'} · ${t.merchant || 'Merchant'}`
+            : String(t.location).trim();
+          return placeLabel.toLowerCase() === q || [t.location, t.merchant, t.category, t.mode].some(x => String(x || '').toLowerCase().includes(q));
+        });
         html = buildTxCards(list);
       } else if (kind === 'day') {
         const list = db.txs.filter(t => dayKey(t.date) === param);
@@ -3548,7 +3619,7 @@ ${chunks[i]}`;
       if ($('ledgerFind')) $('ledgerFind').value = '';
 
       renderAll();
-      switchTab('home');
+      switchTab('ledger');
 
       const stream = $('aiStream');
       if (stream) {
@@ -3594,8 +3665,8 @@ ${chunks[i]}`;
     }
 
     function setSyncState(isLive) {
-      $('macSyncDot').classList.toggle('live', isLive);
-      $('macSyncTxt').textContent = isLive ? 'Mac Live' : 'Device';
+      if ($('macSyncDot')) $('macSyncDot').classList.toggle('live', isLive);
+      if ($('macSyncTxt')) $('macSyncTxt').textContent = isLive ? 'Mac Live' : 'Device';
     }
 
     async function checkMacBookUpdate(silent = true) {
@@ -3781,9 +3852,13 @@ ${chunks[i]}`;
       }).sort((a,b)=>new Date(b.date)-new Date(a.date));
       const incoming=list.reduce((v,t)=>v+Math.max(0,Math.round(t.amount*100)),0)/100;
       const outgoing=list.reduce((v,t)=>v+Math.max(0,-Math.round(t.amount*100)),0)/100;
-      $('matchCount').textContent=list.length+' of '+db.txs.length;
-      $('ledgerTotals').textContent='Income '+money(incoming)+'   ·   Expenses '+money(outgoing)+'   ·   Net '+signedMoney(incoming-outgoing);
-      $('homeFeed').innerHTML = buildTxCards(list);
+      $('matchCount').textContent = list.length + ' of ' + db.txs.length;
+      $('ledgerTotals').textContent = 'Income ' + money(incoming) + '   ·   Expenses ' + money(outgoing) + '   ·   Net ' + signedMoney(incoming - outgoing);
+      if ($('homeFeed')) $('homeFeed').innerHTML = buildTxCards(list);
+      if ($('homeRecentFeed')) {
+        const latest = [...db.txs].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+        $('homeRecentFeed').innerHTML = buildTxCards(latest);
+      }
     }
 
     function renderChart() {
@@ -3944,18 +4019,82 @@ ${chunks[i]}`;
       svg.innerHTML = `
         <defs>
           <linearGradient id="curveAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#c9a463" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#c9a463" stop-opacity="0"/>
+            <stop offset="0%" stop-color="var(--gold)" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="curveLineGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#a88b57"/>
-            <stop offset="100%" stop-color="#e7cd97"/>
+            <stop offset="0%" stop-color="var(--gold)"/>
+            <stop offset="100%" stop-color="var(--gold-soft)"/>
           </linearGradient>
         </defs>
         <path d="${areaPath}" fill="url(#curveAreaGrad)"></path>
-        <path d="${dPath}" fill="none" stroke="url(#curveLineGrad)" stroke-width="3" stroke-linecap="round"></path>
-        ${coords.map(c => c.total > 0 ? `<circle cx="${c.x}" cy="${c.y}" r="3.6" fill="#d9be86" stroke="#0d0d0f" stroke-width="1.5" style="cursor:pointer;" onclick="openDrilldown('day','${c.key}')"></circle>` : '').join('')}
+        <path d="${dPath}" fill="none" stroke="url(#curveLineGrad)" stroke-width="2.6" stroke-linecap="round"></path>
+        ${coords.map(c => c.total > 0 ? `<circle cx="${c.x}" cy="${c.y}" r="3.4" fill="var(--gold)" stroke="var(--bg)" stroke-width="1.5" style="cursor:pointer;" onclick="openDrilldown('day','${c.key}')"></circle>` : '').join('')}
       `;
+    }
+
+    function computeEatingAndPlaceIntelligence() {
+      const mealBuckets = {
+        'Breakfast (6–11 AM)': { count: 0, amount: 0 },
+        'Lunch (11 AM–4 PM)': { count: 0, amount: 0 },
+        'Coffee & Snacks (4–7 PM)': { count: 0, amount: 0 },
+        'Dinner (7–11 PM)': { count: 0, amount: 0 },
+        'Late Night (11 PM–6 AM)': { count: 0, amount: 0 }
+      };
+      const foodRe = /\b(swiggy|zomato|eatsure|blinkit|zepto|instamart|cafe|coffee|starbucks|chai|tea|pizza|burger|biryani|diner|restaurant|canteen|mess|tiffin|bakery|kfc|mcdonald|domino|subway|food|dining|meal|lunch|dinner|breakfast)\b/i;
+      let mealHourSum = 0, mealHourCount = 0;
+
+      const places = Object.create(null);
+      let totalPlaceOut = 0;
+
+      db.txs.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        if (amt >= 0) return;
+        const abs = Math.abs(amt);
+        const d = new Date(t.date);
+        const validDate = !Number.isNaN(d.getTime());
+
+        const isFood = t.category === 'Food' || t.category === 'Grocery' || foodRe.test(`${t.merchant || ''} ${t.notes || ''}`);
+        if (isFood && validDate) {
+          const hr = d.getHours();
+          mealHourSum += hr + d.getMinutes() / 60;
+          mealHourCount++;
+          if (hr >= 6 && hr < 11) { mealBuckets['Breakfast (6–11 AM)'].count++; mealBuckets['Breakfast (6–11 AM)'].amount += abs; }
+          else if (hr >= 11 && hr < 16) { mealBuckets['Lunch (11 AM–4 PM)'].count++; mealBuckets['Lunch (11 AM–4 PM)'].amount += abs; }
+          else if (hr >= 16 && hr < 19) { mealBuckets['Coffee & Snacks (4–7 PM)'].count++; mealBuckets['Coffee & Snacks (4–7 PM)'].amount += abs; }
+          else if (hr >= 19 && hr < 23) { mealBuckets['Dinner (7–11 PM)'].count++; mealBuckets['Dinner (7–11 PM)'].amount += abs; }
+          else { mealBuckets['Late Night (11 PM–6 AM)'].count++; mealBuckets['Late Night (11 PM–6 AM)'].amount += abs; }
+        }
+
+        let loc = String(t.location || '').trim();
+        if (!loc || /^(statement|statement import|statement autopilot|manual|india|na|n\/a)$/i.test(loc)) {
+          loc = `${t.mode || 'UPI'} · ${t.merchant || 'Merchant'}`;
+        }
+        if (!places[loc]) places[loc] = { place: loc, count: 0, amount: 0 };
+        places[loc].count++;
+        places[loc].amount += abs;
+        totalPlaceOut += abs;
+      });
+
+      const sortedMeals = Object.entries(mealBuckets)
+        .filter(([, v]) => v.count > 0)
+        .sort((a, b) => b[1].count - a[1].count || b[1].amount - a[1].amount);
+      const topMealSlot = sortedMeals[0] ? sortedMeals[0][0] : '';
+      let avgMealLabel = '—';
+      if (mealHourCount > 0) {
+        const avgH = mealHourSum / mealHourCount;
+        const hh = Math.floor(avgH) % 24;
+        const mm = Math.round((avgH - Math.floor(avgH)) * 60) % 60;
+        const ampm = hh >= 12 ? 'PM' : 'AM';
+        const h12 = hh % 12 || 12;
+        avgMealLabel = `${h12}:${String(mm).padStart(2, '0')} ${ampm}`;
+      }
+
+      const placeList = Object.values(places)
+        .sort((a, b) => b.amount - a.amount)
+        .map(p => ({ ...p, percent: totalPlaceOut > 0 ? Math.round((p.amount / totalPlaceOut) * 100) : 0 }));
+
+      return { mealBuckets, topMealSlot, avgMealLabel, mealCount: mealHourCount, placeList };
     }
 
     function renderGoalsPane() {
@@ -4096,13 +4235,37 @@ ${chunks[i]}`;
         return `<div class="progress-row"><div class="progress-top"><span>${slot} (${v.count})</span><span>${money(v.amount)} · ${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
       }).join('');
 
-      $('radarMerchants').innerHTML = deep.merchList.slice(0, 6).map(m => `
+      if ($('radarMerchants')) $('radarMerchants').innerHTML = deep.merchList.slice(0, 6).map(m => `
         <div class="tx-row" style="padding:10px 0;" onclick="openDrilldown('merchantFilter','${escapeHtml(m.merchant)}')">
           <div class="tx-avatar ${escapeHtml(m.category)}">${initials(m.merchant)}</div>
           <div class="tx-main"><div class="tx-name">${escapeHtml(m.merchant)}</div><div class="tx-sub">${m.count}x · Avg ${money(m.avgTicket)}</div></div>
           <div class="tx-right"><div class="tx-amt">${money(m.total)}</div></div>
         </div>
       `).join('');
+
+      // Month tile, Eating Clock & Payment Places
+      const intel = computeEatingAndPlaceIntelligence();
+      if ($('bentoMonth')) $('bentoMonth').textContent = money(deep.monthSpend);
+      if ($('bentoMonthSub')) $('bentoMonthSub').textContent = `${totalBudget ? `${budgetPct}% of limit` : `${deep.catList.length} categories`}`;
+      if ($('mealPeakVal')) $('mealPeakVal').textContent = intel.topMealSlot ? intel.topMealSlot.split(' ')[0] : '—';
+      if ($('mealPeakSub')) $('mealPeakSub').textContent = intel.mealCount ? `Avg ${intel.avgMealLabel} · ${intel.mealCount} meals` : 'No dining yet';
+      if ($('diningTopWindow')) $('diningTopWindow').textContent = intel.topMealSlot || '—';
+      if ($('diningClockRows')) {
+        const mealTotal = Object.values(intel.mealBuckets).reduce((s, x) => s + x.count, 0);
+        $('diningClockRows').innerHTML = Object.entries(intel.mealBuckets).map(([slot, v]) => {
+          const share = mealTotal > 0 ? Math.round((v.count / mealTotal) * 100) : 0;
+          return `<div class="progress-row"><div class="progress-top"><span>${slot} · ${v.count}x</span><span>${money(v.amount)} · ${share}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${share}%"></div></div></div>`;
+        }).join('') || '<p style="color:var(--ink-2);font-size:12px;">Add Food or Grocery entries to map dining hours.</p>';
+      }
+      if ($('topPlaceLbl')) $('topPlaceLbl').textContent = intel.placeList[0] ? intel.placeList[0].place : '—';
+      if ($('wherePayRows')) {
+        $('wherePayRows').innerHTML = intel.placeList.slice(0, 6).map(p => `
+          <div class="progress-row" onclick="openDrilldown('search','${escapeHtml(p.place)}')">
+            <div class="progress-top"><span>${escapeHtml(p.place)} (${p.count})</span><span>${money(p.amount)} · ${p.percent}%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${p.percent}%"></div></div>
+          </div>
+        `).join('') || '<p style="color:var(--ink-2);font-size:12px;">No payment locations recorded yet.</p>';
+      }
     }
 
     function exportJson() {
