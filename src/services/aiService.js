@@ -64,31 +64,33 @@ class AIService {
     return store.aiMemory;
   }
 
-  /** Call Google Gemini API with structured JSON response. */
-  static async geminiGenerate(promptText, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-3.5-flash-lite') {
+  /** Call Google Gemini API with structured JSON response (Pro-first with smart fallback). */
+  static async geminiGenerate(promptText, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-3.5-pro') {
     if (!apiKey || typeof fetch !== 'function') return null;
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      const res = await fetch(url, {
-        method: 'POST',
-        signal: controller.signal,
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(apiKey).trim() },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: promptText }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
-        })
-      });
-      clearTimeout(timer);
-      if (!res.ok) return null;
-      const body = await res.json();
-      const raw = body?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const match = raw.match(/\{[\s\S]*\}/);
-      return match ? JSON.parse(match[0]) : null;
-    } catch (_) {
-      return null;
+    const candidates = [...new Set([model, 'gemini-3.5-pro', 'gemini-3.1-pro-preview', 'gemini-3-pro-preview', 'gemini-2.5-pro', 'gemini-3.5-flash-lite'])];
+    for (const m of candidates) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 30000);
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`;
+        const res = await fetch(url, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(apiKey).trim() },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+          })
+        });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+        const body = await res.json();
+        const raw = body?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const match = raw.match(/\{[\s\S]*\}/);
+        if (match) return JSON.parse(match[0]);
+      } catch (_) {}
     }
+    return null;
   }
 
   /** Remember a user correction so the same merchant is classified its way next time. */
@@ -268,7 +270,7 @@ class AIService {
   }
 
   /** Gemini-powered command & full-ledger assistant with deterministic fallback. */
-  static async commandWithGemini(rawInput, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-3.5-flash-lite') {
+  static async commandWithGemini(rawInput, apiKey = process.env.GEMINI_API_KEY, model = 'gemini-3.5-pro') {
     const key = apiKey || process.env.GEMINI_API_KEY;
     this.refreshHabitMemory();
     if (!key) return this.command(rawInput);
