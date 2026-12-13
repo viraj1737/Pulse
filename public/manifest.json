@@ -1,13 +1,13 @@
 {
-  "name": "PULSE — Expense Tracker",
+  "name": "PULSE \u2014 Personal Money Manager",
   "short_name": "PULSE",
-  "description": "An obsidian-and-champagne expense tracker with a live financial pulse chart and SQL studio.",
+  "description": "A local-first manager for income, expenses, budgets, and savings goals.",
   "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#f5f6f2",
+  "theme_color": "#174c39",
   "icons": [
     {
       "src": "/apple-touch-icon.png",
