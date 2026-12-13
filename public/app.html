@@ -794,7 +794,32 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
-  </style>
+  .app-viewport{max-width:1280px;background:var(--obsidian);box-shadow:none}
+html,body{background:var(--obsidian)}
+.nav-inner,.shell{max-width:1200px;margin:auto}.nav-bar{background:var(--obsidian);border-bottom:1px solid var(--line)}
+.brand-title{font-size:18px;letter-spacing:.16em}.brand-title:before{content:'∿';color:#81c4a6;margin-right:8px;font-size:26px;vertical-align:middle}
+.pw-heading,.pw-caption,.pw-balance-label,.pw-tools,.pw-filters,.pw-ledger-totals{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pw-heading{margin:28px 0 20px}.pw-heading small,.pw-answer small{letter-spacing:.11em;text-transform:uppercase;font-size:11px;font-weight:650;color:var(--ink-2)}
+.pw-heading h1{font:500 clamp(35px,4.2vw,58px)/1.12 Georgia,serif;letter-spacing:-.055em;margin:6px 0}
+.pw-heading p,.pw-panel p,.pw-caption>span,.pw-ledger-totals,.pw-answer span{font-size:13px;color:var(--ink-2);line-height:1.5}
+.pw-primary,.pw-tools button,.pw-caption button,.pw-ai button,.pw-balance-label button{border-radius:10px;padding:9px 14px;font-weight:650;font-size:13px;min-height:38px}
+.pw-primary{background:#bcebc5;color:#12382e}.pw-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+.pw-balance,.pw-panel{border-radius:22px;border:1px solid var(--line);padding:22px;background:var(--surface-1)}
+.pw-balance{background:radial-gradient(ellipse at 82% 24%,#296652 0%,transparent 66%),linear-gradient(135deg,#163e33,#122d29);color:#ecf9e9;border-color:#44705c}
+.pw-balance-label{color:#c7ddcd;font-size:14px}.pw-balance-label button{background:#ffffff12;color:#e6ffdf;padding:5px 12px}
+#balanceDisplay{display:block;font:500 clamp(36px,4.6vw,68px)/1.15 Georgia,serif;letter-spacing:-.05em;margin:3px 0 14px;font-variant-numeric:tabular-nums}
+.pw-graph svg{width:100%;height:70px;display:block;overflow:visible}.pw-graph path.trace{stroke-dasharray:1;stroke-dashoffset:0;animation:trace .8s ease-out}@keyframes trace{from{stroke-dashoffset:1}}
+.pw-balance .pw-caption span,.pw-pair small{color:#c2dcca;font-size:11px}.pw-pair{display:flex;gap:36px;margin-top:15px;padding-top:12px;border-top:1px solid #ffffff24}.pw-pair b,.pw-pair small{display:block}.pw-pair b{font-size:19px;margin-top:4px}
+.pw-panel h2{font:600 18px/1.2 var(--font);letter-spacing:-.035em}.pw-side{display:grid;gap:14px}.pw-side .pw-panel{display:flex;flex-direction:column;justify-content:center}.pw-caption button,.pw-ai button{color:var(--gold);background:var(--gold-soft)}
+#heroPaceVal{font:500 32px Georgia,serif}.pw-panel .progress-track{height:6px;margin:10px 0}.pw-side .pw-ai{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}.pw-star{font-size:30px;color:var(--gold)}.pw-ai button{margin-top:8px}.pw-ai p{margin-top:5px}
+.pw-tools{justify-content:flex-start;flex-wrap:wrap;margin:16px 0}.pw-tools button,.pw-field input,.pw-field select,.pw-filters input,.pw-filters select{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:10px}
+.pw-filters{margin:16px 0;flex-wrap:wrap}.pw-filters input{flex:1;min-width:180px}.pw-field input,.pw-field select,.pw-filters input,.pw-filters select{padding:10px 12px;font-size:14px}.pw-ledger-totals{justify-content:flex-start;flex-wrap:wrap;gap:16px}.pw-field{display:grid;gap:5px;margin:14px 0;color:var(--ink-2);font-size:13px}.pw-answer{padding:20px;border-radius:16px;background:var(--surface-2);display:grid;gap:8px;margin-top:20px}.pw-answer strong{font:500 34px Georgia,serif}.sheet button:focus-visible{outline:2px solid var(--gold)}
+.fab-add{display:none!important}.view:not(#viewHome){max-width:860px;margin:auto}.dock-wrap{z-index:54}.dock-item.active{color:var(--ink)}
+@media(min-width:900px){.app-viewport{padding-left:148px;padding-bottom:24px}.shell{padding:0 30px 30px}.nav-bar{padding:16px 30px}.dock-wrap{left:max(10px,calc((100vw - 1280px)/2));top:90px;bottom:auto;right:auto;width:145px}.dock{background:transparent;box-shadow:none;border:0;backdrop-filter:none;display:flex;flex-direction:column;width:100%}.dock-item{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:14px;border-radius:11px;min-height:46px}.dock-item.active{background:var(--gold-soft)}}
+@media(max-width:680px){.pw-grid{grid-template-columns:1fr}.pw-heading{align-items:flex-start}.pw-primary{font-size:12px}.pw-balance,.pw-panel{padding:16px}.pw-filters{gap:6px}.pw-filters input{flex-basis:100%}.pw-filters select{flex:1}.pw-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pw-tools button{padding:8px}.shell{padding:4px 13px 25px}}
+@media(hover:hover){.pw-tools button:hover,.pw-primary:hover,.dock-item:hover{transform:translateY(-2px);filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
   <div class="ambient-aura"></div>
@@ -825,158 +850,27 @@
 
       <!-- ==================== TAB 1: HOME (POP UPI + NAVI SUPER-APP) ==================== -->
       <section id="viewHome" class="view active">
+  <header class="pw-heading"><div><small id="todayEyebrow"></small><h1>Financial overview</h1><p id="greetingSub"></p></div><button class="pw-primary tap" onclick="openSheet('addModal')">＋ Add transaction</button></header>
+  <div class="pw-grid">
+    <section class="pw-balance"><div class="pw-balance-label">Available balance <button id="balMaskBtn" onclick="toggleBalanceMask()">Hide</button></div><strong id="balanceDisplay"></strong>
+      <div class="pw-graph" id="balanceChart"></div><div class="pw-caption"><span>Closing balance</span><span>Last six months</span></div>
+      <div class="pw-pair"><div><small>Total income</small><b id="inflowDisplay"></b></div><div><small>Total expenses</small><b id="outflowDisplay"></b></div></div>
+    </section>
+    <div class="pw-side">
+      <section class="pw-panel"><div class="pw-caption"><h2>Monthly budget</h2><button onclick="openDrilldown('budgets')">Edit ↗</button></div><strong id="heroPaceVal"></strong><div class="progress-track"><div id="heroPaceFill" class="progress-fill"></div></div><p id="heroPaceLabel"></p></section>
+      <section class="pw-panel pw-ai"><span class="pw-star">✦</span><div><h2>Ledger briefing</h2><p id="briefSummary"></p><button onclick="switchTab('ai');runAiPrompt('Explain my cash flow')">Ask PULSE ↗</button></div></section>
+    </div>
+  </div>
+  <div class="pw-tools"><button onclick="openSheet('mathModal')">± &nbsp; Calculators</button><button onclick="openSheet('importModal')">⇩ &nbsp; Import statement</button><button onclick="exportCsv()">↗ &nbsp; Export ledger</button><button onclick="switchTab('radar')">▥ &nbsp; All insights</button></div>
+  <section class="pw-panel"><div class="pw-caption"><h2>Transaction ledger</h2><span id="matchCount"></span></div>
+    <div class="pw-filters"><input id="ledgerFind" type="search" placeholder="Search merchant, category, mode…" aria-label="Search ledger" oninput="renderHomeFeed()">
+    <select id="ledgerPeriod" aria-label="Date range" onchange="renderHomeFeed()"><option value="all">All dates</option><option value="month">This month</option><option value="last">Last month</option><option value="week">Last 7 days</option></select>
+    <select id="ledgerSide" aria-label="Transaction type" onchange="renderHomeFeed()"><option value="all">All entries</option><option value="out">Expenses</option><option value="in">Income</option></select></div>
+    <div id="ledgerTotals" class="pw-ledger-totals"></div><div id="homeFeed"></div>
+  </section>
+</section>
 
-        <!-- Hidden/Compact Greeting & Account Context -->
-        <div class="greeting-bar">
-          <div style="min-width:0;">
-            <div class="greeting-eyebrow" id="todayEyebrow">Your overview</div>
-            <div class="greeting-title" id="greetingText">Good afternoon, Viraj</div>
-            <div class="greeting-sub" id="greetingSub">Your money at a glance</div>
-          </div>
-          <span class="retained-pill" id="retainedPill" onclick="openDrilldown('budgets')">78% saved</span>
-        </div>
-
-        <!-- POP UPI / NAVI CORE ACTION & BALANCE HUB -->
-        <section class="pop-hub">
-          <div class="pop-hub-top">
-            <div class="pop-upi-id">
-              <span class="metal-chip" style="width:18px;height:13px;"></span>
-              <span id="cardBankName">HDFC BANK · UPI HUB</span>
-            </div>
-            <button type="button" class="pop-eye-btn tap" id="balMaskBtn" onclick="toggleBalanceMask()">👁 Hide</button>
-          </div>
-          <div class="pop-bal-row">
-            <div style="min-width:0; cursor:pointer;" onclick="openSheet('accountModal')">
-              <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-2);margin-bottom:3px;">Available Balance</div>
-              <div class="pop-bal-num" id="balanceDisplay">₹0</div>
-            </div>
-            <button type="button" class="pop-add-pill tap" onclick="openSheet('addModal')">＋ Log</button>
-          </div>
-
-          <div class="pop-actions-4">
-            <button type="button" class="pop-act-btn tap" onclick="openSheet('addModal')">
-              <div class="pop-act-sq coral">↗</div>
-              <span>Add</span>
-            </button>
-            <button type="button" class="pop-act-btn tap" onclick="openSheet('importModal')">
-              <div class="pop-act-sq violet">⇩</div>
-              <span>Import</span>
-            </button>
-            <button type="button" class="pop-act-btn tap" onclick="switchTab('ai')">
-              <div class="pop-act-sq mint">✧</div>
-              <span>Ask AI</span>
-            </button>
-            <button type="button" class="pop-act-btn tap" onclick="switchTab('planner')">
-              <div class="pop-act-sq sky">▦</div>
-              <span>Calendar</span>
-            </button>
-          </div>
-
-          <div class="pop-gemini-strip tap" onclick="switchTab('ai')">
-            <span id="popHubAiLine">✦ Ask Gemini where, when &amp; how you spend →</span>
-            <span>🎤</span>
-          </div>
-        </section>
-
-        <!-- Twin POP Stat Highlights -->
-        <div class="pop-twin-grid">
-          <button class="pop-twin-card coral tap" onclick="openDrilldown('today')">
-            <div class="bento-head"><span>Today's Spend</span><span>↘</span></div>
-            <div class="bento-val" id="bentoToday">₹0</div>
-            <div class="bento-sub" id="bentoTodaySub">Tap to inspect today</div>
-          </button>
-          <button class="pop-twin-card mint tap" onclick="openDrilldown('week')">
-            <div class="bento-head"><span>7-Day Pace</span><span>↗</span></div>
-            <div class="bento-val" id="bentoWeek">₹0</div>
-            <div class="bento-sub" id="bentoWeekSub">vs prev week</div>
-          </button>
-        </div>
-
-        <!-- Navi Super-App 4x2 Financial Services Hub -->
-        <section class="obsidian-card" style="padding:16px 14px;">
-          <div class="card-head" style="margin-bottom:10px; padding:0 4px;">
-            <span class="card-title">Money &amp; Intelligence Hub</span>
-            <button class="card-action tap" onclick="switchTab('radar')">Explore ›</button>
-          </div>
-          <div class="navi-grid">
-            <button class="navi-tool tap" onclick="openDrilldown('topCat')">
-              <div class="navi-tool-ico" style="color:var(--violet);">◇</div>
-              <span id="bentoTopCat">Top Cat</span>
-            </button>
-            <button class="navi-tool tap" onclick="openDrilldown('budgets')">
-              <div class="navi-tool-ico" style="color:var(--emerald);">◎</div>
-              <span id="bentoBudget">Budgets</span>
-            </button>
-            <button class="navi-tool tap" onclick="openDrilldown('modes')">
-              <div class="navi-tool-ico" style="color:var(--sapphire);">⇄</div>
-              <span>UPI vs Card</span>
-            </button>
-            <button class="navi-tool tap" onclick="openDrilldown('time')">
-              <div class="navi-tool-ico" style="color:var(--gold);">◐</div>
-              <span>Time Split</span>
-            </button>
-            <button class="navi-tool tap" onclick="openDrilldown('merchants')">
-              <div class="navi-tool-ico" style="color:var(--coral);">▣</div>
-              <span>Merchants</span>
-            </button>
-            <button class="navi-tool tap" onclick="openTrendsPane()">
-              <div class="navi-tool-ico" style="color:var(--indigo);">↗</div>
-              <span>Trends</span>
-            </button>
-            <button class="navi-tool tap" onclick="autoTidy()">
-              <div class="navi-tool-ico" style="color:var(--gold);">✦</div>
-              <span>Auto-Sort</span>
-            </button>
-            <button class="navi-tool tap" onclick="openSheet('importModal')">
-              <div class="navi-tool-ico" style="color:var(--sapphire);">⇩</div>
-              <span>Unlock PDF</span>
-            </button>
-          </div>
-          <div style="display:none;"><span id="bentoTopCatSub"></span><span id="bentoBudgetSub"></span></div>
-        </section>
-
-        <!-- Monthly Cashflow & Safe Daily Pace Strip -->
-        <section class="obsidian-card" style="padding:14px 16px;" onclick="openDrilldown('budgets')">
-          <div class="hero-progress-meta" style="color:var(--ink-2); margin-bottom:8px;">
-            <span id="heroPaceLabel">Monthly Budget Burn</span>
-            <span id="heroPaceVal" style="color:var(--gold); font-weight:800;">0%</span>
-          </div>
-          <div class="progress-track" style="height:8px; margin-bottom:12px;">
-            <div class="progress-fill" id="heroPaceFill" style="width:0%; background:linear-gradient(90deg, var(--gold), var(--emerald));"></div>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center;">
-            <div><small style="font-size:10px;color:var(--ink-2);text-transform:uppercase;display:block;">Inflow</small><strong id="inflowDisplay" style="color:var(--emerald);font-size:13.5px;">+₹0</strong></div>
-            <div><small style="font-size:10px;color:var(--ink-2);text-transform:uppercase;display:block;">Outflow</small><strong id="outflowDisplay" style="color:var(--coral);font-size:13.5px;">−₹0</strong></div>
-            <div><small style="font-size:10px;color:var(--ink-2);text-transform:uppercase;display:block;">Safe / Day</small><strong id="safePaceDisplay" style="color:var(--gold);font-size:13.5px;">₹0</strong></div>
-          </div>
-        </section>
-
-        <!-- Category Vaults List -->
-        <section class="obsidian-card">
-          <div class="card-head">
-            <span class="card-title">Category Spend Meters</span>
-            <button class="card-action tap" onclick="switchTab('radar')">All Insights ›</button>
-          </div>
-          <div class="cat-vault-list" id="homeCatVaults"></div>
-        </section>
-
-        <!-- Category Filter Chips -->
-        <div class="chips-scroll" id="homeCatChips">
-          <button class="chip active tap" onclick="setHomeCat('All', this)">All</button>
-          <button class="chip tap" onclick="setHomeCat('Food', this)">Food</button>
-          <button class="chip tap" onclick="setHomeCat('Grocery', this)">Grocery</button>
-          <button class="chip tap" onclick="setHomeCat('Travel', this)">Travel</button>
-          <button class="chip tap" onclick="setHomeCat('Shopping', this)">Shopping</button>
-          <button class="chip tap" onclick="setHomeCat('Bills', this)">Bills</button>
-          <button class="chip tap" onclick="setHomeCat('Entertainment', this)">Entertainment</button>
-          <button class="chip tap" onclick="setHomeCat('Salary', this)">Salary</button>
-        </div>
-
-        <!-- Grouped Editorial Ledger -->
-        <div id="homeFeed"></div>
-      </section>
-
-      <!-- ==================== TAB 2: CALENDAR & PLANNER (SCREENS 2 & 3) ==================== -->
+<!-- ==================== TAB 2: CALENDAR & PLANNER (SCREENS 2 & 3) ==================== -->
       <section id="viewPlanner" class="view">
         <div class="page-title"><h2>Plan</h2><p>A calm look at every day.</p></div>
         <div class="ios-seg" id="plannerSeg">
@@ -1328,6 +1222,10 @@
     </div>
   </nav>
 
+<div class="overlay" id="mathModal" onclick="closeOnBackdrop(event,'mathModal')"><section class="sheet" role="dialog" aria-labelledby="mathTitle"><div class="grabber"></div><div class="pw-caption"><h2 id="mathTitle">Calculators</h2><button onclick="closeSheet('mathModal')">Close</button></div>
+<label class="pw-field">Calculation<select id="calcMode" onchange="configureCalc()"><option value="arithmetic">Everyday arithmetic</option><option value="emi">Loan EMI</option><option value="growth">Compound growth</option><option value="gst">GST inclusive total</option><option value="split">Split a bill</option></select></label>
+<div id="calcFields" oninput="updateCalc()"></div><div class="pw-answer" aria-live="polite"><small id="calcLabel"></small><strong id="calcResult"></strong><span id="calcDetail"></span></div></section></div>
+
   <!-- ==================== SHEET: 1-CLICK DRILLDOWN ==================== -->
   <div class="overlay" id="drillModal" onclick="closeOnBackdrop(event, 'drillModal')">
     <div class="sheet">
@@ -1354,7 +1252,7 @@
         <button type="button" onclick="setTxType('income', this)">Income</button>
       </div>
       <form onsubmit="saveNewTx(event)">
-        <div class="field"><label>Amount (<span class="cur-sym">₹</span>)</label><input id="txAmt" type="number" step="0.01" min="1" placeholder="350" required></div>
+        <div class="field"><label>Amount (<span class="cur-sym">₹</span>)</label><input id="txAmt" type="number" step="0.01" min="0.01" placeholder="350" required></div>
         <div class="field">
           <label>Merchant / Purpose</label>
           <input id="txMerch" type="text" placeholder="e.g. Swiggy, Blinkit, Uber" required oninput="previewAiCat(this.value)">
@@ -1794,7 +1692,7 @@
 
     function loadSyncCfg() {
       try { const r = localStorage.getItem(SYNC_KEY); if (r) return JSON.parse(r); } catch {}
-      return { macUrl: DEFAULT_MAC_URL, autoSync: true, lastHash: '' };
+      return { macUrl: DEFAULT_MAC_URL, autoSync: false, lastHash: '' };
     }
     function saveSyncCfg() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg)); } catch {} }
 
@@ -1830,7 +1728,7 @@
 
     function money(v) {
       const sym = (db.profile && db.profile.currency) || '₹';
-      return sym + Math.round(Math.abs(Number(v) || 0)).toLocaleString('en-IN');
+      return sym + Math.abs(Number(v) || 0).toLocaleString('en-IN',{maximumFractionDigits:2});
     }
 
     function initials(name) {
@@ -1932,7 +1830,7 @@
       if ($('accentNameSub')) $('accentNameSub').textContent = ACCENT_LABELS[clean];
       if (notify) { haptic('tick'); toast(ACCENT_LABELS[clean]); }
     }
-    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    applyTheme(localStorage.getItem(THEME_KEY) || 'light');
     applyAccent(localStorage.getItem(ACCENT_KEY) || 'titanium', false);
 
     window.addEventListener('scroll', () => $('navBar').classList.toggle('scrolled', window.scrollY > 10), { passive: true });
@@ -2023,6 +1921,7 @@
 
     function openSheet(id) {
       haptic('light');
+      if (id === 'mathModal') configureCalc();
       if (id === 'accountModal') {
         $('accName').value = db.profile.name || '';
         $('accBank').value = db.profile.bank || '';
@@ -2055,6 +1954,88 @@
     });
 
     /* Deep Analytics Computation (On-Device Mirror of AnalyticsService) */
+    const calcSpecs = {
+      arithmetic: [['Expression', '(1250 + 750) / 4']],
+      emi: [['Loan amount', 100000], ['Annual interest (%)', 9], ['Term (months)', 24]],
+      growth: [['Starting amount', 50000], ['Annual return (%)', 6], ['Years', 5]],
+      gst: [['Price before tax', 1000], ['GST rate (%)', 18]],
+      split: [['Total bill', 1200], ['People', 3]]
+    };
+    function configureCalc() {
+      const mode = $('calcMode').value;
+      $('calcFields').innerHTML = calcSpecs[mode].map(([label, initial], index) =>
+        '<label class="pw-field">'+label+'<input id="calcInput'+index+'" maxlength="120" type="'+(mode==='arithmetic'?'text':'number')+'" value="'+initial+'"></label>').join('');
+      updateCalc();
+    }
+    function arithmetic(input) {
+      const s = input.replace(/\s+/g,'').replace(/×/g,'*').replace(/÷/g,'/');
+      if (!s.length || s.length > 120) throw Error('Enter an expression of up to 120 characters.');
+      let at = 0;
+      function atom() {
+        if (s[at]==='-') { at++; return -atom(); }
+        if (s[at]==='+') { at++; return atom(); }
+        if (s[at]==='(') { at++; const n=sum(); if(s[at++]!==')') throw Error('Close the bracket.'); return n; }
+        const m = s.slice(at).match(/^(?:\d+\.?\d*|\.\d+)/);
+        if (!m) throw Error('Use numbers, brackets and + − * /.');
+        at+=m[0].length;
+        return Number(m[0]);
+      }
+      function factor() { let n=atom(); if(s[at]==='%'){at++; n/=100;} return n; }
+      function product() { let n=factor(); while(s[at]==='*'||s[at]==='/'){const op=s[at++], v=factor(); if(op==='/' && v===0) throw Error('Cannot divide by zero.'); n=op==='*'?n*v:n/v;} return n; }
+      function sum(){let n=product(); while(s[at]==='+'||s[at]==='-'){const op=s[at++], v=product(); n=op==='+'?n+v:n-v;} return n;}
+      const value=sum(); if(at!==s.length || !Number.isFinite(value)) throw Error('Check the expression.');
+      return value;
+    }
+    function updateCalc(){
+      const mode=$('calcMode').value;
+      const raw=calcSpecs[mode].map((_,i)=>$('calcInput'+i).value.trim());
+      let label, result, detail='';
+      try {
+        if(mode==='arithmetic'){
+          label='Result'; result=arithmetic(raw[0]).toLocaleString('en-IN',{maximumFractionDigits:8});
+          detail='Use brackets for groups. 18% means 0.18.';
+        } else {
+          const [p,r,n]=raw.map(Number);
+          if(raw.some(v=>v==='' || !Number.isFinite(Number(v)) || Number(v)<0)) throw Error('Enter a valid non-negative value in each field.');
+          let v;
+          if(mode==='emi'){
+            if(!Number.isInteger(n)||n<1) throw Error('Enter a whole number of months above zero.');
+            const rate=r/1200; v=rate?p*rate/-Math.expm1(-n*Math.log1p(rate)):p/n;
+            label='Monthly instalment'; detail='Total repayment '+money(v*n)+' · Interest '+money(v*n-p);
+          } else if(mode==='growth'){v=p*Math.pow(1+r/100,n);label='Projected value';detail='Annual compounding · Growth '+money(v-p);}
+          else if(mode==='gst'){v=p*(1+r/100);label='Total including GST';detail='GST amount '+money(p*r/100);}
+          else {if(!Number.isInteger(r)||r<1) throw Error('Enter at least one person.');v=p/r;label='Per person';detail='Equal share, rounded to two decimal places.';}
+          if(!Number.isFinite(v)||v>Number.MAX_SAFE_INTEGER/100) throw Error('Amount exceeds the supported range.');
+          result=money(v);
+        }
+      } catch(err){label='Calculation';result='—';detail=err.message;}
+      $('calcLabel').textContent=label;$('calcResult').textContent=result;$('calcDetail').textContent=detail;
+    }
+    function closingChart(){
+      const now=new Date(), values=[], opening=Number(db.profile.openingBalance)||0;
+      for(let k=5;k>=0;k--){
+        const until=k?new Date(now.getFullYear(),now.getMonth()-k+1,1).getTime():now.getTime()+1;
+        values.push(db.txs.reduce((sum,t)=>new Date(t.date).getTime()<until?sum+Math.round(Number(t.amount)*100):sum,Math.round(opening*100))/100);
+      }
+      const low=Math.min(...values),span=Math.max(...values)-low;
+      const points=values.map((v,i)=>[i*100,span?59-50*(v-low)/span:34]);
+      const line=points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
+      $('balanceChart').innerHTML='<svg viewBox="-3 0 506 70" preserveAspectRatio="none" role="img" aria-label="Monthly closing balances"><path d="'+line+' L500 70 H0 Z" fill="#bcebc519"/><path class="trace" d="'+line+'" pathLength="1" vector-effect="non-scaling-stroke" stroke="#bdeab8" stroke-width="2.5" fill="none"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#e5f4d9"><title>'+escapeHtml(balanceMasked?'Hidden':signedMoney(values[i]))+'</title></circle>').join('')+'</svg>';
+    }
+    function signedMoney(v){return (v<0?'−':'')+money(v);}
+    let deviceModel=false;
+    async function detectModel(){
+      if(!['localhost','127.0.0.1'].includes(location.hostname)||location.protocol!=='http:') return;
+      try{const r=await fetch('/api/assistant/local');deviceModel=(await r.json()).ready===true;if(deviceModel)renderAll();}catch{}
+    }
+    async function readLedger(question){
+      const d=computeDeep();
+      const facts={currency:db.profile.currency,asOf:dayKey(new Date()),entries:db.txs.length,openingBalance:db.profile.openingBalance,balance:d.left,income:d.inflow,expenses:d.outflow,todayExpenses:d.todaySpend,lastSevenDays:d.weekSpend,thisMonthExpenses:d.monthSpend,previousSevenDays:d.prevWeekSpend,monthlyBudgets:db.budgets,allTimeCategories:d.catList,allTimePaymentModes:d.modeList,topMerchants:d.merchList.slice(0,8),timeOfDay:d.timeOfDay};
+      const r=await fetch('/api/assistant/local',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,summary:JSON.stringify(facts)}),signal:AbortSignal.timeout(58000)});
+      if(!r.ok)throw Error('Model unavailable');
+      return (await r.json()).answer;
+    }
+
     function computeDeep() {
       const now = new Date();
       const todayK = dayKey(now);
@@ -2063,7 +2044,7 @@
       const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
 
       let inflow = 0, outflow = 0, todaySpend = 0, weekSpend = 0, prevWeekSpend = 0, monthSpend = 0;
-      const categories = {}, merchants = {}, modes = {};
+      const categories = Object.create(null), merchants = Object.create(null), modes = Object.create(null);
       const timeOfDay = { Morning: { count: 0, amount: 0 }, Afternoon: { count: 0, amount: 0 }, Evening: { count: 0, amount: 0 }, Night: { count: 0, amount: 0 } };
 
       db.txs.forEach(t => {
@@ -2078,11 +2059,12 @@
         const abs = Math.abs(amt);
         outflow += abs;
         if (dayKey(d) === todayK) todaySpend += abs;
-        if (ts >= monthStart) monthSpend += abs;
-        if (ts >= weekAgo) weekSpend += abs;
-        else if (ts >= twoWeeksAgo) prevWeekSpend += abs;
+        if (ts >= monthStart && ts <= now.getTime()) monthSpend += abs;
+        if (ts >= weekAgo && ts <= now.getTime()) weekSpend += abs;
+        else if (ts >= twoWeeksAgo && ts < weekAgo) prevWeekSpend += abs;
 
         if (!categories[cat]) categories[cat] = { category: cat, amount: 0, count: 0, budget: (db.budgets && db.budgets[cat]) || 0 };
+        categories[cat].monthAmount = (categories[cat].monthAmount || 0) + (ts >= monthStart && ts <= now.getTime() ? abs : 0);
         categories[cat].amount += abs;
         categories[cat].count += 1;
 
@@ -2109,7 +2091,7 @@
         ...c,
         avgTicket: Math.round(c.amount / Math.max(1, c.count)),
         sharePercent: outflow > 0 ? Math.round((c.amount / outflow) * 100) : 0,
-        budgetUsedPercent: c.budget > 0 ? Math.round((c.amount / c.budget) * 100) : 0
+        budgetUsedPercent: c.budget > 0 ? Math.round((c.monthAmount / c.budget) * 100) : 0
       })).sort((a, b) => b.amount - a.amount);
 
       const merchList = Object.values(merchants).map(m => ({ ...m, avgTicket: Math.round(m.total / Math.max(1, m.count)) })).sort((a, b) => b.total - a.total);
@@ -2152,7 +2134,7 @@
       } else if (kind === 'budgets') {
         title = 'Monthly Category Budgets';
         html = `<div class="tx-card">${CATEGORIES.filter(c => c !== 'Salary' && c !== 'Transfer').map(c => {
-          const spent = (deep.catList.find(x => x.category === c) || { amount: 0 }).amount;
+          const spent = (deep.catList.find(x => x.category === c) || { monthAmount: 0 }).monthAmount;
           const lim = (db.budgets && db.budgets[c]) || 0;
           const pct = lim > 0 ? Math.round((spent / lim) * 100) : 0;
           return `<div class="setting-row"><div><h4>${ICONS[c]} ${c}</h4><p>${money(spent)} spent ${lim > 0 ? `/ ${money(lim)} (${pct}%)` : '(no limit)'}</p></div><button class="mini-btn tap" onclick="editBudgetPrompt('${c}', ${lim})">Set</button></div>`;
@@ -2493,8 +2475,8 @@ ${userText}`;
     function initAiWelcome() {
       const deep = computeDeep();
       const top = deep.catList[0];
-      const engine = geminiCfg.apiKey ? `Gemini (${geminiCfg.model})` : 'On-Device AI';
-      const msg = `Hi ${db.profile.name.split(' ')[0]} — ${engine} active. You have ${money(deep.left)} left (${deep.savingsRate}% retained).${top ? ` Top spend is ${top.category} at ${money(top.amount)}.` : ''} Speak or type any command or question below.`;
+      const engine = geminiCfg.apiKey ? `Gemini (${geminiCfg.model})` : deviceModel ? 'Apple Intelligence' : 'Local ledger';
+      const msg = `Hi ${db.profile.name.split(' ')[0]} — ${engine} active. You have ${signedMoney(deep.left)} left (${deep.savingsRate}% retained).${top ? ` Top spend is ${top.category} at ${money(top.amount)}.` : ''} Speak or type any command or question below.`;
       $('aiStream').innerHTML = `<div class="msg ai">${msg}</div>`;
     }
 
@@ -2517,7 +2499,13 @@ ${userText}`;
       let usedGemini = false;
       let typingEl = null;
 
-      if (geminiCfg.apiKey) {
+      const isWrite = /^(add|log|record|set|save|remember|delete|undo|auto-sort|paid|received|spent|earned)\b/i.test(text.trim());
+      if (deviceModel && !geminiCfg.apiKey && !isWrite) {
+        const wait=document.createElement('div');wait.className='msg ai';wait.textContent='Reading your ledger on this Mac…';stream.append(wait);
+        try { res={mutated:false,reply:await readLedger(text)}; }
+        catch { res={mutated:false,reply:'The on-device model is busy or unavailable. Try again shortly.'}; }
+        finally {wait.remove();}
+      } else if (geminiCfg.apiKey) {
         typingEl = document.createElement('div');
         typingEl.className = 'msg ai';
         typingEl.style.opacity = '0.7';
@@ -2527,10 +2515,12 @@ ${userText}`;
 
         try {
           const g = await callGeminiJson(buildGeminiPrompt(text));
-          const mutated = executeGeminiActions(g.actions);
+          const actions=Array.isArray(g.actions)?g.actions:[];
+          const accepted=actions.length && await iosConfirm('Apply ledger changes?',actions.map(a=>[a.type,a.merchant||a.category||a.note,a.amount||a.limit].filter(Boolean).join(' · ')).join(' / '),'Apply',false);
+          const mutated = accepted ? executeGeminiActions(actions) : false;
           res = {
             mutated,
-            reply: g.reply || 'Done.',
+            reply: actions.length && !accepted ? 'Your ledger was left unchanged.' : g.reply || 'Done.',
             card: g.card && g.card.title && Array.isArray(g.card.rows) ? g.card : null
           };
           usedGemini = true;
@@ -2638,7 +2628,7 @@ ${userText}`;
       // 5. Add Transaction (English + Hinglish)
       const isAdd = /\b(add|spent|spend|paid|pay|bought|log|record|received|earned|got|kharch|diya|diye|mila|aaya)\b/i.test(lower);
       const amtM = text.match(/(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)/i);
-      if (isAdd && amtM && !/\b(above|over|under|more than|less than)\b/i.test(lower)) {
+      if (isAdd && amtM && !/[?]|\b(how|what|when|kitna|kitne|compare)\b/i.test(text) && !/\b(above|over|under|more than|less than)\b/i.test(lower)) {
         const amt = Number(amtM[1]);
         if (amt > 0) {
           const isInc = /\b(salary|received|earned|got|income|credit|refund|bonus|mila|aaya)\b/i.test(lower);
@@ -2694,18 +2684,18 @@ ${userText}`;
       }
 
       if (/\b(today|aaj)\b/i.test(lower)) {
-        return { mutated: false, reply: `Spent today: ${money(deep.todaySpend)}. Left: ${money(deep.left)}.`, card: { title: 'Today', rows: [{ label: 'Today', value: money(deep.todaySpend) }, { label: 'Balance Left', value: money(deep.left) }] } };
+        return { mutated: false, reply: `Spent today: ${money(deep.todaySpend)}. Left: ${signedMoney(deep.left)}.`, card: { title: 'Today', rows: [{ label: 'Today', value: money(deep.todaySpend) }, { label: 'Balance Left', value: signedMoney(deep.left) }] } };
       }
 
       const top = deep.catList[0];
       const topM = deep.merchList[0];
       return {
         mutated: false,
-        reply: `Balance is ${money(deep.left)} (${deep.savingsRate}% retained).${top ? ` Top category: ${top.category} (${money(top.amount)}).` : ''}`,
+        reply: `Balance is ${signedMoney(deep.left)} (${deep.savingsRate}% retained).${top ? ` Top category: ${top.category} (${money(top.amount)}).` : ''}`,
         card: {
           title: 'Executive Snapshot',
           rows: [
-            { label: 'Available Balance', value: money(deep.left) },
+            { label: 'Available Balance', value: signedMoney(deep.left) },
             { label: 'Total Outflow', value: money(deep.outflow) },
             { label: '7-Day Spend', value: money(deep.weekSpend) },
             ...(top ? [{ label: 'Top Category', value: `${top.category} · ${money(top.amount)}` }] : []),
@@ -3494,7 +3484,19 @@ ${sample}`;
     }
 
     function renderHomeFeed() {
-      const list = db.txs.filter(t => homeCat === 'All' || t.category === homeCat);
+      const term=$('ledgerFind').value.trim().toLowerCase(), side=$('ledgerSide').value, period=$('ledgerPeriod').value;
+      const now=new Date(), start=new Date(now.getFullYear(),now.getMonth(),1), prior=new Date(now.getFullYear(),now.getMonth()-1,1);
+      const week=new Date(now.getFullYear(),now.getMonth(),now.getDate()-6);
+      const list=db.txs.filter(t=>{
+        const date=new Date(t.date);
+        return (period==='all'||(period==='month' && date>=start && date<=now)||(period==='last' && date>=prior && date<start)||(period==='week' && date>=week && date<=now))
+          && (side==='all'||(side==='in'?t.amount>0:t.amount<0))
+          && [t.merchant,t.category,t.mode,t.location,dayKey(t.date),t.amount].some(x=>String(x||'').toLowerCase().includes(term));
+      }).sort((a,b)=>new Date(b.date)-new Date(a.date));
+      const incoming=list.reduce((v,t)=>v+Math.max(0,Math.round(t.amount*100)),0)/100;
+      const outgoing=list.reduce((v,t)=>v+Math.max(0,-Math.round(t.amount*100)),0)/100;
+      $('matchCount').textContent=list.length+' of '+db.txs.length;
+      $('ledgerTotals').textContent='Income '+money(incoming)+'   ·   Expenses '+money(outgoing)+'   ·   Net '+signedMoney(incoming-outgoing);
       $('homeFeed').innerHTML = buildTxCards(list);
     }
 
@@ -3702,30 +3704,19 @@ ${sample}`;
       if ($('profileAvatarLg')) $('profileAvatarLg').textContent = initials(db.profile.name || 'VK');
       if ($('profileNameLg')) $('profileNameLg').textContent = db.profile.name || 'Viraj Kumar';
 
-      $('cardBankName').textContent = `${(db.profile.bank || 'HDFC BANK').toUpperCase()} · UPI HUB`;
-      $('balanceDisplay').textContent = balanceMasked ? '₹•••••' : money(deep.left);
-      if ($('balMaskBtn')) $('balMaskBtn').textContent = balanceMasked ? '👁 Show' : '👁 Hide';
-      $('retainedPill').textContent = `${deep.savingsRate}% saved`;
-      $('inflowDisplay').textContent = `+${money(deep.inflow)}`;
-      $('outflowDisplay').textContent = `−${money(deep.outflow)}`;
-      $('safePaceDisplay').textContent = `${money(Math.max(0, deep.left / 30))}`;
-
-      const totalBudget = Object.values(db.budgets || {}).reduce((s, v) => s + (Number(v) || 0), 0);
-      const budgetPct = totalBudget > 0 ? Math.min(100, Math.round((deep.monthSpend / totalBudget) * 100)) : deep.savingsRate;
-      if ($('heroPaceLabel')) $('heroPaceLabel').textContent = totalBudget > 0 ? `Month Spend (${money(deep.monthSpend)} / ${money(totalBudget)})` : 'Monthly Spend Progress';
-      if ($('heroPaceVal')) $('heroPaceVal').textContent = `${budgetPct}%`;
-      if ($('heroPaceFill')) $('heroPaceFill').style.width = `${budgetPct}%`;
-
-      $('bentoToday').textContent = money(deep.todaySpend);
-      $('bentoWeek').textContent = money(deep.weekSpend);
-      $('bentoWeekSub').textContent = `${deep.weekDeltaPct >= 0 ? '+' : ''}${deep.weekDeltaPct}% vs prev week`;
-      const top = deep.catList[0];
-      $('bentoTopCat').textContent = top ? `${ICONS[top.category] || ''} ${top.category}` : '—';
-      $('bentoTopCatSub').textContent = top ? `${money(top.amount)} · ${top.sharePercent}%` : 'No spend yet';
-      const over = deep.catList.filter(c => c.budget > 0 && c.amount > c.budget);
-      $('bentoBudget').textContent = over.length ? `${over.length} Over` : 'On Track';
-      $('bentoBudgetSub').textContent = over.length ? `${over[0].category} exceeded limit` : 'All categories healthy';
-
+      $('balanceDisplay').textContent = balanceMasked ? '••••••' : signedMoney(deep.left);
+      $('balMaskBtn').textContent = balanceMasked ? 'Show' : 'Hide';
+      $('inflowDisplay').textContent = '+' + money(deep.inflow);
+      $('outflowDisplay').textContent = '−' + money(deep.outflow);
+      const totalBudget = Object.values(db.budgets || {}).reduce((sum,v)=>sum+Number(v || 0),0);
+      const budgetPct = totalBudget ? Math.round(deep.monthSpend/totalBudget*100) : 0;
+      $('heroPaceVal').textContent = totalBudget ? budgetPct+'%' : 'No limit set';
+      $('heroPaceFill').style.width=Math.min(100,budgetPct)+'%';
+      $('heroPaceLabel').textContent=money(deep.monthSpend)+' spent this month'+(totalBudget?' of '+money(totalBudget):'');
+      const over = deep.catList.filter(c=>c.budget>0 && c.monthAmount>c.budget);
+      $('briefSummary').textContent = deep.catList.length ? deep.catList[0].category+' accounts for '+deep.catList[0].sharePercent+'% of recorded spending.' : 'Add a transaction to see your spending summary.';
+      if(db.txs.some(t=>t.demo)) $('greetingSub').textContent += ' · Includes sample data';
+      closingChart();
       $('pulseTotal').textContent = money(deep.monthSpend);
       $('vaultAccountSub').textContent = `${db.profile.bank} · ${db.profile.currency}`;
       $('macUrlDisplay').textContent = syncCfg.macUrl || DEFAULT_MAC_URL;
@@ -3775,6 +3766,12 @@ ${sample}`;
       if ($('radarSpotMode')) $('radarSpotMode').textContent = deep.modeList[0] ? deep.modeList[0].mode : '—';
       if ($('radarSpotCount')) $('radarSpotCount').textContent = `${db.txs.length} entries`;
 
+      if(deviceModel && !gActive){
+        $('aiModelBadge').textContent='On this Mac';
+        $('aiBriefLine').textContent='Apple Intelligence reads your ledger summary locally.';
+        $('profStatGemini').textContent='Apple Intelligence';
+        $('homeGeminiPill').textContent='✦ AI settings';
+      }
       renderHomeCatVaults(deep);
       renderWeekStrip();
       renderCalendarGrid();
@@ -3867,8 +3864,9 @@ ${sample}`;
     }
 
     renderAll();
+    detectModel();
     setTimeout(async () => {
-      if (await checkMacBookUpdate(true)) await syncWithMacServer(true);
+      if (syncCfg.autoSync && await checkMacBookUpdate(true)) await syncWithMacServer(true);
     }, 450);
     setInterval(() => { if (syncCfg.autoSync && !document.hidden) checkMacBookUpdate(true); }, 2000);
     setInterval(() => { if (syncCfg.autoSync && !document.hidden && serverSyncLive) syncWithMacServer(true); }, 15000);

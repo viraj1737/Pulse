@@ -1,7 +1,7 @@
 {
   "name": "pulse-expense",
   "version": "1.0.0",
-  "description": "PULSE — a self-contained desktop expense manager with adaptive AI categorisation",
+  "description": "PULSE \u2014 a self-contained desktop expense manager with adaptive AI categorisation",
   "main": "electron/main.js",
   "scripts": {
     "start": "node server.js",
@@ -14,7 +14,9 @@
     "cap:init": "npx cap init pulse com.pulse.expense && npx cap add android && npx cap add ios",
     "cap:sync": "cp public/app.html www/index.html && npx cap sync",
     "cap:open-android": "npx cap open android",
-    "cap:open-ios": "npx cap open ios"
+    "cap:open-ios": "npx cap open ios",
+    "build:assistant": "swiftc -parse-as-library -O native/PulseAssistant.swift -o native/pulse-assistant",
+    "predist:mac": "npm run build:assistant"
   },
   "build": {
     "appId": "com.pulse.expense",
@@ -32,7 +34,13 @@
         "dmg"
       ],
       "icon": "build/icon.icns",
-      "category": "public.app-category.finance"
+      "category": "public.app-category.finance",
+      "extraResources": [
+        {
+          "from": "native/pulse-assistant",
+          "to": "pulse-assistant"
+        }
+      ]
     },
     "win": {
       "target": [

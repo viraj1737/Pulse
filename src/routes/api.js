@@ -39,6 +39,10 @@ router.get('/network-info', (req, res) => {
   res.json({ success: true, addresses, port: Number(process.env.PORT) || 4000 });
 });
 
+const localAssistant = require('../controllers/localAssistant');
+router.get('/assistant/local', localAssistant.status);
+router.post('/assistant/local', localAssistant.answer);
+
 // Health & Financial Metrics / Profile
 router.get('/health', (req, res) => res.json({ success: true, status: 'ok', uptime: process.uptime() }));
 router.get('/metrics', accountController.getMetrics);

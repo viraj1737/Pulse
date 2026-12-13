@@ -11,10 +11,12 @@ let server = null;
 let mainWindow = null;
 
 async function startServer() {
+  process.env.PULSE_DATA_DIR = path.join(electronApp.getPath('userData'), 'ledger');
   const { app: expressApp, createServer } = require('../server');
   await createServer();
-  return new Promise(resolve => {
-    server = expressApp.listen(0, '127.0.0.1', () => resolve(server.address().port));
+  return new Promise((resolve, reject) => {
+    server = expressApp.listen(47832, '127.0.0.1', () => resolve(server.address().port));
+    server.once('error', reject);
   });
 }
 
@@ -47,7 +49,8 @@ function createWindow(port) {
   mainWindow.on('closed', () => { mainWindow = null; });
 }
 
-electronApp.whenReady().then(async () => {
+if (!electronApp.requestSingleInstanceLock()) electronApp.quit();
+else electronApp.whenReady().then(async () => {
   try {
     const port = await startServer();
     createWindow(port);

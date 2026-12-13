@@ -16,7 +16,7 @@ try {
   // mysql2 is optional — local relational store is the resilient fallback.
 }
 
-const DATA_DIR = path.join(__dirname, '..', '..', 'data');
+const DATA_DIR = process.env.PULSE_DATA_DIR || path.join(__dirname, '..', '..', 'data');
 const DATA_FILE = path.join(DATA_DIR, 'pulse-ledger.json');
 
 const dbConfig = {
