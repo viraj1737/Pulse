@@ -39,26 +39,29 @@
       --hairline: rgba(255, 255, 255, 0.07);
       --specular: rgba(255, 255, 255, 0.13);
 
-      --gold: #d9be86;
-      --gold-deep: #a88b57;
-      --gold-soft: rgba(217, 190, 134, 0.12);
-      --indigo: #8e94ff;
-      --indigo-soft: rgba(142, 148, 255, 0.13);
-      --emerald: #32d47a;
-      --emerald-soft: rgba(50, 212, 122, 0.12);
-      --sapphire: #64d2ff;
-      --sapphire-soft: rgba(100, 210, 255, 0.12);
-      --coral: #ff5a52;
-      --coral-soft: rgba(255, 90, 82, 0.12);
-      --violet: #c186f5;
-      --ios-blue: #0a84ff;
-      --mint: #32d47a;
-      --sky: #64d2ff;
+      --gold: #e6c47a;
+      --gold-deep: #b88f46;
+      --gold-soft: rgba(230, 196, 122, 0.13);
+      --indigo: #7b84ff;
+      --indigo-soft: rgba(123, 132, 255, 0.14);
+      --emerald: #2dd4a0;
+      --emerald-soft: rgba(45, 212, 160, 0.13);
+      --sapphire: #5ac8fa;
+      --sapphire-soft: rgba(90, 200, 250, 0.13);
+      --coral: #ff5c6c;
+      --coral-soft: rgba(255, 92, 108, 0.13);
+      --violet: #c084fc;
+      --ios-blue: #3b82f6;
+      --mint: #2dd4a0;
+      --sky: #5ac8fa;
 
-      --cta-grad: linear-gradient(180deg, #e7cd97 0%, #c9a463 100%);
-      --cta-ink: #14110b;
-      --cta-glow: rgba(217, 190, 134, 0.16);
-      --hub-bg: linear-gradient(158deg, #16161a 0%, #0e0e11 52%, #0a0a0c 100%);
+      --cta-grad: linear-gradient(135deg, #f0d494 0%, #c89d50 100%);
+      --cta-ink: #120f08;
+      --cta-glow: rgba(230, 196, 122, 0.24);
+      --hub-bg:
+        radial-gradient(ellipse 85% 65% at 92% 4%, rgba(230, 196, 122, 0.16), transparent 55%),
+        radial-gradient(ellipse 70% 55% at 6% 96%, rgba(123, 132, 255, 0.11), transparent 55%),
+        linear-gradient(160deg, #161820 0%, #0d0e13 55%, #08090c 100%);
 
       --r-xl: 30px;
       --r-lg: 22px;
@@ -783,43 +786,101 @@
     html[data-theme="light"] .toast { color: #ffffff; }
     .toast.show { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
 
-    /* ---------- Small screens ---------- */
+    /* ---------- Unified Luxury Wealth Reserve & Ledger UI ---------- */
+    .lux-hero {
+      position: relative; overflow: hidden;
+      background: var(--hub-bg);
+      border: 1px solid var(--specular);
+      border-radius: var(--r-xl);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    html[data-theme="light"] .lux-hero {
+      box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.1), inset 0 1px 0 #ffffff;
+    }
+    .lux-spark { width: 100%; height: 64px; margin-top: 14px; }
+    .lux-spark svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .lux-spark path.trace { stroke-dasharray: 1; stroke-dashoffset: 0; animation: trace 0.9s var(--ios-ease) both; }
+    @keyframes trace { from { stroke-dashoffset: 1; } }
+    .lux-triple {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline);
+    }
+    .lux-triple small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+    .lux-triple b { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .lux-quick-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .lux-qbtn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+      padding: 13px 4px; border-radius: 18px;
+      background: var(--surface-1); border: 1px solid var(--line);
+    }
+    .lux-qico {
+      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 16px; font-weight: 600;
+    }
+    .lux-qbtn span { font-size: 10.5px; font-weight: 650; color: var(--ink-2); white-space: nowrap; }
+
+    .lux-brief {
+      display: flex; align-items: center; gap: 12px; padding: 13px 15px;
+      border-radius: 18px; background: var(--surface-1); border: 1px solid var(--line);
+      margin-bottom: 14px; cursor: pointer;
+    }
+    .lux-brief-star {
+      width: 34px; height: 34px; flex: 0 0 auto; border-radius: 11px; display: grid; place-items: center;
+      background: var(--gold-soft); color: var(--gold); font-size: 16px;
+    }
+    .lux-brief p { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+    .lux-brief strong { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+
+    .lux-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .lux-kpi {
+      text-align: left; padding: 15px; border-radius: var(--r-lg);
+      background: var(--surface-1); border: 1px solid var(--line);
+    }
+    .lux-kpi-val { font-size: 22px; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 10px; }
+    .lux-kpi-sub { font-size: 11px; color: var(--ink-2); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .lux-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .lux-filters input, .lux-filters select {
+      min-height: 40px; padding: 8px 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      font-size: 12.5px; outline: 0; color: var(--ink);
+    }
+    .lux-filters input { flex: 1 1 100%; }
+    .lux-filters select { flex: 1; }
+    .lux-filters input:focus, .lux-filters select:focus { border-color: var(--gold); }
+    .lux-totals {
+      font-size: 11px; font-weight: 600; color: var(--ink-2);
+      padding: 6px 2px 10px; font-variant-numeric: tabular-nums;
+    }
+    .pw-field { display: grid; gap: 6px; margin-bottom: 12px; font-size: 11.5px; font-weight: 650; color: var(--ink-2); }
+    .pw-field input, .pw-field select {
+      width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--line); font-size: 15px; outline: 0;
+    }
+    .pw-answer {
+      margin-top: 16px; padding: 18px; border-radius: 18px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      display: grid; gap: 6px;
+    }
+    .pw-answer small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+    .pw-answer strong { font-size: 30px; font-weight: 750; letter-spacing: -0.03em; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .pw-answer span { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+    .pw-caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .pw-caption h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .pw-caption button { padding: 6px 11px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); font-size: 11.5px; font-weight: 650; color: var(--ink-2); }
+
     @media (max-width: 380px) {
       .shell { padding-left: 15px; padding-right: 15px; }
-      .greeting-title { font-size: 29px; }
-      .pop-bal-num { font-size: 34px; }
-      .pop-hub { padding: 18px; }
-      .pop-reward-pill { font-size: 9.5px; padding: 6px 8px; }
+      .greeting-title { font-size: 28px; }
+      .pop-bal-num { font-size: 32px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
-  .app-viewport{max-width:1280px;background:var(--obsidian);box-shadow:none}
-html,body{background:var(--obsidian)}
-.nav-inner,.shell{max-width:1200px;margin:auto}.nav-bar{background:var(--obsidian);border-bottom:1px solid var(--line)}
-.brand-title{font-size:18px;letter-spacing:.16em}.brand-title:before{content:'∿';color:#81c4a6;margin-right:8px;font-size:26px;vertical-align:middle}
-.pw-heading,.pw-caption,.pw-balance-label,.pw-tools,.pw-filters,.pw-ledger-totals{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.pw-heading{margin:28px 0 20px}.pw-heading small,.pw-answer small{letter-spacing:.11em;text-transform:uppercase;font-size:11px;font-weight:650;color:var(--ink-2)}
-.pw-heading h1{font:500 clamp(35px,4.2vw,58px)/1.12 Georgia,serif;letter-spacing:-.055em;margin:6px 0}
-.pw-heading p,.pw-panel p,.pw-caption>span,.pw-ledger-totals,.pw-answer span{font-size:13px;color:var(--ink-2);line-height:1.5}
-.pw-primary,.pw-tools button,.pw-caption button,.pw-ai button,.pw-balance-label button{border-radius:10px;padding:9px 14px;font-weight:650;font-size:13px;min-height:38px}
-.pw-primary{background:#bcebc5;color:#12382e}.pw-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
-.pw-balance,.pw-panel{border-radius:22px;border:1px solid var(--line);padding:22px;background:var(--surface-1)}
-.pw-balance{background:radial-gradient(ellipse at 82% 24%,#296652 0%,transparent 66%),linear-gradient(135deg,#163e33,#122d29);color:#ecf9e9;border-color:#44705c}
-.pw-balance-label{color:#c7ddcd;font-size:14px}.pw-balance-label button{background:#ffffff12;color:#e6ffdf;padding:5px 12px}
-#balanceDisplay{display:block;font:500 clamp(36px,4.6vw,68px)/1.15 Georgia,serif;letter-spacing:-.05em;margin:3px 0 14px;font-variant-numeric:tabular-nums}
-.pw-graph svg{width:100%;height:70px;display:block;overflow:visible}.pw-graph path.trace{stroke-dasharray:1;stroke-dashoffset:0;animation:trace .8s ease-out}@keyframes trace{from{stroke-dashoffset:1}}
-.pw-balance .pw-caption span,.pw-pair small{color:#c2dcca;font-size:11px}.pw-pair{display:flex;gap:36px;margin-top:15px;padding-top:12px;border-top:1px solid #ffffff24}.pw-pair b,.pw-pair small{display:block}.pw-pair b{font-size:19px;margin-top:4px}
-.pw-panel h2{font:600 18px/1.2 var(--font);letter-spacing:-.035em}.pw-side{display:grid;gap:14px}.pw-side .pw-panel{display:flex;flex-direction:column;justify-content:center}.pw-caption button,.pw-ai button{color:var(--gold);background:var(--gold-soft)}
-#heroPaceVal{font:500 32px Georgia,serif}.pw-panel .progress-track{height:6px;margin:10px 0}.pw-side .pw-ai{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px}.pw-star{font-size:30px;color:var(--gold)}.pw-ai button{margin-top:8px}.pw-ai p{margin-top:5px}
-.pw-tools{justify-content:flex-start;flex-wrap:wrap;margin:16px 0}.pw-tools button,.pw-field input,.pw-field select,.pw-filters input,.pw-filters select{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:10px}
-.pw-filters{margin:16px 0;flex-wrap:wrap}.pw-filters input{flex:1;min-width:180px}.pw-field input,.pw-field select,.pw-filters input,.pw-filters select{padding:10px 12px;font-size:14px}.pw-ledger-totals{justify-content:flex-start;flex-wrap:wrap;gap:16px}.pw-field{display:grid;gap:5px;margin:14px 0;color:var(--ink-2);font-size:13px}.pw-answer{padding:20px;border-radius:16px;background:var(--surface-2);display:grid;gap:8px;margin-top:20px}.pw-answer strong{font:500 34px Georgia,serif}.sheet button:focus-visible{outline:2px solid var(--gold)}
-.fab-add{display:none!important}.view:not(#viewHome){max-width:860px;margin:auto}.dock-wrap{z-index:54}.dock-item.active{color:var(--ink)}
-@media(min-width:900px){.app-viewport{padding-left:148px;padding-bottom:24px}.shell{padding:0 30px 30px}.nav-bar{padding:16px 30px}.dock-wrap{left:max(10px,calc((100vw - 1280px)/2));top:90px;bottom:auto;right:auto;width:145px}.dock{background:transparent;box-shadow:none;border:0;backdrop-filter:none;display:flex;flex-direction:column;width:100%}.dock-item{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;font-size:14px;border-radius:11px;min-height:46px}.dock-item.active{background:var(--gold-soft)}}
-@media(max-width:680px){.pw-grid{grid-template-columns:1fr}.pw-heading{align-items:flex-start}.pw-primary{font-size:12px}.pw-balance,.pw-panel{padding:16px}.pw-filters{gap:6px}.pw-filters input{flex-basis:100%}.pw-filters select{flex:1}.pw-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pw-tools button{padding:8px}.shell{padding:4px 13px 25px}}
-@media(hover:hover){.pw-tools button:hover,.pw-primary:hover,.dock-item:hover{transform:translateY(-2px);filter:brightness(1.08)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+  </style>
 </head>
 <body>
   <div class="ambient-aura"></div>
@@ -848,27 +909,124 @@ html,body{background:var(--obsidian)}
 
     <main class="shell">
 
-      <!-- ==================== TAB 1: HOME (POP UPI + NAVI SUPER-APP) ==================== -->
+      <!-- ==================== TAB 1: HOME (OBSIDIAN WEALTH RESERVE) ==================== -->
       <section id="viewHome" class="view active">
-  <header class="pw-heading"><div><small id="todayEyebrow"></small><h1>Financial overview</h1><p id="greetingSub"></p></div><button class="pw-primary tap" onclick="openSheet('addModal')">＋ Add transaction</button></header>
-  <div class="pw-grid">
-    <section class="pw-balance"><div class="pw-balance-label">Available balance <button id="balMaskBtn" onclick="toggleBalanceMask()">Hide</button></div><strong id="balanceDisplay"></strong>
-      <div class="pw-graph" id="balanceChart"></div><div class="pw-caption"><span>Closing balance</span><span>Last six months</span></div>
-      <div class="pw-pair"><div><small>Total income</small><b id="inflowDisplay"></b></div><div><small>Total expenses</small><b id="outflowDisplay"></b></div></div>
-    </section>
-    <div class="pw-side">
-      <section class="pw-panel"><div class="pw-caption"><h2>Monthly budget</h2><button onclick="openDrilldown('budgets')">Edit ↗</button></div><strong id="heroPaceVal"></strong><div class="progress-track"><div id="heroPaceFill" class="progress-fill"></div></div><p id="heroPaceLabel"></p></section>
-      <section class="pw-panel pw-ai"><span class="pw-star">✦</span><div><h2>Ledger briefing</h2><p id="briefSummary"></p><button onclick="switchTab('ai');runAiPrompt('Explain my cash flow')">Ask PULSE ↗</button></div></section>
-    </div>
-  </div>
-  <div class="pw-tools"><button onclick="openSheet('mathModal')">± &nbsp; Calculators</button><button onclick="openSheet('importModal')">⇩ &nbsp; Import statement</button><button onclick="exportCsv()">↗ &nbsp; Export ledger</button><button onclick="switchTab('radar')">▥ &nbsp; All insights</button></div>
-  <section class="pw-panel"><div class="pw-caption"><h2>Transaction ledger</h2><span id="matchCount"></span></div>
-    <div class="pw-filters"><input id="ledgerFind" type="search" placeholder="Search merchant, category, mode…" aria-label="Search ledger" oninput="renderHomeFeed()">
-    <select id="ledgerPeriod" aria-label="Date range" onchange="renderHomeFeed()"><option value="all">All dates</option><option value="month">This month</option><option value="last">Last month</option><option value="week">Last 7 days</option></select>
-    <select id="ledgerSide" aria-label="Transaction type" onchange="renderHomeFeed()"><option value="all">All entries</option><option value="out">Expenses</option><option value="in">Income</option></select></div>
-    <div id="ledgerTotals" class="pw-ledger-totals"></div><div id="homeFeed"></div>
-  </section>
-</section>
+        <div class="greeting-bar">
+          <div>
+            <div class="greeting-eyebrow" id="todayEyebrow">TODAY</div>
+            <div class="greeting-title" id="greetingText">Good evening,
+Viraj</div>
+            <div class="greeting-sub" id="greetingSub">0 entries tracked</div>
+          </div>
+          <span class="retained-pill tap" id="retainedPill" onclick="openDrilldown('budgets')">✦ 0% saved</span>
+        </div>
+
+        <section class="lux-hero">
+          <div class="pop-hub-top">
+            <div class="pop-upi-id">
+              <span class="metal-chip" style="width:20px;height:14px;"></span>
+              <span id="cardBankName">HDFC BANK · RESERVE</span>
+            </div>
+            <button type="button" class="pop-eye-btn tap" id="balMaskBtn" onclick="toggleBalanceMask()">Hide</button>
+          </div>
+          <div class="pop-bal-row">
+            <div style="min-width:0; cursor:pointer;" onclick="openSheet('accountModal')">
+              <div style="font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-3);">Available Liquidity</div>
+              <div class="pop-bal-num" id="balanceDisplay">₹0</div>
+            </div>
+            <button type="button" class="pop-add-pill tap" onclick="openSheet('addModal')">＋ Log</button>
+          </div>
+          <div class="lux-spark" id="balanceChart"></div>
+          <div class="lux-triple">
+            <div><small>Inflow</small><b id="inflowDisplay" style="color:var(--emerald);">+₹0</b></div>
+            <div><small>Outflow</small><b id="outflowDisplay" style="color:var(--coral);">−₹0</b></div>
+            <div><small>Safe / Day</small><b id="safePaceDisplay" style="color:var(--gold);">₹0</b></div>
+          </div>
+        </section>
+
+        <div class="lux-quick-4">
+          <button type="button" class="lux-qbtn tap" onclick="openSheet('addModal')">
+            <div class="lux-qico" style="background:var(--coral-soft);color:var(--coral);">＋</div>
+            <span>Log Spend</span>
+          </button>
+          <button type="button" class="lux-qbtn tap" onclick="openSheet('importModal')">
+            <div class="lux-qico" style="background:var(--indigo-soft);color:var(--indigo);">⇩</div>
+            <span>Statement</span>
+          </button>
+          <button type="button" class="lux-qbtn tap" onclick="openSheet('mathModal')">
+            <div class="lux-qico" style="background:var(--sapphire-soft);color:var(--sapphire);">±</div>
+            <span>Calculators</span>
+          </button>
+          <button type="button" class="lux-qbtn tap" onclick="switchTab('ai')">
+            <div class="lux-qico" style="background:var(--gold-soft);color:var(--gold);">✦</div>
+            <span>Gemini Pro</span>
+          </button>
+        </div>
+
+        <div class="lux-brief tap" onclick="switchTab('ai'); runAiPrompt('Analyze my spending, where I spend most, which days and time windows, and what I should optimize.')">
+          <div class="lux-brief-star">✦</div>
+          <div style="min-width:0; flex:1;">
+            <strong>Gemini Pro Briefing</strong>
+            <p id="briefSummary">Add a transaction or import a statement to see deep AI insights.</p>
+          </div>
+          <span style="font-size:13px; color:var(--gold);">›</span>
+        </div>
+
+        <div class="lux-kpi-grid">
+          <button type="button" class="lux-kpi tap" onclick="openDrilldown('today')">
+            <div class="bento-head"><span>Today</span><span>🔥</span></div>
+            <div class="lux-kpi-val" id="bentoToday">₹0</div>
+            <div class="lux-kpi-sub" id="bentoTodaySub">Tap for today's entries</div>
+          </button>
+          <button type="button" class="lux-kpi tap" onclick="openDrilldown('week')">
+            <div class="bento-head"><span>7-Day Pace</span><span>⚡</span></div>
+            <div class="lux-kpi-val" id="bentoWeek">₹0</div>
+            <div class="lux-kpi-sub" id="bentoWeekSub">vs previous week</div>
+          </button>
+          <button type="button" class="lux-kpi tap" onclick="openDrilldown('budgets')">
+            <div class="bento-head"><span>Monthly Budget</span><span id="heroPaceVal" style="color:var(--gold);">0%</span></div>
+            <div class="progress-track" style="margin-top:12px;"><div id="heroPaceFill" class="progress-fill" style="width:0%;"></div></div>
+            <div class="lux-kpi-sub" id="heroPaceLabel" style="margin-top:8px;">No limits set</div>
+          </button>
+          <button type="button" class="lux-kpi tap" onclick="openDrilldown('topCat')">
+            <div class="bento-head"><span>Top Category</span><span>✦</span></div>
+            <div class="lux-kpi-val" id="bentoTopCat" style="font-size:19px;">—</div>
+            <div class="lux-kpi-sub" id="bentoTopCatSub">Tap for full dossier</div>
+          </button>
+        </div>
+
+        <section class="obsidian-card" style="padding:16px 14px;">
+          <div class="card-head" style="margin-bottom:10px; padding:0 2px;">
+            <span class="card-title">Category Vaults</span>
+            <button class="card-action tap" onclick="switchTab('radar')">All Insights ›</button>
+          </div>
+          <div class="cat-vault-list" id="homeCatVaults"></div>
+        </section>
+
+        <section class="obsidian-card">
+          <div class="card-head" style="margin-bottom:10px;">
+            <span class="card-title">Full Transaction Ledger</span>
+            <span class="card-action" id="matchCount">0 of 0</span>
+          </div>
+          <div class="lux-filters">
+            <input id="ledgerFind" type="search" placeholder="Search merchant, category, mode, date…" aria-label="Search ledger" oninput="renderHomeFeed()">
+            <select id="ledgerPeriod" aria-label="Date range" onchange="renderHomeFeed()">
+              <option value="all">All dates</option>
+              <option value="month">This month</option>
+              <option value="last">Last month</option>
+              <option value="week">Last 7 days</option>
+            </select>
+            <select id="ledgerSide" aria-label="Transaction type" onchange="renderHomeFeed()">
+              <option value="all">All entries</option>
+              <option value="out">Expenses</option>
+              <option value="in">Income</option>
+            </select>
+          </div>
+          <div id="ledgerTotals" class="lux-totals"></div>
+        </section>
+
+        <div id="homeFeed"></div>
+      </section>
 
 <!-- ==================== TAB 2: CALENDAR & PLANNER (SCREENS 2 & 3) ==================== -->
       <section id="viewPlanner" class="view">
@@ -1187,7 +1345,7 @@ html,body{background:var(--obsidian)}
         </div>
 
         <p style="text-align:center; font-size:11px; color:var(--ink-3); margin-top:8px;" id="buildFooter">
-          PULSE POP Edition v3.2 · Gemini 3.5 AI
+          PULSE Obsidian v4.0 · Gemini Pro
         </p>
       </section>
     </main>
@@ -1223,7 +1381,7 @@ html,body{background:var(--obsidian)}
   </nav>
 
 <div class="overlay" id="mathModal" onclick="closeOnBackdrop(event,'mathModal')"><section class="sheet" role="dialog" aria-labelledby="mathTitle"><div class="grabber"></div><div class="pw-caption"><h2 id="mathTitle">Calculators</h2><button onclick="closeSheet('mathModal')">Close</button></div>
-<label class="pw-field">Calculation<select id="calcMode" onchange="configureCalc()"><option value="arithmetic">Everyday arithmetic</option><option value="emi">Loan EMI</option><option value="growth">Compound growth</option><option value="gst">GST inclusive total</option><option value="split">Split a bill</option></select></label>
+<label class="pw-field">Calculation<select id="calcMode" onchange="configureCalc()"><option value="arithmetic">Everyday arithmetic</option><option value="sip">SIP Mutual Fund Wealth</option><option value="emi">Loan EMI</option><option value="growth">Compound growth</option><option value="gst">GST inclusive total</option><option value="split">Split a bill</option></select></label>
 <div id="calcFields" oninput="updateCalc()"></div><div class="pw-answer" aria-live="polite"><small id="calcLabel"></small><strong id="calcResult"></strong><span id="calcDetail"></span></div></section></div>
 
   <!-- ==================== SHEET: 1-CLICK DRILLDOWN ==================== -->
@@ -1959,6 +2117,7 @@ html,body{background:var(--obsidian)}
     /* Deep Analytics Computation (On-Device Mirror of AnalyticsService) */
     const calcSpecs = {
       arithmetic: [['Expression', '(1250 + 750) / 4']],
+      sip: [['Monthly SIP (₹)', 5000], ['Expected annual return (%)', 12], ['Years', 10]],
       emi: [['Loan amount', 100000], ['Annual interest (%)', 9], ['Term (months)', 24]],
       growth: [['Starting amount', 50000], ['Annual return (%)', 6], ['Years', 5]],
       gst: [['Price before tax', 1000], ['GST rate (%)', 18]],
@@ -2001,7 +2160,12 @@ html,body{background:var(--obsidian)}
           const [p,r,n]=raw.map(Number);
           if(raw.some(v=>v==='' || !Number.isFinite(Number(v)) || Number(v)<0)) throw Error('Enter a valid non-negative value in each field.');
           let v;
-          if(mode==='emi'){
+          if(mode==='sip'){
+            const months=Math.round(n*12), rM=r/1200;
+            v=rM?p*((Math.pow(1+rM,months)-1)/rM)*(1+rM):p*months;
+            const inv=p*months;
+            label='Estimated SIP corpus'; detail='Invested '+money(inv)+' · Est. gain '+money(Math.max(0,v-inv));
+          } else if(mode==='emi'){
             if(!Number.isInteger(n)||n<1) throw Error('Enter a whole number of months above zero.');
             const rate=r/1200; v=rate?p*rate/-Math.expm1(-n*Math.log1p(rate)):p/n;
             label='Monthly instalment'; detail='Total repayment '+money(v*n)+' · Interest '+money(v*n-p);
@@ -2021,9 +2185,9 @@ html,body{background:var(--obsidian)}
         values.push(db.txs.reduce((sum,t)=>new Date(t.date).getTime()<until?sum+Math.round(Number(t.amount)*100):sum,Math.round(opening*100))/100);
       }
       const low=Math.min(...values),span=Math.max(...values)-low;
-      const points=values.map((v,i)=>[i*100,span?59-50*(v-low)/span:34]);
+      const points=values.map((v,i)=>[i*100,span?52-42*(v-low)/span:28]);
       const line=points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
-      $('balanceChart').innerHTML='<svg viewBox="-3 0 506 70" preserveAspectRatio="none" role="img" aria-label="Monthly closing balances"><path d="'+line+' L500 70 H0 Z" fill="#bcebc519"/><path class="trace" d="'+line+'" pathLength="1" vector-effect="non-scaling-stroke" stroke="#bdeab8" stroke-width="2.5" fill="none"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#e5f4d9"><title>'+escapeHtml(balanceMasked?'Hidden':signedMoney(values[i]))+'</title></circle>').join('')+'</svg>';
+      $('balanceChart').innerHTML='<svg viewBox="-3 0 506 64" preserveAspectRatio="none" role="img" aria-label="Monthly closing balances"><defs><linearGradient id="balAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--gold)" stop-opacity="0.28"/><stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/></linearGradient></defs><path d="'+line+' L500 64 H0 Z" fill="url(#balAreaG)"/><path class="trace" d="'+line+'" pathLength="1" vector-effect="non-scaling-stroke" stroke="var(--gold)" stroke-width="2.2" fill="none"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="var(--gold)" stroke="var(--obsidian)" stroke-width="1.5"><title>'+escapeHtml(balanceMasked?'Hidden':signedMoney(values[i]))+'</title></circle>').join('')+'</svg>';
     }
     function signedMoney(v){return (v<0?'−':'')+money(v);}
     let deviceModel=false;
@@ -2884,68 +3048,90 @@ ${userText}`;
         const d = new Date(`${y}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}T12:00:00`);
         if (!Number.isNaN(d.getTime())) return d.toISOString();
       }
+      const dMonY = s.match(/^(\d{1,2})[\s\-\/]([A-Za-z]{3})[\s\-\/](\d{2,4})$/);
+      if (dMonY) {
+        const y = dMonY[3].length === 2 ? `20${dMonY[3]}` : dMonY[3];
+        const d = new Date(`${dMonY[1]} ${dMonY[2]} ${y} 12:00:00`);
+        if (!Number.isNaN(d.getTime())) return d.toISOString();
+      }
       const parsed = new Date(s);
       return !Number.isNaN(parsed.getTime()) ? parsed.toISOString() : new Date().toISOString();
     }
 
     function parseStatementSmart(rawText) {
       if (!rawText || !rawText.trim()) return [];
-      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const hasBalanceCol = lines.slice(0, 15).some(l => /\b(closing\s*bal|running\s*bal|balance)\b/i.test(l));
+      const rawLines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const hasBalanceCol = rawLines.slice(0, 20).some(l => /\b(closing\s*bal|running\s*bal|balance)\b/i.test(l));
+
+      // Merge wrapped PDF continuation lines that don't start with a date and lack numbers
+      const lines = [];
+      const startsWithDate = s => /^(?:\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{1,2}[\s\-][A-Za-z]{3}[\s\-]\d{2,4}|\d{4}-\d{2}-\d{2})\b/.test(s);
+      rawLines.forEach(l => {
+        if (lines.length && !startsWithDate(l) && !/[|,\t]/.test(l) && !/\b\d[\d,]*\.\d{2}\b/.test(l) && l.length < 70 && startsWithDate(lines[lines.length - 1])) {
+          lines[lines.length - 1] += ' ' + l;
+        } else {
+          lines.push(l);
+        }
+      });
+
       const items = [];
+      const parseNum = s => {
+        const rawStr = String(s || '').trim();
+        if (!rawStr || /\//.test(rawStr)) return NaN;
+        if (/^\d{8,}$/.test(rawStr.replace(/\D/g, '')) && !/[.,]/.test(rawStr)) return NaN;
+        const cleaned = rawStr.replace(/,/g, '').replace(/(?:rs\.?|inr|₹|\bcr\b|\bdr\b|\s)/gi, '').replace(/^\((.+)\)$/, '-$1');
+        if (!/^-?\d+(?:\.\d+)?$/.test(cleaned)) return NaN;
+        const n = parseFloat(cleaned);
+        return Number.isFinite(n) && Math.abs(n) <= 10000000 ? n : NaN;
+      };
 
       lines.forEach(line => {
-        if (/^(date|tx|transaction|timestamp|merchant|description|narration|s\.?no|particulars|value\s*dt)\b/i.test(line)) return;
-        if (/\b(opening\s*balance|closing\s*balance|statement\s*summary|page\s*\d+\s*of\s*\d+|generated\s*on)\b/i.test(line)) return;
+        if (/^(date|tx|transaction|timestamp|merchant|description|narration|s\.?no|particulars|value\s*dt|statement\s*of)\b/i.test(line)) return;
+        if (/\b(opening\s*balance|closing\s*balance|statement\s*summary|page\s*\d+\s*of\s*\d+|generated\s*on|total\s*debits|total\s*credits)\b/i.test(line)) return;
 
-        let parts = line.split('|').map(s => s.trim());
-        if (parts.length < 2) parts = line.split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
-        if (parts.length < 2) parts = line.split('\t').map(s => s.trim());
+        let parts = line.includes('|')
+          ? line.split('|').map(s => s.trim())
+          : (line.includes('\t')
+              ? line.split('\t').map(s => s.trim())
+              : (/,/.test(line) && line.split(/,(?![\d,]*\.\d{2}\b|\d{3}\b)/).length >= 2
+                  ? line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)(?!\d{2,3}(?:,|\.\d{2}|\b))/).map(s => s.trim().replace(/^["']|["']$/g, ''))
+                  : [line]));
 
         let date = new Date().toISOString();
         let merchant = '', category = '', amount = NaN, isCredit = false, mode = 'UPI';
 
-        const parseNum = s => {
-          const rawStr = String(s || '').trim();
-          if (!rawStr || /\//.test(rawStr)) return NaN;
-          if (/^\d{8,}$/.test(rawStr.replace(/\D/g, '')) && !/[.,]/.test(rawStr)) return NaN;
-          const cleaned = rawStr.replace(/,/g, '').replace(/[^0-9.-]/g, '');
-          const n = parseFloat(cleaned);
-          return Number.isFinite(n) && cleaned !== '' && Math.abs(n) <= 10000000 ? n : NaN;
-        };
-
         if (parts.length >= 4) {
           date = parseStatementDate(parts[0]);
-          const cl = cleanNarration(parts[1]);
+          const narrIdx = startsWithDate(parts[1]) && parts.length > 4 ? 2 : 1;
+          const cl = cleanNarration(parts[narrIdx]);
           merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
 
-          // Separate numeric columns after narration, ignoring trailing running balance when present
-          const nums = parts.slice(2).map(p => ({ raw: p, val: parseNum(p) }));
+          const tail = parts.slice(narrIdx + 1);
+          const nums = tail.map(p => ({ raw: p, val: parseNum(p) }));
           const validNums = nums.filter(x => Number.isFinite(x.val) && x.val !== 0);
 
-          if (hasBalanceCol && validNums.length >= 2) {
-            // Drop last numeric column (Closing Balance)
-            const txCols = nums.slice(0, nums.length - 1);
-            const txValid = txCols.filter(x => Number.isFinite(x.val) && x.val !== 0);
-            if (txCols.length >= 2 && Number.isFinite(txCols[txCols.length - 1].val) && txCols[txCols.length - 1].val > 0 && !Number.isFinite(txCols[txCols.length - 2].val)) {
-              amount = txCols[txCols.length - 1].val; isCredit = true;
-            } else if (txValid.length) {
-              amount = txValid[txValid.length - 1].val;
-              if (/\bcr\b/i.test(txValid[txValid.length - 1].raw)) isCredit = true;
+          if (hasBalanceCol && nums.length >= 3 && Number.isFinite(nums[nums.length - 1].val)) {
+            const wCol = nums[nums.length - 3];
+            const dCol = nums[nums.length - 2];
+            if (Number.isFinite(dCol.val) && dCol.val > 0 && (!Number.isFinite(wCol.val) || wCol.val === 0)) {
+              amount = Math.abs(dCol.val); isCredit = true;
+            } else if (Number.isFinite(wCol.val) && wCol.val > 0) {
+              amount = -Math.abs(wCol.val); isCredit = false;
+            } else if (validNums.length >= 2) {
+              amount = validNums[validNums.length - 2].val;
             }
-          } else if (parts.length === 4 && !hasBalanceCol) {
-            const w = parseNum(parts[2]), d = parseNum(parts[3]);
-            if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) {
-              amount = d; isCredit = true;
-            } else if (Number.isFinite(w) && w > 0 && (!Number.isFinite(d) || d === 0)) {
-              amount = -Math.abs(w);
-            } else {
-              category = parts[2];
-              amount = d;
-            }
+          } else if (hasBalanceCol && validNums.length >= 2) {
+            const chosen = validNums[validNums.length - 2];
+            amount = chosen.val;
+            if (/\bcr\b/i.test(chosen.raw)) isCredit = true;
+          } else if (tail.length === 2) {
+            const w = nums[0].val, d = nums[1].val;
+            if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) { amount = d; isCredit = true; }
+            else if (Number.isFinite(w) && w > 0) { amount = -Math.abs(w); }
           } else if (validNums.length) {
-            // Take first transaction amount before balance if >= 2 numbers exist
-            amount = validNums.length >= 2 ? validNums[validNums.length - 2].val : validNums[0].val;
+            const chosen = validNums.length >= 2 ? validNums[validNums.length - 2] : validNums[0];
+            amount = chosen.val;
+            if (/\bcr\b/i.test(chosen.raw)) isCredit = true;
           }
         } else if (parts.length === 3) {
           const maybeAmt = parseNum(parts[2]);
@@ -2965,13 +3151,32 @@ ${userText}`;
           merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
           amount = parseNum(parts[1]);
         } else {
-          const m = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i) || line.match(/\b([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
-          if (m) {
-            const parsedVal = parseFloat(m[1].replace(/,/g, ''));
-            if (Number.isFinite(parsedVal) && parsedVal > 0 && parsedVal <= 10000000) {
-              amount = parsedVal;
-              const cl = cleanNarration(line.replace(m[0], ' '));
-              merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+          // Single-line bank PDF / SMS fallback (extract date + narration + amount before balance)
+          const dtM = line.match(/^(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{1,2}[\s\-][A-Za-z]{3}[\s\-]\d{2,4}|\d{4}-\d{2}-\d{2})\s+(.+)$/);
+          if (dtM) {
+            date = parseStatementDate(dtM[1]);
+            const decNums = [...dtM[2].matchAll(/\b(\d[\d,]*\.\d{2})\b(?:\s*(CR|DR))?/gi)];
+            if (decNums.length >= 1) {
+              const chosen = (hasBalanceCol && decNums.length >= 2) ? decNums[decNums.length - 2] : decNums[0];
+              const v = parseFloat(chosen[1].replace(/,/g, ''));
+              if (Number.isFinite(v) && v > 0 && v <= 10000000) {
+                amount = v;
+                if (chosen[2] && /cr/i.test(chosen[2])) isCredit = true;
+                const narr = dtM[2].slice(0, chosen.index).trim();
+                const cl = cleanNarration(narr);
+                merchant = cl.merchant; mode = cl.mode; isCredit = isCredit || cl.isCredit;
+              }
+            }
+          }
+          if (!Number.isFinite(amount)) {
+            const m = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i) || line.match(/\b([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
+            if (m) {
+              const parsedVal = parseFloat(m[1].replace(/,/g, ''));
+              if (Number.isFinite(parsedVal) && parsedVal > 0 && parsedVal <= 10000000) {
+                amount = parsedVal;
+                const cl = cleanNarration(line.replace(m[0], ' '));
+                merchant = cl.merchant; mode = cl.mode; isCredit = cl.isCredit;
+              }
             }
           }
         }
@@ -2981,20 +3186,25 @@ ${userText}`;
         if (!category || !CATEGORIES.includes(category)) category = pred.category;
         const lineCredit = isCredit || category === 'Salary' || /\+\s*[\d,]|\bcr\b|credited|refund|cashback|deposit/i.test(line);
         const signed = lineCredit ? Math.abs(amount) : -Math.abs(amount);
-        items.push({ merchant, category, amount: signed, mode, date, location: 'Statement Autopilot', manual: false });
+        items.push({ merchant: merchant || 'Statement Entry', category, amount: signed, mode, date, location: 'Statement Autopilot', manual: false });
       });
       return items;
     }
 
     function commitParsedStatement(parsed) {
-      const existing = new Set(db.txs.map(t => `${t.merchant.toLowerCase()}|${Math.round(Math.abs(t.amount))}|${dayKey(t.date)}`));
+      const existingCounts = {};
+      db.txs.forEach(t => {
+        const k = `${t.merchant.toLowerCase()}|${Math.round(Math.abs(t.amount))}|${dayKey(t.date)}`;
+        existingCounts[k] = (existingCounts[k] || 0) + 1;
+      });
+      const batchSeen = {};
       let imported = 0, skipped = 0, totalOut = 0, totalIn = 0;
       const catCount = {};
 
       parsed.forEach((item, idx) => {
         const key = `${item.merchant.toLowerCase()}|${Math.round(Math.abs(item.amount))}|${dayKey(item.date)}`;
-        if (existing.has(key)) { skipped++; return; }
-        existing.add(key);
+        batchSeen[key] = (batchSeen[key] || 0) + 1;
+        if (batchSeen[key] <= (existingCounts[key] || 0)) { skipped++; return; }
         db.txs.unshift({ id: Date.now() + idx, ...item });
         imported++;
         if (item.amount > 0) totalIn += item.amount;
@@ -3046,7 +3256,7 @@ ${userText}`;
           let prevEnd = -999;
           cols.forEach(c => {
             if (prevEnd > -999) {
-              line += (c.x - prevEnd > 14) ? ' | ' : ' ';
+              line += (c.x - prevEnd > 7) ? ' | ' : ' ';
             }
             line += c.str;
             prevEnd = c.x + c.w;
@@ -3101,7 +3311,12 @@ ${userText}`;
         const text = new TextDecoder('utf-8').decode(bytes);
         $('importTextArea').value = text;
         previewStatement();
-        toast(`Loaded ${filename}`);
+        const parsed = parseStatementSmart(text);
+        if (parsed.length > 0 || (geminiCfg.apiKey && text.trim().length > 20)) {
+          await runStatementImport();
+        } else {
+          toast(`Loaded ${filename} — tap Auto-Import below`);
+        }
         return;
       }
 
@@ -3116,14 +3331,14 @@ ${userText}`;
         pendingPdfBytes = null;
         $('importTextArea').value = extracted;
         if (!extracted.trim()) {
-          toast('No readable text found in PDF');
+          toast('Scanned/image PDF detected — paste text or use digital CSV/PDF');
         } else {
           previewStatement();
           const parsed = parseStatementSmart(extracted);
-          if (parsed.length > 0 || (geminiCfg.apiKey && extracted.trim().length > 30)) {
+          if (parsed.length > 0 || (geminiCfg.apiKey && extracted.trim().length > 25)) {
             await runStatementImport();
           } else {
-            toast(`Extracted text from ${filename} — review & import`);
+            toast(`Extracted ${extracted.split('\n').length} lines — tap Auto-Import below`);
           }
         }
       } catch (err) {
@@ -3200,18 +3415,42 @@ ${userText}`;
     }
 
     async function parseStatementWithGemini(rawText) {
-      const sample = String(rawText || '').slice(0, 18000);
-      const learnedStr = (db.learned || []).map(r => `${r.key}->${r.category}`).join(', ') || 'None';
-      const prompt = `You are a bank statement & UPI transaction parser for Indian accounts (HDFC, SBI, ICICI, Axis, Kotak, Paytm, PhonePe, GPay).
-Categories: ${CATEGORIES.join(', ')}.
-Existing user learned rules: ${learnedStr}.
+      const lines = String(rawText || '').split(/\r?\n/).filter(l => l.trim());
+      const chunks = [];
+      let cur = '';
+      for (const l of lines) {
+        if ((cur.length + l.length > 7000) && cur.length > 0) {
+          chunks.push(cur);
+          cur = l;
+          if (chunks.length >= 6) break;
+        } else {
+          cur += (cur ? '\n' : '') + l;
+        }
+      }
+      if (cur && chunks.length < 6) chunks.push(cur);
+      if (!chunks.length) return { transactions: [], memoryNote: '', error: null };
 
-Parse EVERY transaction line from the statement text below into JSON.
+      const learnedStr = (db.learned || []).map(r => `${r.key}->${r.category}`).join(', ') || 'None';
+      const allTxs = [];
+      let finalNote = '';
+      let firstErr = null;
+      const previewBox = $('importPreviewBox');
+
+      for (let i = 0; i < chunks.length; i++) {
+        if (previewBox) {
+          previewBox.style.display = 'block';
+          previewBox.innerHTML = `<div style="font-size:12px;color:var(--gold);font-weight:700;">✦ Gemini Pro analyzing statement (part ${i + 1}/${chunks.length})…</div>`;
+        }
+        const prompt = `You are a bank statement & UPI transaction parser for Indian accounts (HDFC, SBI, ICICI, Axis, Kotak, Paytm, PhonePe, GPay).
+Categories: ${CATEGORIES.join(', ')}.
+Existing learned rules: ${learnedStr}.
+
+Extract EVERY transaction row from the statement text below into JSON.
 Return STRICT JSON ONLY:
 {
   "transactions": [
     {
-      "merchant": "Clean merchant name",
+      "merchant": "Clean merchant or payee name",
       "amount": -420,
       "category": "Food",
       "mode": "UPI | Card | Bank transfer | Cash",
@@ -3219,33 +3458,50 @@ Return STRICT JSON ONLY:
       "date": "ISO-8601 date string e.g. 2026-12-03T13:00:00.000Z"
     }
   ],
-  "memoryNote": "One concise sentence about any recurring merchant, salary source, or spending habit noticed in this statement"
+  "memoryNote": "One concise habit/insight noticed"
 }
-Note: debits/expenses must have NEGATIVE amount; credits/salary/refunds must have POSITIVE amount. Ignore header/opening/closing balance summary lines.
+Rules:
+- Debits/withdrawals/spends MUST have NEGATIVE amount; credits/deposits/salary/refunds MUST have POSITIVE amount.
+- Ignore opening/closing balance columns, account headers, page numbers, and pure UTR/ref IDs.
+- Convert dates cleanly (DD/MM/YYYY -> YYYY-MM-DDT12:00:00.000Z).
 
-STATEMENT TEXT:
-${sample}`;
+STATEMENT TEXT (Part ${i + 1}/${chunks.length}):
+${chunks[i]}`;
 
-      const out = await callGeminiJson(prompt);
-      const txs = (Array.isArray(out?.transactions) ? out.transactions : [])
-        .map(t => {
-          const amt = Number(t.amount);
-          if (!t.merchant || !Number.isFinite(amt) || amt === 0) return null;
-          const cat = CATEGORIES.includes(t.category) ? t.category : classify(t.merchant).category;
-          const signed = cat === 'Salary' ? Math.abs(amt) : amt;
-          const dt = t.date && !Number.isNaN(new Date(t.date).getTime()) ? new Date(t.date).toISOString() : new Date().toISOString();
-          return {
-            merchant: String(t.merchant).trim(),
-            category: cat,
-            amount: signed,
-            mode: String(t.mode || 'UPI'),
-            location: String(t.location || 'Statement Import'),
-            date: dt,
-            manual: true
-          };
-        })
-        .filter(Boolean);
-      return { transactions: txs, memoryNote: out?.memoryNote ? String(out.memoryNote).trim() : '' };
+        try {
+          const out = await callGeminiJson(prompt);
+          if (out?.memoryNote && !finalNote) finalNote = String(out.memoryNote).trim();
+          const list = Array.isArray(out?.transactions) ? out.transactions : (Array.isArray(out) ? out : []);
+          list.forEach(t => {
+            if (!t || typeof t !== 'object') return;
+            const rawMerchant = String(t.merchant || t.description || t.narration || t.title || t.payee || '').trim();
+            if (!rawMerchant) return;
+            let amt = Number(t.amount ?? t.value ?? t.txAmount);
+            if (!Number.isFinite(amt) || amt === 0) {
+              const deb = Number(t.debit || t.withdrawal);
+              const crd = Number(t.credit || t.deposit);
+              if (Number.isFinite(deb) && deb > 0) amt = -Math.abs(deb);
+              else if (Number.isFinite(crd) && crd > 0) amt = Math.abs(crd);
+            }
+            if (!Number.isFinite(amt) || amt === 0 || Math.abs(amt) > 10000000) return;
+            const cat = CATEGORIES.includes(t.category) ? t.category : classify(rawMerchant).category;
+            const signed = cat === 'Salary' ? Math.abs(amt) : amt;
+            const dt = t.date ? parseStatementDate(t.date) : new Date().toISOString();
+            allTxs.push({
+              merchant: rawMerchant,
+              category: cat,
+              amount: signed,
+              mode: String(t.mode || 'UPI'),
+              location: String(t.location || 'Statement Import'),
+              date: dt,
+              manual: true
+            });
+          });
+        } catch (err) {
+          if (!firstErr) firstErr = err && err.message ? err.message : 'Gemini request failed';
+        }
+      }
+      return { transactions: allTxs, memoryNote: finalNote, error: allTxs.length ? null : firstErr };
     }
 
     async function runStatementImport() {
@@ -3255,20 +3511,29 @@ ${sample}`;
       let parsed = parseStatementSmart(text);
       let geminiUsed = false;
       let geminiNote = '';
+      let geminiErr = '';
 
       if (geminiCfg.apiKey) {
-        toast('✦ Gemini analyzing statement…');
-        try {
-          const g = await parseStatementWithGemini(text);
-          if (g.transactions.length > 0) {
-            parsed = g.transactions;
-            geminiUsed = true;
-          }
-          if (g.memoryNote) geminiNote = g.memoryNote;
-        } catch {}
+        toast('✦ Gemini Pro analyzing statement…');
+        const g = await parseStatementWithGemini(text);
+        if (g.transactions.length > 0) {
+          parsed = g.transactions;
+          geminiUsed = true;
+        } else if (g.error) {
+          geminiErr = g.error;
+        }
+        if (g.memoryNote) geminiNote = g.memoryNote;
       }
 
-      if (!parsed.length) return toast('No valid transactions found');
+      if (!parsed.length) {
+        const box = $('importPreviewBox');
+        if (box) {
+          box.style.display = 'block';
+          box.innerHTML = `<div style="font-size:12px;color:var(--coral);line-height:1.45;">Could not detect transactions.${geminiErr ? ` Gemini note: ${escapeHtml(geminiErr)}.` : ''} Try CSV or paste sample lines.</div>`;
+        }
+        return toast('No valid transactions found');
+      }
+
       if (geminiNote) rememberAiNote(geminiNote);
       const res = commitParsedStatement(parsed);
       saveDb();
@@ -3276,26 +3541,32 @@ ${sample}`;
       $('importTextArea').value = '';
       $('importPreviewBox').style.display = 'none';
       closeSheet('importModal');
-      renderAll();
 
-      // Feed AI summary automatically into AI Command Center
-      switchTab('ai');
+      // Show ALL imported statement dates immediately on Home Ledger
+      if ($('ledgerPeriod')) $('ledgerPeriod').value = 'all';
+      if ($('ledgerSide')) $('ledgerSide').value = 'all';
+      if ($('ledgerFind')) $('ledgerFind').value = '';
+
+      renderAll();
+      switchTab('home');
+
       const stream = $('aiStream');
-      if (!stream.innerHTML.trim()) initAiWelcome();
-      stream.innerHTML += `
-        <div class="msg ai">
-          ${geminiUsed ? '<span style="font-size:10px;font-weight:750;color:var(--gold);margin-right:6px;">✦ GEMINI</span>' : ''}Statement Autopilot finished! Imported <strong>${res.imported}</strong> transaction${res.imported === 1 ? '' : 's'}${res.skipped ? ` (${res.skipped} duplicate${res.skipped === 1 ? '' : 's'} skipped)` : ''}.${geminiNote ? `<div style="margin-top:6px;font-size:12px;color:var(--gold);">✦ Learned: ${escapeHtml(geminiNote)}</div>` : ''}
-          <div class="msg-card">
-            <div class="msg-card-title">✦ Statement Executive Summary</div>
-            <div class="msg-card-row"><span>Imported</span><strong>${res.imported} entries</strong></div>
-            <div class="msg-card-row"><span>Debited</span><strong>${money(res.totalOut)}</strong></div>
-            <div class="msg-card-row"><span>Credited</span><strong>${money(res.totalIn)}</strong></div>
-            ${res.topCategory ? `<div class="msg-card-row"><span>Top Category</span><strong>${res.topCategory}</strong></div>` : ''}
+      if (stream) {
+        if (!stream.innerHTML.trim()) initAiWelcome();
+        stream.innerHTML += `
+          <div class="msg ai">
+            ${geminiUsed ? '<span style="font-size:10px;font-weight:750;color:var(--gold);margin-right:6px;">✦ GEMINI PRO</span>' : ''}Statement imported! Added <strong>${res.imported}</strong> transaction${res.imported === 1 ? '' : 's'}${res.skipped ? ` (${res.skipped} duplicate${res.skipped === 1 ? '' : 's'} skipped)` : ''}.${geminiNote ? `<div style="margin-top:6px;font-size:12px;color:var(--gold);">✦ Learned: ${escapeHtml(geminiNote)}</div>` : ''}
+            <div class="msg-card">
+              <div class="msg-card-title">✦ Statement Executive Summary</div>
+              <div class="msg-card-row"><span>Imported</span><strong>${res.imported} entries</strong></div>
+              <div class="msg-card-row"><span>Debited</span><strong>${money(res.totalOut)}</strong></div>
+              <div class="msg-card-row"><span>Credited</span><strong>${money(res.totalIn)}</strong></div>
+              ${res.topCategory ? `<div class="msg-card-row"><span>Top Category</span><strong>${res.topCategory}</strong></div>` : ''}
+            </div>
           </div>
-        </div>
-      `;
-      stream.scrollTop = stream.scrollHeight;
-      toast(`Imported ${res.imported} transactions`);
+        `;
+      }
+      toast(res.imported > 0 ? `✦ Imported ${res.imported} transactions` : `All ${parsed.length} entries already in ledger`);
     }
 
     function saveAccountInfo(e) {
@@ -3721,6 +3992,15 @@ ${sample}`;
 
       $('balanceDisplay').textContent = balanceMasked ? '••••••' : signedMoney(deep.left);
       $('balMaskBtn').textContent = balanceMasked ? 'Show' : 'Hide';
+      if ($('cardBankName')) $('cardBankName').textContent = `${(db.profile.bank || 'HDFC BANK').toUpperCase()} · RESERVE`;
+      if ($('retainedPill')) $('retainedPill').textContent = `✦ ${deep.savingsRate}% saved`;
+      if ($('safePaceDisplay')) $('safePaceDisplay').textContent = money(Math.max(0, deep.left / 30));
+      if ($('bentoToday')) $('bentoToday').textContent = money(deep.todaySpend);
+      if ($('bentoWeek')) $('bentoWeek').textContent = money(deep.weekSpend);
+      if ($('bentoWeekSub')) $('bentoWeekSub').textContent = `${deep.weekDeltaPct >= 0 ? '+' : ''}${deep.weekDeltaPct}% vs prev week`;
+      const top = deep.catList[0];
+      if ($('bentoTopCat')) $('bentoTopCat').textContent = top ? `${ICONS[top.category] || ''} ${top.category}` : '—';
+      if ($('bentoTopCatSub')) $('bentoTopCatSub').textContent = top ? `${money(top.amount)} · ${top.sharePercent}%` : 'No spend yet';
       $('inflowDisplay').textContent = '+' + money(deep.inflow);
       $('outflowDisplay').textContent = '−' + money(deep.outflow);
       const totalBudget = Object.values(db.budgets || {}).reduce((sum,v)=>sum+Number(v || 0),0);
@@ -3741,11 +4021,8 @@ ${sample}`;
       const noteCount = (db.aiMemory && db.aiMemory.notes ? db.aiMemory.notes.length : 0);
       if ($('geminiStatusSub')) $('geminiStatusSub').textContent = gActive ? `Connected · ${geminiCfg.model}` : 'Not configured · Offline AI active';
       if ($('geminiMemorySub')) $('geminiMemorySub').textContent = `${habitCount} habits tracked · ${noteCount} saved memories`;
-      if ($('aiModelBadge')) $('aiModelBadge').textContent = gActive ? '✦ Gemini Live' : 'Offline AI';
-      if ($('homeGeminiPill')) $('homeGeminiPill').textContent = gActive ? '✦ Gemini Live' : '✦ Setup AI';
-      if ($('popHubAiLine')) $('popHubAiLine').textContent = gActive
-        ? `✦ Gemini (${geminiCfg.model.replace('gemini-', '')}) active · ${habitCount + noteCount} habits tracked →`
-        : '✦ Ask Gemini where, when & how you spend →';
+      if ($('aiModelBadge')) $('aiModelBadge').textContent = gActive ? '✦ Gemini Pro Live' : 'Offline AI';
+      if ($('homeGeminiPill')) $('homeGeminiPill').textContent = gActive ? '✦ Gemini Pro Live' : '✦ Setup AI';
       if ($('profStatTx')) $('profStatTx').textContent = `${db.txs.length} Entries`;
       if ($('profStatRules')) $('profStatRules').textContent = `${(db.learned || []).length} Rules`;
       if ($('profStatGemini')) $('profStatGemini').textContent = gActive ? '✦ Gemini Live' : 'Offline AI';
