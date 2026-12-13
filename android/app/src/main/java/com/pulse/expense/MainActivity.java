@@ -128,7 +128,15 @@ public class MainActivity extends BridgeActivity {
                         bridge.getWebView().evaluateJavascript(js, null);
                     }
                 });
-            } catch (Exception ignored) {}
+            } catch (Exception e) {
+                String msg = e.getMessage() != null ? e.getMessage() : "Could not read selected file";
+                String jsErr = "window.toast && window.toast(" + JSONObject.quote("File error: " + msg) + ");";
+                runOnUiThread(() -> {
+                    if (bridge != null && bridge.getWebView() != null) {
+                        bridge.getWebView().evaluateJavascript(jsErr, null);
+                    }
+                });
+            }
         }).start();
     }
 
