@@ -4,6 +4,8 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.net.Uri;
@@ -44,6 +46,18 @@ public class MainActivity extends BridgeActivity {
 
         otaDir = new File(getFilesDir(), "ota");
         otaIndexFile = new File(otaDir, "index.html");
+
+        // Clear stale OTA HTML whenever a newer APK is installed or updated
+        try {
+            PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            long apkUpdatedAt = pi.lastUpdateTime;
+            SharedPreferences prefs = getSharedPreferences("pulse_ota_prefs", MODE_PRIVATE);
+            long prevUpdatedAt = prefs.getLong("apk_updated_at", -1L);
+            if (apkUpdatedAt != prevUpdatedAt) {
+                if (otaIndexFile.exists()) otaIndexFile.delete();
+                prefs.edit().putLong("apk_updated_at", apkUpdatedAt).apply();
+            }
+        } catch (Exception ignored) {}
 
         filePickerLauncher = registerForActivityResult(
             new ActivityResultContracts.OpenDocument(),
