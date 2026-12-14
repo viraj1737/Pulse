@@ -102,13 +102,6 @@
     }
     $("#left").textContent = money(payable);
     $("#saved").textContent = money(receivable);
-    $("#txCount").textContent = mo.length;
-    $("#insightTitle").textContent = tx.length
-      ? "Explore your payments."
-      : "What did I spend?";
-    $("#insightText").textContent = tx.length
-      ? `${tx.length} ${tx.length === 1 ? "transaction" : "transactions"} recorded. Keep adding entries to spot your patterns.`
-      : "Ask about a person, this month or the last two years.";
     const recent = [...tx]
       .sort((a, b) => b.date.localeCompare(a.date))
       .slice(0, 5);
@@ -122,7 +115,7 @@
         .filter(
           (t) =>
             (f === "all" || t.type === f) &&
-            (!q || (t.name + " " + t.category).toLowerCase().includes(q)),
+            (!q || [t.name,t.category,t.person,t.reason,t.kind,t.date].join(" ").toLowerCase().includes(q)),
         );
     $("#allTransactions").innerHTML = sorted.length
       ? `<div class="table-row header"><span>Transaction</span><span>Category</span><span>Date</span><span>Amount</span></div>` +
@@ -157,7 +150,7 @@
           })
           .join("")
       : '<div class="empty"><b>No budgets yet.</b>Set a limit to keep spending on track.</div>';
-    $("#budgetPreview").innerHTML = markup;
+
     $("#allBudgets").innerHTML = markup;
     $("#budgetMonth").textContent = today.toLocaleDateString("en-IN", {
       month: "long",
@@ -189,7 +182,7 @@
     $("#chart").innerHTML = values
       .map(
         (v) =>
-          `<div class="chart-col"><div class="bar-pair"><div class="bar in" style="height:${Math.max(3, (v.in / max) * 100)}%" title="Income ${money(v.in)}"></div><div class="bar out" style="height:${Math.max(3, (v.out / max) * 100)}%" title="Expenses ${money(v.out)}"></div></div><small>${v.label}</small></div>`,
+          `<div class="chart-col"><div class="bar-pair"><div class="bar in" style="height:${(v.in / max) * 100}%" title="Income ${money(v.in)}"></div><div class="bar out" style="height:${(v.out / max) * 100}%" title="Expenses ${money(v.out)}"></div></div><small>${v.label}</small></div>`,
       )
       .join("");
   }
@@ -1019,169 +1012,10 @@
       detail.close();
     };
   };
-  $("#askBtn").onclick = () => {
-    sheet(
-      "Ask PULSE",
-      '<form id="queryForm"><div class="field"><label for="query">Ask about your ledger</label><input id="query" maxlength="1100" placeholder="Pichhle do saal mein kitna pay kiya?" required></div><div class="actions"><button class="button" type="button" id="twoYears">Last two years</button><button class="button primary">Show report</button></div></form><section id="answer" aria-live="polite"></section>',
-    );
-    const Voice = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (Voice) {
-      const voice = document.createElement("button");
-      voice.type = "button";
-      voice.className = "button";
-      voice.textContent = "Dictate · हिन्दी";
-      $("#twoYears").after(voice);
-      const recognition = new Voice();
-      recognition.lang = "hi-IN";
-      voice.onclick = () => {
-        try {
-          recognition.start();
-          voice.textContent = "Listening…";
-        } catch {}
-      };
-      recognition.onresult = (e) => {
-        $("#query").value = e.results[0][0].transcript;
-      };
-      recognition.onend = () => {
-        voice.textContent = "Dictate · हिन्दी";
-      };
-      recognition.onerror = () =>
-        toast("Dictation unavailable. Type your question instead.");
-      detail.addEventListener("close", () => recognition.abort(), {
-        once: true,
-      });
-    }
-    $("#twoYears").onclick = () => {
-      $("#query").value = "Last two years";
-      $("#queryForm").requestSubmit();
-    };
-    $("#queryForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const question = $("#query").value,
-        q = norm(question),
-        end = new Date(),
-        start = new Date(end);
-      const two =
-          /two years?|2 years?|do saal|do sal|2 sal|2 saal|दो साल|दो वर्ष|२ साल|2 साल/i.test(
-            q,
-          ),
-        month = /this month|is mahine|इस महीने/i.test(q);
-      const name = people()
-        .sort((a, b) => b.length - a.length)
-        .find((n) => q.includes(norm(n)));
-      if (two) start.setFullYear(start.getFullYear() - 2);
-      else if (month) start.setDate(1);
-      const from = two || month ? localDate(start) : "",
-        until = localDate(end);
-      const rows = (name ? historyFor(name) : [...data.transactions])
-        .filter((t) => (!from || t.date >= from) && t.date <= until)
-        .sort((a, b) => b.date.localeCompare(a.date));
-      const scope =
-        (name || "All people") +
-        " · " +
-        (from ? from + " to " + until : "All recorded dates through " + until);
-      const a = totals(rows);
-      const summary =
-        scope +
-        "\n" +
-        rows.length +
-        " entries · Paid " +
-        money(a.paid) +
-        " · Received " +
-        money(a.received);
-      const answer = $("#answer");
-      answer.textContent = "";
-      const report = document.createElement("p");
-      report.className = "report";
-      report.textContent = summary;
-      answer.append(report);
-      const status = document.createElement("p");
-      status.className = "sub";
-      status.textContent = "Recorded payments only";
-      answer.append(status);
-      const breakdown = new Map();
-      for (const t of rows.filter((t) => t.type === "expense"))
-        breakdown.set(
-          t.category,
-          (breakdown.get(t.category) || 0) + Math.round(t.amount * 100),
-        );
-      for (const [category, cents] of [...breakdown].sort(
-        (a, b) => b[1] - a[1],
-      )) {
-        const group = document.createElement("div");
-        group.className = "budget-row";
-        group.innerHTML =
-          "<span>" +
-          esc(category) +
-          "</span><strong>" +
-          money(cents / 100) +
-          '</strong><div class="track"><div class="fill" style="width:' +
-          Math.min(100, cents / Math.max(1, a.paid)) +
-          '%"></div></div>';
-        answer.append(group);
-      }
-      const evidence = document.createElement("details");
-      evidence.innerHTML =
-        "<summary>Matching transactions (" +
-        rows.length +
-        ")</summary>" +
-        rows.map(txRow).join("");
-      answer.append(evidence);
-      const exportReport = document.createElement("button");
-      exportReport.className = "button";
-      exportReport.textContent = "Download this report";
-      exportReport.onclick = () => {
-        const url = URL.createObjectURL(
-          new Blob(
-            [JSON.stringify({ scope, summary, transactions: rows }, null, 2)],
-            { type: "application/json" },
-          ),
-        );
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "pulse-report.json";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      };
-      answer.append(exportReport);
-      if (!["localhost", "127.0.0.1"].includes(location.hostname)) return;
-      try {
-        const ready = await fetch("/api/assistant/local").then((r) => r.json());
-        if (!ready.ready) return;
-        status.textContent = "Reading your ledger…";
-        const context =
-          summary +
-          "\nLoan movements in selected period: borrowed less repayments " +
-          money(a.due) +
-          ", lent less repayments received " +
-          money(a.owed) +
-          "\nMost recent matching entries (excerpt):\n" +
-          rows
-            .map((t) =>
-              [
-                t.date,
-                party(t),
-                t.type,
-                t.amount,
-                t.kind,
-                t.category,
-                t.reason,
-              ].join(" | "),
-            )
-            .join("\n")
-            .slice(0, 7000);
-        const response = await fetch("/api/assistant/local", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, summary: context.slice(0, 7900) }),
-        });
-        if (!response.ok) throw Error();
-        status.textContent = (await response.json()).answer;
-      } catch {
-        status.textContent = "Ledger report · On-device model unavailable";
-      }
-    };
-  };
+  const assistant = createPulseAssistant({sheet, data:()=>data, people, totals, money, localDate, party, txRow, esc, save, cats});
+  $("#askBtn").onclick = assistant;
+  $("#toolsMenu").addEventListener("click", e => {if(e.target.closest("button")) $("#toolsMenu").open=false});
+  document.addEventListener("click", e => {if(!e.target.closest("#toolsMenu")) $("#toolsMenu").open=false});
   if (location.protocol.startsWith("http") && "serviceWorker" in navigator && !window.Capacitor) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

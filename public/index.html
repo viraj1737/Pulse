@@ -18,7 +18,8 @@
     <div class="app">
       <aside>
         <div class="brand">
-          <span class="brand-mark">P</span><span class="brand-name">PULSE</span>
+          <span class="brand-mark" aria-hidden="true">∿</span
+          ><span class="brand-name">PULSE</span>
         </div>
         <div class="nav-label">Workspace</div>
         <nav class="nav">
@@ -37,107 +38,61 @@
           <div class="profile">
             <div class="avatar">₹</div>
             <div>
-              <strong>My finances</strong><small>Private on this device</small>
+              <strong>My finances</strong><small>Personal ledger</small>
             </div>
           </div>
         </div>
       </aside>
       <main>
-        <div class="top">
-          <div class="crumb">
-            Personal finance
-            <span style="padding: 0 7px; color: #b2bbb4">/</span
-            ><span id="crumb">Overview</span>
+        <header class="workspace-head">
+          <div>
+            <small id="monthLabel"></small>
+            <h1 id="crumb">Overview</h1>
           </div>
-          <div class="top-actions">
-            <button class="button" id="importBtn">Import</button
-            ><input
-              id="importFile"
-              type="file"
-              hidden
-            /><button class="button" id="exportBtn">Export</button
-            ><button class="button primary" id="addBtn">
-              ＋ Add transaction
+          <div class="head-actions">
+            <button id="pullOta" class="ota-short" aria-label="Pull OTA update">
+              ↻ OTA
+            </button>
+            <details id="toolsMenu">
+              <summary aria-label="Ledger tools">•••</summary>
+              <div class="tool-menu">
+                <button id="importBtn">Import statement</button
+                ><button id="exportBtn">Export ledger</button>
+              </div>
+            </details>
+            <input type="file" id="importFile" hidden /><button
+              class="button primary"
+              id="addBtn"
+            >
+              ＋ Add payment
             </button>
           </div>
-        </div>
+        </header>
+        <small id="otaStatus" role="status"></small>
         <section class="view active" id="view-overview">
-          <div class="welcome">
-            <div>
-              <h1>Account overview</h1>
-              <div class="sub">Balance and activity across your ledger.</div>
-            </div>
-            <div class="overview-tools"><button type="button" class="button ota-button" id="pullOta" aria-describedby="otaStatus">↻ Pull OTA</button><div class="month" id="monthLabel"></div><small id="otaStatus" role="status"></small></div>
-          </div>
-          <div class="overview">
-            <section class="balance">
-              <div class="balance-head">
-                <span>Total balance</span><span>●&nbsp; Up to date</span>
-              </div>
+          <section class="wallet">
+            <div class="wallet-main">
+              <small>Total balance</small>
               <h2 id="balance">₹0</h2>
-              <div class="balance-foot">
-                <div>
-                  <span>Received this month</span
-                  ><strong class="income" id="income">+₹0</strong>
-                </div>
-                <div>
-                  <span>Paid this month</span
-                  ><strong class="outcome" id="spent">−₹0</strong>
-                </div>
+              <div class="wallet-flows">
+                <span>↙ Received <b id="income"></b></span
+                ><span>↗ Paid <b id="spent"></b></span>
               </div>
-            </section>
-            <section class="aside-note">
-              <button class="ask-chip" id="askBtn">✦ &nbsp; Ask PULSE</button>
-              <div class="note-icon">✳</div>
-              <div>
-                <h3 id="insightTitle">A fresh start feels good.</h3>
-                <p id="insightText">
-                  Add your first transaction to see your money take shape.
-                </p>
-              </div>
-            </section>
-          </div>
-          <div class="stats">
-            <div class="stat">
-              <div class="stat-label">You owe <span>↗</span></div>
-              <div class="stat-val" id="left">₹0</div>
-              <div class="stat-foot">Outstanding to people</div>
+              <small>This month</small>
             </div>
-            <div class="stat">
-              <div class="stat-label">Owed to you <span>＋</span></div>
-              <div class="stat-val" id="saved">₹0</div>
-              <div class="stat-foot">Outstanding from people</div>
+            <div class="wallet-chart">
+              <span>Cash flow <small>6 months</small></span>
+              <div id="chart" class="chart"></div>
             </div>
-            <div class="stat">
-              <div class="stat-label">Transactions <span>⌁</span></div>
-              <div class="stat-val" id="txCount">0</div>
-              <div class="stat-foot">Recorded this month</div>
-            </div>
-          </div>
-          <div class="section-grid">
-            <section class="panel">
-              <div class="panel-head">
-                <h3>Cash flow</h3>
-                <span class="sub" style="font-size: 10px">Last 6 months</span>
-              </div>
-              <div class="chart" id="chart"></div>
-              <div class="legend">
-                <span><i style="background: #a8a4cc"></i>Received</span
-                ><span><i style="background: #454465"></i>Paid</span>
-              </div>
-            </section>
-            <section class="panel">
-              <div class="panel-head">
-                <h3>Monthly budgets</h3>
-                <button data-go="budgets">Manage</button>
-              </div>
-              <div id="budgetPreview" class="budget-list"></div>
-            </section>
-          </div>
-          <section class="panel lower">
+          </section>
+          <button class="ask-launch" id="askBtn">
+            <b>✦</b><span>Ask PULSE</span><small>Ask about your money</small
+            ><i>↗</i>
+          </button>
+          <section class="panel activity">
             <div class="panel-head">
-              <h3>Recent transactions</h3>
-              <button data-go="transactions">See all</button>
+              <h3>Recent payments</h3>
+              <button data-go="transactions">View all ›</button>
             </div>
             <div id="recent"></div>
           </section>
@@ -200,6 +155,10 @@
           <p class="sub">
             Payments, reasons and outstanding balances by person.
           </p>
+          <div class="pair">
+            <div>You owe<strong id="left"></strong></div>
+            <div>Owed to you<strong id="saved"></strong></div>
+          </div>
           <div class="panel" id="peopleList"></div>
         </section>
       </main>
@@ -314,6 +273,7 @@
       <div id="detailBody"></div>
     </dialog>
     <div class="toast" id="toast"></div>
+    <script src="assistant.js" defer></script>
     <script src="ledger.js" defer></script>
   </body>
 </html>
