@@ -37,7 +37,8 @@ public class MainActivity extends BridgeActivity {
 
     private File otaDir;
     private File otaIndexFile;
-    private ActivityResultLauncher<String[]> filePickerLauncher;
+    private ActivityResultLauncher<Intent> filePickerLauncher;
+    private ActivityResultLauncher<String[]> openDocFallbackLauncher;
     private String pendingPickPurpose = "statement";
 
     @Override
@@ -60,6 +61,10 @@ public class MainActivity extends BridgeActivity {
         } catch (Exception ignored) {}
 
         filePickerLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            res -> handlePickedUri(res.getData() != null ? res.getData().getData() : null)
+        );
+        openDocFallbackLauncher = registerForActivityResult(
             new ActivityResultContracts.OpenDocument(),
             uri -> handlePickedUri(uri)
         );
@@ -104,9 +109,14 @@ public class MainActivity extends BridgeActivity {
                 try (Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
                     if (cursor != null && cursor.moveToFirst()) {
                         int idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-                        if (idx >= 0) filename = cursor.getString(idx);
+                        if (idx >= 0 && cursor.getString(idx) != null) filename = cursor.getString(idx);
                     }
                 }
+                String mime = getContentResolver().getType(uri);
+                if (!filename.contains(".") && "application/pdf".equalsIgnoreCase(mime)) {
+                    filename = filename + ".pdf";
+                }
+                final String finalName = filename;
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
                 try (InputStream is = getContentResolver().openInputStream(uri)) {
                     if (is == null) return;
@@ -121,7 +131,7 @@ public class MainActivity extends BridgeActivity {
                 String b64 = Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP);
                 String js = "window.__onNativeFilePicked && window.__onNativeFilePicked("
                     + JSONObject.quote(purpose) + ","
-                    + JSONObject.quote(filename) + ","
+                    + JSONObject.quote(finalName) + ","
                     + JSONObject.quote(b64) + ");";
                 runOnUiThread(() -> {
                     if (bridge != null && bridge.getWebView() != null) {
@@ -177,8 +187,19 @@ public class MainActivity extends BridgeActivity {
         public void pickFile(String purpose) {
             pendingPickPurpose = purpose != null ? purpose : "statement";
             runOnUiThread(() -> {
-                if (filePickerLauncher != null) {
-                    filePickerLauncher.launch(new String[] { "*/*" });
+                try {
+                    Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+                    pick.setType("*/*");
+                    pick.addCategory(Intent.CATEGORY_OPENABLE);
+                    if (filePickerLauncher != null) {
+                        filePickerLauncher.launch(Intent.createChooser(pick, "Select statement or backup"));
+                    } else if (openDocFallbackLauncher != null) {
+                        openDocFallbackLauncher.launch(new String[] { "*/*" });
+                    }
+                } catch (Exception e) {
+                    if (openDocFallbackLauncher != null) {
+                        openDocFallbackLauncher.launch(new String[] { "*/*" });
+                    }
                 }
             });
         }

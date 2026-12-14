@@ -366,34 +366,355 @@
       render();
     }
   };
-  $("#importBtn").onclick = () => $("#importFile").click();
-  $("#importFile").onchange = (e) => {
+  const decodeBytes = (bytes) => {
+    let enc = "utf-8";
+    if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) enc = "utf-16le";
+    else if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) enc = "utf-16be";
+    return new TextDecoder(enc).decode(bytes).replace(/^\uFEFF/, "");
+  };
+  let pdfJsMod = null;
+  async function extractPdfText(bytes, password = "") {
+    if (!pdfJsMod) {
+      try {
+        pdfJsMod = await import("./vendor/pdf.min.mjs");
+        pdfJsMod.GlobalWorkerOptions.workerSrc = "./vendor/pdf.worker.min.mjs";
+      } catch {
+        pdfJsMod = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/legacy/build/pdf.min.mjs");
+        pdfJsMod.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.149/legacy/build/pdf.worker.min.mjs";
+      }
+    }
+    const opts = { data: bytes.slice() };
+    if (password) opts.password = password;
+    const pdf = await pdfJsMod.getDocument(opts).promise;
+    const lines = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      const rows = new Map();
+      content.items.forEach((it) => {
+        const s = (it.str || "").trim();
+        if (!s) return;
+        const y = Math.round((it.transform ? it.transform[5] : 0) / 3) * 3;
+        const x = it.transform ? it.transform[4] : 0;
+        if (!rows.has(y)) rows.set(y, []);
+        rows.get(y).push({ x, s, w: it.width || 0 });
+      });
+      [...rows.keys()].sort((a, b) => b - a).forEach((y) => {
+        const cols = rows.get(y).sort((a, b) => a.x - b.x);
+        let ln = "", prevEnd = -999;
+        cols.forEach((c) => {
+          if (prevEnd > -999) ln += c.x - prevEnd > 7 ? " | " : " ";
+          ln += c.s;
+          prevEnd = c.x + c.w;
+        });
+        if (ln.trim()) lines.push(ln.trim());
+      });
+    }
+    return lines.join("\n");
+  }
+  function inferStmtCategory(text, isIncome) {
+    const t = String(text || "").toLowerCase();
+    if (isIncome && /\b(salary|payroll|stipend|dividend|bonus|wages)\b/.test(t)) return "Salary";
+    if (/\b(swiggy|zomato|blinkit|zepto|instamart|bigbasket|dmart|cafe|coffee|starbucks|chai|tea|pizza|burger|biryani|restaurant|canteen|bakery|food|dining)\b/.test(t)) return "Food";
+    if (/\b(uber|ola|rapido|metro|irctc|indigo|air\s*india|petrol|diesel|fuel|hpcl|bpcl|ioc|fastag|toll|cab|bus|train|flight)\b/.test(t)) return "Transport";
+    if (/\b(amazon|flipkart|myntra|ajio|nykaa|meesho|croma|reliance\s*digital|apple|mall|store)\b/.test(t)) return "Shopping";
+    if (/\b(rent|electricity|water|broadband|wifi|jio|airtel|vi\b|bsnl|gas|maintenance|society|emi|bill)\b/.test(t)) return "Home";
+    if (/\b(apollo|1mg|pharmeasy|practo|hospital|clinic|medical|pharmacy|medplus|health|lab)\b/.test(t)) return "Health";
+    if (/\b(netflix|spotify|prime|hotstar|bookmyshow|pvr|inox|youtube|sony\s*liv|cinema|gaming)\b/.test(t)) return "Entertainment";
+    return isIncome ? "Salary" : "Other";
+  }
+  function parseStmtDate(val) {
+    const s = String(val || "").trim();
+    const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})(?:\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM))?)?$/i);
+    if (dmy) {
+      const y = dmy[3].length === 2 ? `20${dmy[3]}` : dmy[3];
+      return `${y}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+    }
+    const iso = s.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (iso) return iso[1];
+    const d = new Date(s.replace(/^(\d{1,2})[\s\-,]+([A-Za-z]{3})[\s\-,]+(\d{2,4}).*$/, (_, dd, m, yy) => `${dd} ${m} ${yy.length === 2 ? "20" + yy : yy}`));
+    if (!Number.isNaN(d.getTime())) return localDate(d);
+    const monDY = s.match(/^([A-Za-z]{3})\s+(\d{1,2}),?\s+(\d{2,4})/);
+    if (monDY) {
+      const d2 = new Date(`${monDY[1]} ${monDY[2]} ${monDY[3].length === 2 ? "20" + monDY[3] : monDY[3]}`);
+      if (!Number.isNaN(d2.getTime())) return localDate(d2);
+    }
+    return localDate();
+  }
+  function parseStatementText(rawText) {
+    const clean = String(rawText || "").replace(/^\uFEFF/, "");
+    const rawLines = clean.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const startsWithDate = (s) => /^(?:\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{1,2}[\s\-\/,]+[A-Za-z]{3}[\s\-\/,]+\d{2,4}|[A-Za-z]{3}\s+\d{1,2},?\s+\d{2,4}|\d{4}-\d{2}-\d{2})\b/.test(s);
+    const isTimeOnly = (s) => /^\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM))?$/i.test(String(s || "").trim());
+    const hasAmtHint = (s) => /(?:rs\.?|inr|₹|\b\d[\d,]*\.\d{2}\b|\b(debit|credit|dr|cr)\b)/i.test(s);
+    const hasBalCol = rawLines.slice(0, 60).some((l) => /\b(closing\s*bal|running\s*bal|balance)\b/i.test(l));
+    let colDeb = -1, colCred = -1;
+    for (const hl of rawLines.slice(0, 60)) {
+      const cols = hl.split(/[|,\t;]/).map((s) => s.trim().toLowerCase());
+      if (cols.length >= 3 && cols.some((c) => /\b(debit|withdrawal|dr)\b/.test(c)) && cols.some((c) => /\b(credit|deposit|cr)\b/.test(c))) {
+        colDeb = cols.findIndex((c) => /\b(debit|withdrawal)\b|\bdr\b/.test(c));
+        colCred = cols.findIndex((c) => /\b(credit|deposit)\b|\bcr\b/.test(c));
+        break;
+      }
+    }
+    const lines = [];
+    for (const l of rawLines) {
+      if (lines.length && startsWithDate(lines[lines.length - 1]) && !startsWithDate(l) && (!hasAmtHint(lines[lines.length - 1]) || (!/[|,\t]/.test(l) && !/\b\d[\d,]*\.\d{2}\b/.test(l) && l.length < 75))) {
+        lines[lines.length - 1] += (/[|]/.test(lines[lines.length - 1]) || /[|]/.test(l) ? " | " : " ") + l;
+      } else lines.push(l);
+    }
+    const parseNum = (s) => {
+      const raw = String(s || "").trim();
+      if (!raw || /^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(raw)) return NaN;
+      if (/^\d{8,}$/.test(raw.replace(/\D/g, "")) && !/[.,]/.test(raw)) return NaN;
+      const cl = raw.replace(/\/-$/, "").replace(/,/g, "").replace(/(?:rs\.?|inr|₹|\(\s*(?:cr|dr)\.?\s*\)|\bcr\.?\b|\bdr\.?\b|\s)/gi, "").replace(/^\((.+)\)$/, "-$1").replace(/\.+$/, "");
+      if (!/^-?\d+(?:\.\d+)?$/.test(cl)) return NaN;
+      const n = parseFloat(cl);
+      return Number.isFinite(n) && Math.abs(n) <= 10000000 ? n : NaN;
+    };
+    const cleanName = (txt) => {
+      let s = String(txt || "").replace(/\s+/g, " ").trim();
+      const upi = s.match(/UPI\/(?:DR|CR)\/[^\/]+\/([^\/|]+)/i);
+      if (upi) return upi[1].replace(/[@._-].*$/, "").trim() || "UPI Transfer";
+      s = s.replace(/^(?:paid\s+to|received\s+from|sent\s+to|upi[-\/\s:]*(?:dr|cr)?[-\/\s:]*(?:\d+[-\/\s:]*)?|neft[-\/\s:]*|imps[-\/\s:]*|pos[-\/\s:]*)/i, "");
+      s = s.replace(/\s+(?:on|via|ref|utr|txnid|transaction\s*id).*$/i, "").trim();
+      return s.slice(0, 64) || "Statement entry";
+    };
+    const items = [];
+    lines.forEach((line, idx) => {
+      if (/^(date|tx|transaction\s*date|txn\s*date|merchant|description|narration|s\.?no|particulars|value\s*dt|statement\s*of|opening\s*balance)\b/i.test(line)) return;
+      if (/\b(opening\s*balance|closing\s*balance|statement\s*summary|page\s*\d+\s*of\s*\d+|total\s*debits|total\s*credits)\b/i.test(line)) return;
+      const parts = line.includes("|") ? line.split("|").map((s) => s.trim())
+        : line.includes("\t") ? line.split("\t").map((s) => s.trim())
+        : /;/.test(line) && line.split(";").length >= 3 ? line.split(";").map((s) => s.trim().replace(/^["']|["']$/g, ""))
+        : /,/.test(line) && line.split(/,(?![\d,]*\.\d{2}\b|\d{3}\b)/).length >= 2 ? line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)(?!\d{2,3}(?:,|\.\d{2}|\b))/).map((s) => s.trim().replace(/^["']|["']$/g, ""))
+        : /\s{3,}/.test(line) ? line.split(/\s{3,}/).map((s) => s.trim()) : [line];
+      while (parts.length > 2 && parts[parts.length - 1] === "") parts.pop();
+      let date = localDate(), name = "", amount = NaN, isIncome = false;
+      if (parts.length >= 4) {
+        date = parseStmtDate(parts[0]);
+        let ni = 1;
+        while (ni < parts.length - 2 && (startsWithDate(parts[ni]) || isTimeOnly(parts[ni]) || !parts[ni])) ni++;
+        name = cleanName(parts[ni]);
+        isIncome = /\b(credit|credited|received|salary|refund|cashback|\bcr\b)\b|UPI\/CR\//i.test(parts[ni]);
+        if (colDeb >= 0 && colCred >= 0 && parts.length > Math.max(colDeb, colCred)) {
+          const dv = parseNum(parts[colDeb]), cv = parseNum(parts[colCred]);
+          if (Number.isFinite(cv) && cv > 0 && (!Number.isFinite(dv) || dv === 0)) { amount = cv; isIncome = true; }
+          else if (Number.isFinite(dv) && dv > 0) { amount = dv; isIncome = false; }
+        }
+        if (!Number.isFinite(amount)) {
+          const tail = parts.slice(ni + 1);
+          const nums = tail.map((p) => ({ raw: p, val: parseNum(p) }));
+          const valid = nums.filter((x) => Number.isFinite(x.val) && x.val !== 0);
+          if (hasBalCol && valid.length >= 2 && nums.length >= 3 && Number.isFinite(nums[nums.length - 1].val)) {
+            const w = nums[nums.length - 3].val, d = nums[nums.length - 2].val;
+            if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) { amount = d; isIncome = true; }
+            else if (Number.isFinite(w) && w > 0) { amount = w; isIncome = false; }
+            else amount = Math.abs(valid[valid.length - 2].val);
+          } else if (hasBalCol && valid.length >= 2) {
+            const chosen = valid[valid.length - 2];
+            amount = Math.abs(chosen.val);
+            if (/\bcr\b/i.test(chosen.raw)) isIncome = true;
+          } else if (tail.length === 2) {
+            const w = nums[0].val, d = nums[1].val;
+            if (Number.isFinite(d) && d > 0 && /^(debit|dr|withdrawal)$/i.test(tail[0])) { amount = d; isIncome = false; }
+            else if (Number.isFinite(d) && d > 0 && (!Number.isFinite(w) || w === 0)) { amount = d; isIncome = true; }
+            else if (Number.isFinite(w) && w > 0) { amount = Math.abs(w); isIncome = false; }
+          } else if (valid.length) {
+            const chosen = valid.length >= 2 && Math.abs(valid[valid.length - 1].val) > Math.abs(valid[valid.length - 2].val) * 3 ? valid[valid.length - 2] : valid[valid.length - 1];
+            amount = Math.abs(chosen.val);
+            if (/\bcr\b/i.test(chosen.raw)) isIncome = true;
+          }
+          if (tail.some((p) => /^(debit|dr)$/i.test(String(p || "").trim()))) isIncome = false;
+        }
+      } else if (parts.length === 3) {
+        const a = parseNum(parts[2]);
+        if (Number.isFinite(a)) {
+          date = parseStmtDate(parts[0]);
+          name = cleanName(parts[1]);
+          isIncome = a > 0 && (parts[2].startsWith("+") || /\b(cr|credit|salary|refund)\b/i.test(line));
+          amount = Math.abs(a);
+        }
+      } else if (parts.length === 2) {
+        name = cleanName(parts[0]);
+        const a = parseNum(parts[1]);
+        if (Number.isFinite(a)) { amount = Math.abs(a); isIncome = parts[1].startsWith("+") || /\b(cr|credit|salary)\b/i.test(line); }
+      } else {
+        const dtM = line.match(/^(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{1,2}[\s\-\/,]+[A-Za-z]{3}[\s\-\/,]+\d{2,4}|[A-Za-z]{3}\s+\d{1,2},?\s+\d{2,4}|\d{4}-\d{2}-\d{2})\s+(.+)$/);
+        if (dtM) {
+          date = parseStmtDate(dtM[1]);
+          const nums = [...dtM[2].matchAll(/(?:₹|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d{1,2})?)\b(?:\s*(CR|DR))?/gi)]
+            .filter((m) => !/^\d{8,}$/.test(m[1].replace(/,/g, "")) && (/\./.test(m[1]) || /(?:₹|rs\.?|inr)/i.test(m[0]) || /\b(CR|DR)\b/i.test(m[0])));
+          if (nums.length) {
+            const chosen = hasBalCol && nums.length >= 2 ? nums[nums.length - 2] : nums[0];
+            amount = parseFloat(chosen[1].replace(/,/g, ""));
+            name = cleanName(dtM[2].slice(0, chosen.index).replace(/^\d{1,2}:\d{2}(?::\d{2})?(?:\s*(?:AM|PM))?\s*/i, ""));
+            isIncome = (chosen[2] && /cr/i.test(chosen[2])) || /\b(credited|received|salary|refund|cashback)\b/i.test(dtM[2]);
+          }
+        }
+        if (!Number.isFinite(amount)) {
+          const m = line.match(/(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d{1,2})?)/i) || line.match(/\b([\d,]+(?:\.\d{1,2})?)\s*(?:rs\.?|inr|₹|debited|credited)/i);
+          if (m) {
+            amount = parseFloat(m[1].replace(/,/g, ""));
+            name = cleanName(line.replace(m[0], " "));
+            isIncome = /\b(credited|received|salary|refund|cashback|\bcr\b)\b/i.test(line);
+          }
+        }
+      }
+      if (!Number.isFinite(amount) || amount <= 0 || amount > 10000000) return;
+      const cat = inferStmtCategory(name, isIncome);
+      const tType = isIncome || cat === "Salary" ? "income" : "expense";
+      items.push({
+        id: "imp-" + Date.now() + "-" + idx + "-" + Math.random().toString(36).slice(2, 6),
+        name,
+        category: cat,
+        type: tType,
+        kind: tType === "income" ? "Receipt" : "Purchase",
+        amount: Math.round(amount * 100) / 100,
+        date,
+        person: name,
+        reason: "Imported statement",
+      });
+    });
+    return items;
+  }
+  function commitImportedRows(rows) {
+    const existing = new Set((data.transactions || []).map((t) => `${norm(t.name)}|${Math.round(t.amount)}|${t.date}`));
+    let added = 0;
+    rows.forEach((r) => {
+      const k = `${norm(r.name)}|${Math.round(r.amount)}|${r.date}`;
+      if (existing.has(k)) return;
+      existing.add(k);
+      data.transactions.push(r);
+      added++;
+    });
+    return { added, skipped: rows.length - added };
+  }
+  function previewImportedStatement(filename, rows) {
+    if (!rows.length) {
+      toast("No transactions found in " + (filename || "file"));
+      return;
+    }
+    const inc = rows.filter((r) => r.type === "income").reduce((s, r) => s + r.amount, 0);
+    const out = rows.filter((r) => r.type === "expense").reduce((s, r) => s + r.amount, 0);
+    sheet(
+      "Import " + rows.length + " transactions?",
+      `<p>From <b>${esc(filename || "statement")}</b> · Received <b class="income">+${money(inc)}</b> · Paid <b>−${money(out)}</b></p>` +
+        `<div style="max-height:190px;overflow:auto;margin:10px 0 14px">${rows.slice(0, 6).map(txRow).join("")}</div>` +
+        `<button class="button primary" id="confirmStmtImport">Import ${rows.length} entries</button>`,
+    );
+    $("#confirmStmtImport").onclick = () => {
+      const res = commitImportedRows(rows);
+      detail.close();
+      save();
+      render();
+      toast(res.added ? `Imported ${res.added} transactions` : `All ${rows.length} entries already in ledger`);
+    };
+  }
+  async function handleImportedBytes(filename, bytes, password = "") {
+    const isPdf = /\.pdf$/i.test(filename || "") || (bytes.length > 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46);
+    if (isPdf) {
+      toast("Reading PDF statement…");
+      try {
+        const text = await extractPdfText(bytes, password);
+        if (!text.trim()) {
+          toast("Scanned PDF has no selectable text — export CSV or digital PDF");
+          return;
+        }
+        const rows = parseStatementText(text);
+        previewImportedStatement(filename, rows);
+      } catch (err) {
+        if (err && (err.name === "PasswordException" || /password/i.test(err.message || ""))) {
+          sheet(
+            "Password-protected PDF",
+            `<p>Enter the password for <b>${esc(filename || "statement.pdf")}</b>${password ? ' (<span style="color:#c9502c">incorrect password, try again</span>)' : ""}.</p>` +
+              `<form id="pdfPwdForm"><div class="field"><label for="pdfPwdVal">PDF Password</label><input id="pdfPwdVal" type="password" placeholder="DOB / Customer ID / PAN" required></div>` +
+              `<button class="button primary" type="submit">Unlock &amp; import</button></form>`,
+          );
+          $("#pdfPwdForm").onsubmit = (ev) => {
+            ev.preventDefault();
+            const pwd = $("#pdfPwdVal").value;
+            if (pwd) handleImportedBytes(filename, bytes, pwd);
+          };
+          setTimeout(() => $("#pdfPwdVal")?.focus(), 80);
+        } else {
+          toast("Could not read PDF: " + (err?.message || "unsupported format"));
+        }
+      }
+      return;
+    }
+    const raw = decodeBytes(bytes);
+    if (raw.trim().startsWith("{") || raw.trim().startsWith("[")) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (validBackup(parsed)) {
+          sheet(
+            "Restore this backup?",
+            "<p>This will replace the current ledger with " +
+              parsed.transactions.length +
+              ' transactions from your file.</p><button class="button primary" id="restore">Replace ledger</button>',
+          );
+          $("#restore").onclick = () => {
+            detail.close();
+            data = parsed;
+            save();
+            render();
+            toast("Backup imported");
+          };
+          return;
+        }
+        const legacyRows = Array.isArray(parsed?.txs) ? parsed.txs : (Array.isArray(parsed) ? parsed : null);
+        if (legacyRows) {
+          const mapped = legacyRows.filter((t) => t && Number(t.amount) !== 0).map((t, idx) => {
+            const n = Number(t.amount);
+            const tType = n > 0 || t.category === "Salary" ? "income" : "expense";
+            return {
+              id: t.id || "imp-" + Date.now() + "-" + idx,
+              name: String(t.merchant || t.name || "Entry").slice(0, 70),
+              category: cats.includes(t.category) ? t.category : inferStmtCategory(t.merchant || t.name, tType === "income"),
+              type: tType,
+              kind: tType === "income" ? "Receipt" : "Purchase",
+              amount: Math.round(Math.abs(n) * 100) / 100,
+              date: parseStmtDate(t.date),
+              person: String(t.merchant || t.name || "Entry").slice(0, 70),
+              reason: String(t.location || t.reason || "Imported JSON"),
+            };
+          });
+          previewImportedStatement(filename, mapped);
+          return;
+        }
+      } catch {}
+    }
+    const rows = parseStatementText(raw);
+    previewImportedStatement(filename, rows);
+  }
+  window.__onNativeFilePicked = (_purpose, filename, b64) => {
+    try {
+      const bin = atob(b64 || "");
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      handleImportedBytes(filename || "statement", bytes);
+    } catch {
+      toast("Could not read selected file");
+    }
+  };
+  $("#importBtn").onclick = () => {
+    if (window.PulseNative && typeof window.PulseNative.pickFile === "function") {
+      window.PulseNative.pickFile("statement");
+    } else {
+      $("#importFile").click();
+    }
+  };
+  $("#importFile").onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(reader.result);
-        if (!validBackup(parsed)) throw Error();
-        sheet(
-          "Restore this backup?",
-          "<p>This will replace the current ledger with " +
-            parsed.transactions.length +
-            ' transactions from your file.</p><button class="button primary" id="restore">Replace ledger</button>',
-        );
-        $("#restore").onclick = () => {
-          detail.close();
-          data = parsed;
-          save();
-          render();
-          toast("Backup imported");
-        };
-      } catch {
-        toast("This backup file is not valid");
-      }
-      e.target.value = "";
-    };
-    reader.readAsText(file);
+    try {
+      const buf = await file.arrayBuffer();
+      await handleImportedBytes(file.name, new Uint8Array(buf));
+    } catch {
+      toast("Could not read file");
+    }
+    e.target.value = "";
   };
   const downloadBackup = () => {
     const a = document.createElement("a");
