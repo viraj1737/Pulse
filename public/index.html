@@ -2,13 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101c18" />
-    <title>PULSE — Money, in view</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" id="metaTheme" />
+    <title>PULSE — Wealth &amp; Cash Flow</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="ledger.css" />
@@ -16,262 +16,309 @@
   </head>
   <body>
     <div class="app">
-      <aside>
+      <aside aria-label="Primary navigation">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">∿</span
-          ><span class="brand-name">PULSE</span>
+          <span class="brand-mark" aria-hidden="true">∿</span>
+          <div>
+            <span class="brand-name">PULSE</span>
+            <small class="brand-sub">Cash &amp; Wealth</small>
+          </div>
         </div>
         <div class="nav-label">Workspace</div>
         <nav class="nav">
-          <button class="active" data-view="overview">
-            <span>◫</span><span>Overview</span></button
-          ><button data-view="transactions">
-            <span>↕</span><span>Transactions</span></button
-          ><button data-view="budgets">
-            <span>◷</span><span>Budgets</span></button
-          ><button data-view="goals">
-            <span>◎</span><span>Savings goals</span></button
-          ><button data-view="people"><span>♧</span><span>People</span></button>
+          <button class="active" data-view="overview"><span>◫</span><span>Overview</span></button>
+          <button data-view="flow"><span>⚡</span><span>Cash Flow</span></button>
+          <button data-view="transactions"><span>↕</span><span>Activity</span></button>
+          <button data-view="wealth"><span>◎</span><span>Wealth</span></button>
         </nav>
         <div class="side-bottom">
-          <div class="nav-label">Personal ledger</div>
+          <div class="nav-label">Vault</div>
           <div class="profile">
             <div class="avatar">₹</div>
             <div>
-              <strong>My finances</strong><small>Personal ledger</small>
+              <strong>Personal Ledger</strong>
+              <small>Encrypted on device</small>
             </div>
           </div>
         </div>
       </aside>
+
       <main>
         <header class="workspace-head">
-          <div>
-            <small id="monthLabel"></small>
-            <h1 id="crumb">Overview</h1>
+          <div class="head-left">
+            <div class="brand-inline" aria-hidden="true">∿</div>
+            <div>
+              <small id="monthLabel"></small>
+              <h1 id="crumb">Overview</h1>
+            </div>
           </div>
           <div class="head-actions">
-            <button id="pullOta" class="ota-short" aria-label="Pull OTA update">
-              ↻ OTA
-            </button>
+            <button type="button" id="themeBtn" class="icon-pill" aria-label="Switch theme" title="Theme">◐</button>
+            <button type="button" id="pullOta" class="ota-short" aria-label="Pull OTA update">↻ OTA</button>
             <details id="toolsMenu">
-              <summary aria-label="Ledger tools">•••</summary>
+              <summary aria-label="Import and export tools">•••</summary>
               <div class="tool-menu">
-                <button id="importBtn">Import statement</button
-                ><button id="exportBtn">Export ledger</button>
+                <button type="button" id="importBtn">⇩ Import statement / backup</button>
+                <button type="button" id="exportBtn">⇧ Export CSV / JSON</button>
               </div>
             </details>
-            <input type="file" id="importFile" hidden /><button
-              class="button primary"
-              id="addBtn"
-            >
-              ＋ Add payment
-            </button>
+            <input type="file" id="importFile" hidden />
+            <button type="button" class="button primary" id="addBtn">＋ Log</button>
           </div>
         </header>
         <small id="otaStatus" role="status"></small>
+
+        <!-- ==================== VIEW 1: OVERVIEW ==================== -->
         <section class="view active" id="view-overview">
           <section class="wallet">
             <div class="wallet-main">
-              <small>Total balance</small>
+              <div class="wallet-top">
+                <small>Net liquidity</small>
+                <button type="button" id="maskBtn" class="eye-pill">Hide</button>
+              </div>
               <h2 id="balance">₹0</h2>
               <div class="wallet-flows">
-                <span>↙ Received <b id="income"></b></span
-                ><span>↗ Paid <b id="spent"></b></span>
+                <div><span>Inflow · Month</span><b class="in" id="income">+₹0</b></div>
+                <div><span>Outflow · Month</span><b class="out" id="spent">−₹0</b></div>
+                <div><span>Safe / Day</span><b class="pace" id="dailyBurn">₹0</b></div>
               </div>
-              <small>This month</small>
             </div>
             <div class="wallet-chart">
-              <span>Cash flow <small>6 months</small></span>
+              <div class="chart-head">
+                <span>6-Month Trajectory</span>
+                <small><i class="dot in"></i>In <i class="dot out"></i>Out</small>
+              </div>
               <div id="chart" class="chart"></div>
             </div>
           </section>
-          <button class="ask-launch" id="askBtn">
-            <b>✦</b><span>Ask PULSE</span><small>Ask about your money</small
-            ><i>↗</i>
+
+          <div class="kpi-trio">
+            <button type="button" class="kpi-card" id="kpiLatestCard" data-go="transactions">
+              <span class="kpi-label" id="kpiLatestLabel">Latest Day</span>
+              <strong id="kpiLatestVal">₹0</strong>
+              <small id="kpiLatestSub">Tap for ledger</small>
+            </button>
+            <button type="button" class="kpi-card" data-go="flow">
+              <span class="kpi-label">Top Focus</span>
+              <strong id="kpiTopCat">—</strong>
+              <small id="kpiTopCatSub">View cash flow</small>
+            </button>
+            <button type="button" class="kpi-card" id="kpiPeopleCard">
+              <span class="kpi-label">Net Settled</span>
+              <strong id="kpiNetPeople">₹0</strong>
+              <small id="kpiPeopleSub">People balance</small>
+            </button>
+          </div>
+
+          <button type="button" class="ask-launch" id="askBtn">
+            <span class="ask-orb">✦</span>
+            <div>
+              <strong>Ask PULSE Intelligence</strong>
+              <small id="insightText">Inspect spending patterns, people balances &amp; anomalies</small>
+            </div>
+            <i>↗</i>
           </button>
+
           <section class="panel activity">
             <div class="panel-head">
-              <h3>Recent payments</h3>
-              <button data-go="transactions">View all ›</button>
+              <h3>Recent Activity</h3>
+              <div class="head-links">
+                <button type="button" id="quickImportLink" class="link-soft">Import ›</button>
+                <button type="button" data-go="transactions">All entries ›</button>
+              </div>
             </div>
             <div id="recent"></div>
           </section>
         </section>
-        <section class="view" id="view-transactions">
-          <div class="welcome">
-            <div>
-              <h1>Transactions</h1>
-              <div class="sub">Your complete money history.</div>
+
+        <!-- ==================== VIEW 2: CASH FLOW (REPLACES BUDGETS) ==================== -->
+        <section class="view" id="view-flow">
+          <div class="flow-hero panel">
+            <div class="flow-hero-top">
+              <div>
+                <small class="eyebrow">FREE CASH HEADROOM</small>
+                <h2 id="safeToSpend">₹0</h2>
+                <p class="sub" id="flowSummaryLine">Income minus expenses and committed savings.</p>
+              </div>
+              <div class="rate-ring" id="savingsBadge">0% saved</div>
+            </div>
+            <div class="flow-metrics">
+              <div><span>Monthly burn</span><strong id="flowMonthBurn">₹0</strong></div>
+              <div><span>Daily average</span><strong id="flowDailyAvg">₹0</strong></div>
+              <div><span>Fixed bills</span><strong id="flowFixedTotal">₹0</strong></div>
+              <div><span>MoM drift</span><strong id="flowMomDrift">0%</strong></div>
             </div>
           </div>
+
+          <div class="section-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Category Velocity</h3>
+                <span class="sub" id="catTotalLabel">Tap any row to filter</span>
+              </div>
+              <div class="velocity-list" id="categoryVelocity"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Recurring &amp; Bills</h3>
+                <span class="sub" id="recurringCount">Auto-detected</span>
+              </div>
+              <div id="recurringList"></div>
+            </section>
+          </div>
+
+          <div class="section-grid" style="margin-top: 14px;">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Weekly Rhythm</h3>
+                <span class="sub" id="peakDayLabel">By day of week</span>
+              </div>
+              <div class="rhythm-bars" id="rhythmBars"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Top Payees</h3>
+                <span class="sub">Highest outflow</span>
+              </div>
+              <div id="topMerchants"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: ACTIVITY ==================== -->
+        <section class="view" id="view-transactions">
           <section class="panel">
             <div class="panel-head">
-              <h3>All transactions</h3>
-              <div class="filter">
-                <input id="search" placeholder="Search transactions" /><select
-                  id="filterType"
-                >
-                  <option value="all">All types</option>
-                  <option value="expense">Expenses</option>
-                  <option value="income">Income</option>
-                </select>
+              <div>
+                <h3>Ledger Activity</h3>
+                <span class="sub" id="txTotalSummary">0 entries</span>
               </div>
+              <button type="button" class="link-soft" id="clearCatFilter" hidden>Clear filter ×</button>
+            </div>
+            <div class="filter">
+              <input id="search" type="search" placeholder="Search merchant, person, category…" />
+              <select id="filterType" aria-label="Filter type">
+                <option value="all">All types</option>
+                <option value="expense">Expenses</option>
+                <option value="income">Income</option>
+              </select>
             </div>
             <div id="allTransactions"></div>
           </section>
         </section>
-        <section class="view" id="view-budgets">
-          <div class="welcome">
-            <div>
-              <h1>Monthly budgets</h1>
-              <div class="sub">Give your spending a comfortable boundary.</div>
+
+        <!-- ==================== VIEW 4: WEALTH (GOALS + PEOPLE) ==================== -->
+        <section class="view" id="view-wealth">
+          <div class="wealth-bar">
+            <div class="seg" role="tablist" aria-label="Wealth section">
+              <button type="button" class="active" data-wealth="goals" role="tab" aria-selected="true">Savings Goals</button>
+              <button type="button" data-wealth="people" role="tab" aria-selected="false">People &amp; Loans</button>
             </div>
-            <button class="button primary" id="budgetBtn">
-              ＋ Set a budget
-            </button>
+            <button type="button" class="button primary" id="goalBtn">＋ New goal</button>
           </div>
-          <section class="panel">
-            <div class="panel-head">
-              <h3>Spending limits</h3>
-              <span class="sub" id="budgetMonth"></span>
+
+          <div id="wealthGoalsPane">
+            <div class="goals-grid" id="goalsList"></div>
+          </div>
+
+          <div id="wealthPeoplePane" hidden>
+            <div class="pair">
+              <div>You owe<strong id="left">₹0</strong></div>
+              <div>Owed to you<strong id="saved">₹0</strong></div>
             </div>
-            <div class="budget-list" id="allBudgets"></div>
-          </section>
-        </section>
-        <section class="view" id="view-goals">
-          <div class="welcome">
-            <div>
-              <h1>Savings goals</h1>
-              <div class="sub">Make room for what matters next.</div>
-            </div>
-            <button class="button primary" id="goalBtn">
-              ＋ Create a goal
-            </button>
+            <div class="panel" id="peopleList"></div>
           </div>
-          <div class="section-grid" id="goalsList"></div>
-        </section>
-        <section class="view" id="view-people">
-          <h1>People</h1>
-          <p class="sub">
-            Payments, reasons and outstanding balances by person.
-          </p>
-          <div class="pair">
-            <div>You owe<strong id="left"></strong></div>
-            <div>Owed to you<strong id="saved"></strong></div>
-          </div>
-          <div class="panel" id="peopleList"></div>
         </section>
       </main>
     </div>
-    <nav class="mobile-nav">
-      <button class="active" data-view="overview"><b>◫</b>Home</button
-      ><button data-view="transactions"><b>↕</b>Activity</button
-      ><button data-view="budgets"><b>◷</b>Budgets</button
-      ><button data-view="goals"><b>◎</b>Goals</button
-      ><button data-view="people"><b>♧</b>People</button>
+
+    <!-- ==================== MOBILE LIQUID-GLASS DOCK ==================== -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button type="button" class="active" data-view="overview"><b>◫</b><span>Overview</span></button>
+      <button type="button" data-view="flow"><b>⚡</b><span>Cash Flow</span></button>
+      <button type="button" data-view="transactions"><b>↕</b><span>Activity</span></button>
+      <button type="button" data-view="wealth"><b>◎</b><span>Wealth</span></button>
     </nav>
+
+    <!-- ==================== SHEET: LOG / EDIT PAYMENT ==================== -->
     <div class="modal-wrap" id="modalWrap">
-      <form
-        class="modal"
-        aria-label="Transaction"
-        role="dialog"
-        aria-modal="true"
-        id="entryForm"
-      >
+      <form class="modal" aria-label="Transaction" role="dialog" aria-modal="true" id="entryForm">
         <div class="modal-head">
-          <h2 id="modalTitle">Add transaction</h2>
+          <h2 id="modalTitle">Log payment</h2>
           <button type="button" class="close" data-close>×</button>
         </div>
         <div class="type-toggle">
-          <button type="button" class="selected" data-type="expense">
-            Expense</button
-          ><button type="button" data-type="income">Income</button>
+          <button type="button" class="selected" data-type="expense">Expense</button>
+          <button type="button" data-type="income">Income</button>
         </div>
         <div class="field">
-          <label for="amount">Amount</label
-          ><input
-            id="amount"
-            type="number"
-            min="0.01"
-            step="0.01"
-            placeholder="0.00"
-            required
-          />
+          <label for="amount">Amount (₹)</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
         </div>
         <div class="field">
-          <label for="description">Name</label
-          ><input
-            id="description"
-            maxlength="70"
-            placeholder="e.g. Groceries, monthly pay"
-            required
-          />
+          <label for="description">Merchant or title</label>
+          <input id="description" maxlength="70" placeholder="Swiggy, Rent, Salary" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Food</option>
+              <option>Home</option>
+              <option>Transport</option>
+              <option>Shopping</option>
+              <option>Health</option>
+              <option>Entertainment</option>
+              <option>Salary</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" type="date" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="person">Person or payee</label>
+            <input id="person" list="names" maxlength="70" placeholder="Optional" />
+            <datalist id="names"></datalist>
+          </div>
+          <div class="field">
+            <label for="kind">Purpose</label>
+            <select id="kind"></select>
+          </div>
         </div>
         <div class="field">
-          <label for="category">Category</label
-          ><select id="category">
-            <option>Food</option>
-            <option>Home</option>
-            <option>Transport</option>
-            <option>Shopping</option>
-            <option>Health</option>
-            <option>Entertainment</option>
-            <option>Salary</option>
-            <option>Other</option>
-          </select>
+          <label for="reason">Note</label>
+          <input id="reason" maxlength="240" placeholder="Context or split details" />
+          <small id="hint"></small>
         </div>
-        <div class="field">
-          <label for="person">Person or business</label
-          ><input
-            id="person"
-            list="names"
-            maxlength="70"
-            placeholder="Who was it with?"
-          /><datalist id="names"></datalist>
-        </div>
-        <div class="field">
-          <label for="kind">Payment purpose</label
-          ><select id="kind"></select>
-        </div>
-        <div class="field">
-          <label for="reason">Reason or note</label
-          ><input
-            id="reason"
-            maxlength="240"
-            placeholder="What was this payment for?"
-          /><small id="hint"></small>
-        </div>
-        <div class="field">
-          <label for="date">Date</label><input id="date" type="date" required />
-        </div>
-        <button class="button primary" type="submit">Save transaction</button>
+        <button class="button primary" type="submit">Save entry</button>
       </form>
     </div>
+
     <div class="modal-wrap" id="simpleModal">
-      <form
-        class="modal"
-        aria-labelledby="simpleTitle"
-        role="dialog"
-        aria-modal="true"
-        id="simpleForm"
-      >
+      <form class="modal" aria-labelledby="simpleTitle" role="dialog" aria-modal="true" id="simpleForm">
         <div class="modal-head">
-          <h2 id="simpleTitle">Set a budget</h2>
+          <h2 id="simpleTitle">Create goal</h2>
           <button type="button" class="close" data-close>×</button>
         </div>
         <div id="simpleFields"></div>
-        <button class="button primary" type="submit" id="simpleSubmit">
-          Save
-        </button>
+        <button class="button primary" type="submit" id="simpleSubmit">Save</button>
       </form>
     </div>
+
     <dialog aria-labelledby="detailTitle" id="detail">
       <header>
         <h2 id="detailTitle"></h2>
-        <button class="close" aria-label="Close" id="dismiss">×</button>
+        <button type="button" class="close" aria-label="Close" id="dismiss">×</button>
       </header>
       <div id="detailBody"></div>
     </dialog>
+
     <div class="toast" id="toast"></div>
     <script src="assistant.js" defer></script>
     <script src="ledger.js" defer></script>
